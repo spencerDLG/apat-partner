@@ -149,3 +149,8 @@ dialog::backdrop{background:#030609ee}
   footer{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* 非角色台詞的設定與開發補充 */
+p.setting{display:block;color:#ff7979;font-size:.875rem;line-height:1.7;margin:10px 0 16px;letter-spacing:.02em}
+p:not(.setting):has(+p.setting){margin-bottom:0}
+.setting+.setting{margin-top:-8px}
