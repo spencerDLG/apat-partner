@@ -19,6 +19,13 @@
 #art .art-compare li+li{margin-top:6px}
 @media(max-width:948px){#art .art-compare small{display:block}#art .art-compare th:first-child{width:92px}#art .art-compare :is(th,td){padding:12px 10px}}
 @media(max-width:600px){#art .art-compare strong{display:block}#art .art-compare li{white-space:normal}#art .art-compare li+li{margin-top:14px}}
+#art .light-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0 44px}
+#art .light-studies a{display:block;cursor:zoom-in}
+#art .light-studies img{aspect-ratio:auto;height:auto}
+#art .light-studies figcaption{margin:14px 0 4px;font-size:18px}
+#art .light-studies p{margin:0;font-size:15px}
+#art .environment-title{border-top:1px solid var(--line);padding-top:44px}
+@media(max-width:800px){#art .light-studies{grid-template-columns:1fr;gap:26px}}
 </style>
 </head>
 <body>
@@ -205,12 +212,21 @@
   </details>
 </section>
 <section id="art"><div class="wrap">
-  <div class="index">09　場景美術選案</div><h2>材質風格</h2>
-  <p class="intro">冷灰藍的色調、大片暗處、薄霧和燈下飄動的灰塵已經定了。這次想請你看門框的弧度、牆面的起伏，還有光落在桌上時，看不看得見筆觸。</p>
+  <div class="index">09　美術選案</div>
+  <h2>環境氛圍與燈光</h2>
+  <p class="intro">公寓裡的燈只照亮一小塊地方。站在燈下，能看清空氣裡飄的灰塵。再往前看，門和牆慢慢隱進冷灰藍的霧裡，只剩遠處一點紅光。</p>
+  <p class="setting">（光影與氛圍方向已確定。這三張圖只用來說明光線、霧氣與色調，圖中的走廊格局、建築造型和擺設都不代表定案。）</p>
+  <div class="light-studies">
+    <figure><a href="img/light-fog.webp" target="_blank" rel="noopener"><img width="1408" height="768" loading="lazy" src="img/light-fog.webp" alt="壁燈照亮近處的霧，遠方只看得見一點紅光，另開原圖"></a><figcaption>霧中的能見度</figcaption><p>近處的牆角還看得清楚，走廊盡頭已經看不出輪廓。</p></figure>
+    <figure><a href="img/light-dust.webp" target="_blank" rel="noopener"><img width="1408" height="768" loading="lazy" src="img/light-dust.webp" alt="冷白吊燈下的浮塵與地面光斑，另開原圖"></a><figcaption>燈下的浮塵</figcaption><p>灰塵飄進光束才看得見，兩側的門和鞋架留在暗處。</p></figure>
+    <figure><a href="img/light-color.webp" target="_blank" rel="noopener"><img width="1408" height="768" loading="lazy" src="img/light-color.webp" alt="冷灰藍的走廊裡有一盞偏暖的吊燈與遠處的紅色指示燈，另開原圖"></a><figcaption>冷暖光與紅色亮點</figcaption><p>吊燈下帶一點暖色，四周仍偏冷。視線很容易被遠處的紅燈吸引。</p></figure>
+  </div>
+  <h2 class="environment-title">環境、建築與物件風格</h2>
+  <p class="intro">這裡才是要請你選的部分。切換住宅走廊、一樓大廳和管理室，比較 A、B、C 三案的門框弧度、牆面起伏和家具表面的筆觸。哪一種最適合整棟公寓？</p>
   <div class="tools"><div id="scenes" role="group" aria-label="選擇場景"></div><small>AI 模擬圖　／　點圖放大比較</small></div>
   <div id="cards"></div>
   <div class="art-compare">
-    <h3 id="art-compare-title">三種場景風格比較</h3>
+    <h3 id="art-compare-title">三案造型與材質比較</h3>
     <p class="setting">（圖片為 AI 模擬的美術方向，主要比較造型與材質表現。場景配置、家具、燈具及物件細節仍以後續設計為準。）</p>
     <small>左右滑動查看三案 →</small>
     <div class="art-scroll" tabindex="0" role="region" aria-labelledby="art-compare-title">
@@ -243,5 +259,5 @@
   <img id="big" alt="放大的場景模擬圖">
   <div class="viewerbar"><div id="switchScene" role="group" aria-label="切換場景"></div><div id="switchStyle" role="group" aria-label="切換美術方案"></div></div>
 </dialog>
-<script src="app.js?v=air-2"></script>
+<script src="app.js?v=art-09"></script>
 </body></html>

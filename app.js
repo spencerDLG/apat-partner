@@ -84,6 +84,7 @@ function reset(){
   $('manual').hidden=true;
   $('msg').textContent='複製後貼回群組。這頁不會自動送出。';
 }
+if (['vote','why','manual','msg','copy'].every(id => $(id))) {
 options('vote',choices,i=>{vote=i===vote?-1:i;press('vote',vote);reset()});
 press('vote',vote);
 $('why').oninput=reset;
@@ -102,6 +103,8 @@ $('copy').onclick=async()=>{
     $('msg').textContent='瀏覽器限制自動複製，請複製下方文字。';
   }
 };
+
+}
 
 // 手機保留整份選單，另外提供可左右滑動的章節列。
 const strip=document.createElement('nav');
