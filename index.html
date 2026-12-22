@@ -16,7 +16,7 @@
 <header><div class="bar">
   <a class="brand" href="#top"><svg><use href="#mark"/></svg>異常公寓</a>
   <nav id="nav" aria-label="章節">
-    <a href="#story">故事</a><a href="#loop">怎麼玩</a><a href="#jobs">工作</a><a href="#places">樓層</a><a href="#monsters">怪物</a><a href="#life">倒地與死亡</a><a href="#items">道具</a><a href="#team">多人</a><a href="#endings">結局</a>
+    <a href="#story">故事</a><a href="#loop">怎麼玩</a><a href="#jobs">工作</a><a href="#places">樓層</a><a href="#monsters">怪物</a><a href="#life">倒地與死亡</a><a href="#items">道具</a><a href="#endings">結局</a>
   </nav>
   <a class="artlink" href="#art">美術選案 <svg><use href="#arrow"/></svg></a>
   <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="章節選單"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
@@ -57,13 +57,17 @@
       <p class="setting">（第一次交單後，電梯改用地支加兩個數字的三碼密碼。）</p></article>
     <article><h3>交單</h3><p>缺東西可以先回一樓補給，再上去做。要收工，記得回管理室交單。沒做完也能領錢，做幾成領幾成。當然，得有人活著回來領。</p></article>
   </div>
-  <div class="contract"><div><h3>考核也是我負責</h3><p>一份合約跑十二趟，每四趟找我考核一次。我看這四趟加起來，派了幾件、做完幾件。三次都過，合約就算做滿。至於回程嘛，等一下再講。哪一次沒過，我就得請下一批來了。<br><br>差一點怎麼辦？嗯……報表是我在填的。你們公款要是還有剩，包個紅包，我可以幫忙補幾個百分點。差太多，我也不好交代。</p>
+  <div class="contract"><div><h3>考核也是我負責</h3><p>一份合約跑十二趟，每四趟找我考核一次。我看這四趟加起來，派了幾件、做完幾件。三次都過，合約就算做滿。哪一次沒過，我就得請下一批來了。<br><br>差一點怎麼辦？嗯……報表是我在填的。你們公款要是還有剩，包個紅包，我可以幫忙補幾個百分點。差太多，我也不好交代。</p>
       <p class="setting">（本段達成率＝四趟完成總件數 ÷ 四趟目標總件數。）</p></div>
-  <div class="ticks" aria-label="一份合約分三段，每段四趟"><span>第一段</span><span>第二段</span><span>第三段</span></div></div>
+  <div><div class="ticks" aria-label="一份合約分三段，每段四趟"><span>第一段</span><span>第二段</span><span>第三段</span></div>
+    <p>你問一樓牆上那些照片？前幾批同事啊。每次換人，置物櫃我都會清一清，照片倒是一張也沒摘過。<br><br>空著那幾格要掛誰的？你們先把這四趟做完再問。</p>
+    <p class="setting">（換下一批員工時，照片牆會保留，置物櫃裡的物品只會留下部分。）</p></div></div>
 </section></div>
 <section id="jobs" class="wrap duo">
   <div><div class="index">03　工作</div><h2>哪一位把包裹擱在門口？</h2>
     <p>信，投信箱就好。包裹，麻煩送進屋裡。你說門外有腳步聲，我相信。可是住戶也說他沒收到包裹。這一件，你要我怎麼算？</p>
+    <p>剛接完單，只有你的手機響？那是私下委託。有人想請你順手從住戶的櫃子裡拿樣東西。接不接隨你。做完給的購買券，自己收好。這筆我就不替你入公帳了。</p>
+    <p class="setting">（接單時，系統有機會把私下委託發給其中一人。單人也能收到，購買券歸個人。）</p>
     <figure><img loading="lazy" src="img/dispatch_phone_open.jpg" alt="玩家在管理室查看工作手機"><figcaption>工作手機<span>開發版實機截圖</span></figcaption></figure>
   </div>
   <dl class="list">
@@ -143,17 +147,8 @@
       <p class="setting">（戰利品可以出售，不計入工作進度。）</p></details>
   </div>
 </section>
-<section id="team" class="wrap">
-  <div class="index">08　單人與多人</div><h2>公款只有一份，先講好誰付錢。</h2>
-  <div class="flow">
-    <article><h3>一個人也能做完</h3><p>一個人來，單上的工作也都做得完。人多就分頭跑，用無線電報一下位置。派幾戶、發多少獎金，都看人數。怪物也會跟著多，這個不用我安排。</p></article>
-    <article><h3>只有你收到的委託</h3><p>有時候手機會收到私下委託，比方說，請你去住戶櫃子裡拿樣東西。你可以不接。做完拿到的購買券，歸你個人。就算今晚只有你值班，也可能收到。</p>
-      <p class="setting">（私下委託只發給個人，購買券不進共用錢包。）</p></article>
-    <article><h3>換下一批人</h3><p>一樓那面牆上掛的是前幾批同事的照片。換了人，照片還是會留著，置物櫃裡有時候也會剩幾樣東西。<br><br>你問空著那幾格要掛誰的？等會兒再說。</p></article>
-  </div>
-</section>
 <section id="endings" class="wrap">
-  <div class="index">09　結局</div><h2>回程的車，麻煩再點一次名。</h2>
+  <div class="index">08　結局</div><h2>回程的車，麻煩再點一次名。</h2>
   <p>來的時候幾個人？好。現在車上幾個人？<br>……你再數一次。這次連司機也算進去。</p>
   <p class="setting">（六種結局中，三種已有初版，三種尚未實作。以下可分開展開，內含劇透。）</p>
   <details><summary>合約做滿後，誰能回家？　·　三種結局</summary>
@@ -177,7 +172,7 @@
   </details>
 </section>
 <section id="art"><div class="wrap">
-  <div class="index">10　場景美術選案</div><h2>你會選哪一種公寓？</h2>
+  <div class="index">09　場景美術選案</div><h2>你會選哪一種公寓？</h2>
   <p class="intro">冷灰藍的色調、大片暗處、薄霧和燈下飄動的灰塵已經定了。這次想請你看門框的弧度、牆面的起伏，還有光落在桌上時，看不看得見筆觸。</p>
   <div class="tools"><div id="scenes" role="group" aria-label="選擇場景"></div><small>AI 模擬圖　／　點圖放大比較</small></div>
   <div id="cards"></div>
