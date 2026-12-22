@@ -6,6 +6,20 @@
 <meta name="theme-color" content="#0b1114">
 <title>異常公寓｜遊戲介紹與場景美術選案</title>
 <link rel="stylesheet" href="style.css?v=air-2">
+<style>
+#art .art-compare{margin-top:36px;font-size:15px;line-height:1.75;color:var(--muted)}
+#art .art-compare :is(h3,strong,th){color:var(--ink)}
+#art .art-compare small{display:none}
+#art .art-scroll{overflow-x:auto;margin-top:8px}
+#art .art-compare table{border-spacing:0;width:100%;min-width:796px;table-layout:fixed;text-align:left}
+#art .art-compare :is(th,td){padding:13px 14px;vertical-align:top;border-bottom:1px solid var(--line)}
+#art .art-compare th:first-child{width:126px;position:sticky;left:0;background:#11191e;border-right:1px solid var(--line)}
+#art .art-compare thead th{background:#1e292f;color:var(--red);vertical-align:middle}
+#art .art-compare ul{list-style:none;margin:22px 0 0;padding:0}
+#art .art-compare li+li{margin-top:6px}
+@media(max-width:948px){#art .art-compare small{display:block}#art .art-compare th:first-child{width:92px}#art .art-compare :is(th,td){padding:12px 10px}}
+@media(max-width:600px){#art .art-compare strong{display:block}#art .art-compare li{white-space:normal}#art .art-compare li+li{margin-top:14px}}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -195,6 +209,31 @@
   <p class="intro">冷灰藍的色調、大片暗處、薄霧和燈下飄動的灰塵已經定了。這次想請你看門框的弧度、牆面的起伏，還有光落在桌上時，看不看得見筆觸。</p>
   <div class="tools"><div id="scenes" role="group" aria-label="選擇場景"></div><small>AI 模擬圖　／　點圖放大比較</small></div>
   <div id="cards"></div>
+  <div class="art-compare">
+    <h3 id="art-compare-title">三種場景風格比較</h3>
+    <p class="setting">（圖片為 AI 模擬的美術方向，主要比較造型與材質表現。場景配置、家具、燈具及物件細節仍以後續設計為準。）</p>
+    <small>左右滑動查看三案 →</small>
+    <div class="art-scroll" tabindex="0" role="region" aria-labelledby="art-compare-title">
+      <table aria-labelledby="art-compare-title">
+        <thead><tr><th scope="col">比較項目</th><th scope="col">A．精緻微縮模型風格</th><th scope="col">B．手工雕塑世界</th><th scope="col">C．立體手繪世界</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">整體觀感</th><td>乾淨、圓潤，帶有精緻模型的質感</td><td>粗糙、厚重，帶有明顯的手作感</td><td>如同走進一幅具有立體空間的畫作</td></tr>
+          <tr><th scope="row">建築造型</th><td>門框、窗框與牆角大量採用圓角，輪廓規整</td><td>保留方正的建築結構，邊緣略有不規則起伏</td><td>以方正結構為主，部分輪廓帶有不規則的線條</td></tr>
+          <tr><th scope="row">牆面表現</th><td>表面平整，透過細微紋理與反光呈現質感</td><td>明顯的抹痕、凹凸、裂紋與不平整表面</td><td>透過不同深淺的色塊與筆觸表現牆面質感</td></tr>
+          <tr><th scope="row">地面表現</th><td>大面積連續且平滑，接縫較少</td><td>粗糙的水泥質感，可見磨損與裂痕</td><td>明顯的地磚分割，以色塊表現磨損與明暗</td></tr>
+          <tr><th scope="row">家具與物件</th><td>邊角圓潤，造型簡潔，表面細節較少</td><td>木紋、磨損與材質細節豐富，造型較接近現實</td><td>保留物件的主要結構，以筆觸與色塊概括細節</td></tr>
+          <tr><th scope="row">老舊感</th><td>較低，環境相對整潔</td><td>較強，能明顯看出建築的使用與老化痕跡</td><td>透過斑駁色塊、鏽色與筆觸呈現年代感</td></tr>
+          <tr><th scope="row">光影表現</th><td>光線過渡柔和，圓角處有明顯的反光</td><td>光線凸顯表面的凹凸與粗糙程度</td><td>光影與繪畫筆觸交疊，明暗具有色塊感</td></tr>
+          <tr><th scope="row">主要辨識特徵</th><td>圓角與模型感</td><td>表面起伏與手作感</td><td>筆觸與繪畫感</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>A｜造型風格化</strong> 從物件的輪廓、厚度與圓角建立風格。</li>
+      <li><strong>B｜表面風格化</strong> 從建築與物件表面的凹凸、粗糙與不規則感建立風格。</li>
+      <li><strong>C｜繪畫風格化</strong> 從顏色、筆觸與明暗色塊建立風格。</li>
+    </ul>
+  </div>
   <div class="reply">
     <div><h3>整棟公寓，你想選哪一案？</h3><p>走廊、大廳、管理室可以有不同的偏好，寫在意見欄就好。這次先挑場景，人物和怪物造型另談。</p>
     <div id="vote" role="group" aria-label="整體偏好"></div></div>
