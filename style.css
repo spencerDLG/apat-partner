@@ -154,3 +154,18 @@ dialog::backdrop{background:#030609ee}
 p.setting{display:block;color:#ff7979;font-size:.875rem;line-height:1.7;margin:10px 0 16px;letter-spacing:.02em}
 p:not(.setting):has(+p.setting){margin-bottom:0}
 .setting+.setting{margin-top:-8px}
+
+.directory,.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;row-gap:28px;margin:36px 0 54px}
+.directory dl{display:grid;grid-template-columns:auto 1fr;margin-top:18px;border-top:1px solid var(--line)}
+.directory dt{font:600 15px/1.9 monospace;color:#f2eee6;letter-spacing:0}
+.directory dd{color:var(--ink);font-weight:600}
+.directory dd p,.routes p{margin:4px 0 0;font-weight:400}
+.directory dd p:not(.setting){font-size:16px}
+.directory .setting{margin-top:10px}
+#endings details:first-of-type{margin-top:30px}
+.routes{grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;row-gap:24px;margin:8px 0 26px}
+.routes.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+#endings details h3{font-family:var(--serif);margin-bottom:10px}
+#endings details .setting{margin:12px 0 22px}
+@media(max-width:980px){.directory,.routes,.routes.pair{grid-template-columns:1fr;row-gap:20px}.routes article:last-child .setting{margin-bottom:0}}
+@media(max-width:740px){.directory dt{font-size:14px}.directory dd{padding-left:14px}#endings summary{font-size:16px}}

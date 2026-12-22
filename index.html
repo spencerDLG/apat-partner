@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1114">
 <title>異常公寓｜遊戲介紹與場景美術選案</title>
-<link rel="stylesheet" href="style.css?v=4e4d42e">
+<link rel="stylesheet" href="style.css?v=floors-1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -16,7 +16,7 @@
 <header><div class="bar">
   <a class="brand" href="#top"><svg><use href="#mark"/></svg>異常公寓</a>
   <nav id="nav" aria-label="章節">
-    <a href="#story">故事</a><a href="#loop">怎麼玩</a><a href="#jobs">工作</a><a href="#places">公寓</a><a href="#monsters">怪物</a><a href="#life">倒地與死亡</a><a href="#items">道具</a><a href="#team">多人</a>
+    <a href="#story">故事</a><a href="#loop">怎麼玩</a><a href="#jobs">工作</a><a href="#places">樓層</a><a href="#monsters">怪物</a><a href="#life">倒地與死亡</a><a href="#items">道具</a><a href="#team">多人</a><a href="#endings">結局</a>
   </nav>
   <a class="artlink" href="#art">美術選案 <svg><use href="#arrow"/></svg></a>
   <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="章節選單"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
@@ -57,7 +57,7 @@
       <p class="setting">（第一次交單後，電梯改用地支加兩個數字的三碼密碼。）</p></article>
     <article><h3>交單</h3><p>缺東西可以先回一樓補給，再上去做。要收工，記得回管理室交單。沒做完也能領錢，做幾成領幾成。當然，得有人活著回來領。</p></article>
   </div>
-  <div class="contract"><div><h3>考核也是我負責</h3><p>一份合約跑十二趟，每四趟找我考核一次。我看這四趟加起來，派了幾件、做完幾件。三次都過，債就清了。哪一次沒過，我就得請下一批來了。<br><br>差一點怎麼辦？嗯……報表是我在填的。你們公款要是還有剩，包個紅包，我可以幫忙補幾個百分點。差太多，我也不好交代。</p>
+  <div class="contract"><div><h3>考核也是我負責</h3><p>一份合約跑十二趟，每四趟找我考核一次。我看這四趟加起來，派了幾件、做完幾件。三次都過，合約就算做滿。至於回程嘛，等一下再講。哪一次沒過，我就得請下一批來了。<br><br>差一點怎麼辦？嗯……報表是我在填的。你們公款要是還有剩，包個紅包，我可以幫忙補幾個百分點。差太多，我也不好交代。</p>
       <p class="setting">（本段達成率＝四趟完成總件數 ÷ 四趟目標總件數。）</p></div>
   <div class="ticks" aria-label="一份合約分三段，每段四趟"><span>第一段</span><span>第二段</span><span>第三段</span></div></div>
 </section></div>
@@ -77,16 +77,37 @@
   </dl>
 </section>
 <section id="places" class="wrap">
-  <div class="index">04　公寓</div><h2>電梯停了？還有外梯啊。</h2>
+  <div class="index">04　樓層與公寓</div><h2>你們是去送信，怎麼跑去看電影了？</h2>
+  <p>喔，你說電梯一開，旁邊就是電影院。對，那層一半是住戶，一半是影廳。<br>所以我再問一次，信呢？</p>
+  <p class="setting">（以下樓號供合作討論時對照。第一趟可按樓層數字，試用期後請照派遣單上的三碼密碼搭電梯。）</p>
+  <div class="directory">
+    <div><h3>值班要跑的地方</h3>
+    <dl>
+      <dt>31–33F</dt><dd>試用期住宅<p>頭一趟固定跑這三層。趁這裡還沒怪物，先把工作學會。</p></dd>
+      <dt>14–30F</dt><dd>一般派遣住宅<p>第二趟起，每張單挑連續三層。碰到一層有兩個去處，記得工作都在住宅這一邊。</p></dd>
+      <dt>9F</dt><dd>複製機<p>要替同事做一副新身體，帶他的 ID 卡上來。卡別拿錯了。</p></dd>
+      <dt>8F</dt><dd>浴室區<p>身上開始發黑就去洗一洗。人已經黑化癱瘓了，得請同事搬進浴池。</p></dd>
+      <dt>1F</dt><dd>大廳與管理室<p>接單、交單、買東西、考核，都回來找我。對，都是我。</p></dd>
+      <dt>地下</dt><dd>垃圾區與異界<p>丟進滑道的袋子去了垃圾區，還有人專程下去翻詛咒道具。至於被回收者拖走的身體，得去異界找。</p></dd>
+    </dl>
+    <p class="setting">（8F、9F 是特殊樓層，可主動前往。派遣和私下委託都不會派到這兩層。異界不能搭一般電梯抵達。）</p></div>
+    <div><h3>跟住戶共用一層的場所</h3>
+    <dl>
+      <dt>29F</dt><dd>畫廊<p>要走外梯，得一路穿過展間，門在最裡面。畫可以下次再看。</p></dd>
+      <dt>26F</dt><dd>植物園<p>室內那一大片都是植物園。逛完從後門走，沿著走廊就能繞回住宅。</p></dd>
+      <dt>23F</dt><dd>共同視認餐廳<p>你說桌上有東西，他說沒有？兩位先別吵，你們兩個看到什麼，分開跟我講。</p><p class="setting">（餐廳正在測試多人視線與觀察判定，正式觸發條件待定。）</p></dd>
+      <dt>19F</dt><dd>游泳池<p>外梯門在泳池對面。人在水裡，燈一閃就趕快上岸。要是全熄了還沒上來，先別動。</p></dd>
+      <dt>17F</dt><dd>電影院<p>找外梯的留在住宅這邊。進了影廳才想起還有包裹沒送，從後門繞回來就好。</p></dd>
+    </dl>
+    <p class="setting">（五個場所目前位置固定，均可進入。電影院、植物園與畫廊的正式異常玩法尚未定案。）</p></div>
+  </div>
+  <h3>電梯停了？還有外梯啊。</h3>
   <div class="places">
     <figure><img loading="lazy" src="img/lift_panel.jpg" alt="電梯內的地支按鍵"><figcaption>電梯</figcaption><p>試用期過後，先按一個地支，再按兩個數字。每層的密碼都固定。回一樓那組我就貼在面板上，這組總找得到了吧？</p></figure>
     <figure><img loading="lazy" src="img/show_stairs.jpg" alt="公寓外牆的樓梯"><figcaption>外圍逃生梯</figcaption><p>要上要下，在平台上先想好。腳一踩上第一階，就只能往那個方向走了。</p></figure>
     <figure><img loading="lazy" src="img/show_otherworld.jpg" alt="黑暗中亮著紅光的地下空間"><figcaption>異界</figcaption><p>回收者把你的屍體拖進黑霧了？那得麻煩你自己跑一趟公寓底下。你現在是幽靈，認得自己的身體吧？</p></figure>
   </div><small>以上為開發版實機截圖</small>
   <details><summary>住宅走廊有什麼異常？</summary><p>有些樓層一次只亮一區，走到哪，燈開到哪。偶爾回頭看一下，暗處的東西可能變了。還有些樓層，背對電梯往前走，人會越走越小。對，我說的是人。</p></details>
-  <details><summary>哪些地方可以繞去看看？</summary><p>游泳池、老電影院、室內植物園，有些住宅旁邊就通得到。去泳池的聽一下，燈一閃就趕快上岸。萬一燈全熄了，你還泡在裡頭，先別動。</p><p class="setting">（開發進度｜畫廊規劃成單向動線，出口在最深處。餐廳正在測試兩個人一起看東西會發生什麼事，觸發條件還在調整。）</p></details>
-  <details><summary>丟進滑道的袋子去了哪裡？</summary><p>都堆在公寓底下的垃圾區。有人專程下去翻詛咒道具。平常請他收個垃圾，倒沒看他這麼勤快。</p></details>
-  <details><summary>8 樓和 9 樓能做什麼？</summary><p>這兩層我不派工作。要洗掉黑化，去八樓浴室。要替同事做一副新身體，帶他的 ID 卡去九樓找複製機。卡別拿錯了。</p></details>
 </section>
 <div class="band"><section id="monsters" class="wrap duo">
   <div><div class="index">05　怪物</div><h2>走廊那個拖袋子的，我知道。</h2>
@@ -128,11 +149,35 @@
     <article><h3>一個人也能做完</h3><p>一個人來，單上的工作也都做得完。人多就分頭跑，用無線電報一下位置。派幾戶、發多少獎金，都看人數。怪物也會跟著多，這個不用我安排。</p></article>
     <article><h3>只有你收到的委託</h3><p>有時候手機會收到私下委託，比方說，請你去住戶櫃子裡拿樣東西。你可以不接。做完拿到的購買券，歸你個人。就算今晚只有你值班，也可能收到。</p>
       <p class="setting">（私下委託只發給個人，購買券不進共用錢包。）</p></article>
-    <article><h3>換下一批人</h3><p>一樓那面牆上掛的是前幾批同事的照片。換了人，照片還是會留著，置物櫃裡有時候也會剩幾樣東西。<br><br>好啦，講習就到這裡。剛才問我空著那幾格要掛誰的，下班再來找我。</p></article>
+    <article><h3>換下一批人</h3><p>一樓那面牆上掛的是前幾批同事的照片。換了人，照片還是會留著，置物櫃裡有時候也會剩幾樣東西。<br><br>你問空著那幾格要掛誰的？等會兒再說。</p></article>
   </div>
 </section>
+<section id="endings" class="wrap">
+  <div class="index">09　結局</div><h2>回程的車，麻煩再點一次名。</h2>
+  <p>來的時候幾個人？好。現在車上幾個人？<br>……你再數一次。這次連司機也算進去。</p>
+  <p class="setting">（六種結局中，三種已有初版，三種尚未實作。以下可分開展開，內含劇透。）</p>
+  <details><summary>合約做滿後，誰能回家？　·　三種結局</summary>
+    <div class="routes">
+      <article><h3>合約做滿</h3><p>十二趟，三次考核，都過了。你那筆債，今天算清了。好啦，回家吧。</p><p class="setting">（初版｜通過第三段考核，沒有觸發其他合約分支，員工還清債務。目前以「合約已滿」字幕收尾。）</p></article>
+      <article><h3>換邊玩一晚</h3><p>各位做得這麼好，公司想再留你們一晚。制服在這，車鑰匙拿去。今晚換你們去接新人。</p><p class="setting">（規劃中｜整隊都獲得「它」的高度好感，合約後多留一晚接送新員工。門檻與可操作範圍未定。）</p></article>
+      <article><h3>它選了一個人</h3><p>你說少了一個？我知道。你手上那張是來的時候的名單。回程的在背面。</p><p class="setting">（初版｜「它」格外偏愛一名員工時，那個人會被留下。下一批人上樓工作，可能遇到他變成的怪物。）</p></article>
+    </div>
+    <p class="setting">（好感度由系統分別記錄，玩家看不到分數。單人觸發兩個好感分支的優先順序尚未定案。）</p>
+  </details>
+  <details><summary>地下停車場的車，還能載誰？　·　兩種探索結局</summary>
+    <div class="routes pair">
+      <article><h3>劍陣封印</h3><p>樓上那幾位，別等電梯了！走外梯到一樓，從後門下去。地下那一組，找牆上震開的口子。B1 停車場會合。</p><p class="setting">（規劃中｜在異界深處完成劍陣，整棟樓開始震動，電梯停用。兩路人馬必須趕回停車場，搭廂型車撤離。）</p></article>
+      <article><h3>讓廟公安息</h3><p>那只木箱要上車？……好。後面清個位置，放穩一點。</p><p class="setting">（規劃中｜循香煙找到密道，從地基石室搬出封著廟公的木箱，送上廂型車。下一批人封印時，得自己找路。）</p></article>
+    </div>
+  </details>
+  <details><summary>照片牆掛滿以後呢？　·　跨批次結局</summary>
+    <h3>它大暴走</h3>
+    <p>那面牆我每天都看。昨天明明還有一個空位。<br>……各位，先離開大樓。</p>
+    <p class="setting">（初版｜歷批員工的照片逐漸掛滿，目前只有暴走字幕，確切觸發時機仍待確認。正式演出中，只有這個結局能看見「它」的本體破樓而出，隨後另一個上位存在將它壓回去。）</p>
+  </details>
+</section>
 <section id="art"><div class="wrap">
-  <div class="index">09　場景美術選案</div><h2>你會選哪一種公寓？</h2>
+  <div class="index">10　場景美術選案</div><h2>你會選哪一種公寓？</h2>
   <p class="intro">冷灰藍的色調、大片暗處、薄霧和燈下飄動的灰塵已經定了。這次想請你看門框的弧度、牆面的起伏，還有光落在桌上時，看不看得見筆觸。</p>
   <div class="tools"><div id="scenes" role="group" aria-label="選擇場景"></div><small>AI 模擬圖　／　點圖放大比較</small></div>
   <div id="cards"></div>
