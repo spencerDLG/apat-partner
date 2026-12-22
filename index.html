@@ -39,10 +39,9 @@
 </div>
 <section id="story" class="wrap duo">
   <div><div class="index">01　故事</div><h2>第一天上夜班。</h2>
-  <p>為了還債，你應徵了物業公司的夜班。入夜後，公司的廂型車來接你。你在車上簽了合約，按下手印，領到一張 ID 卡。</p>
-  <p>公寓一樓掛著一排員工照。前幾批的人都在上面，旁邊還空著幾格。</p>
-  <p>你的工作是替住戶送信、收垃圾、關窗。第一趟很順利。回到管理室交單時，廣播響了。</p>
-  <blockquote>「試用期結束。」</blockquote></div>
+  <p>討債公司逼你到一棟公寓值夜班，用工作抵債。</p>
+  <p>天一黑，物業公司的廂型車就來接你。你在車上簽了合約，按下手印，領到一張 ID 卡。</p>
+  <p>到了公寓，先去一樓管理室領派遣單。送信、收垃圾、進屋把窗戶關好。單上寫的都是些日常雜事。</p></div>
   <figure><img src="img/show_1F_lobby.jpg" alt="開發中的一樓大廳、櫃台與樓梯"><figcaption>1F　一樓大廳<span>開發版實機截圖</span></figcaption>
   <p class="note">遊戲設定在現代台灣，規劃單人或最多 5 人合作。現在可玩單人，連線和語音仍在除錯版測試。以下介紹包含開發中的玩法。</p></figure>
 </section>
@@ -50,11 +49,11 @@
 <section id="loop" class="wrap">
   <div class="index">02　怎麼玩</div><h2>一張派遣單，跑三層樓。</h2>
   <div class="flow">
-    <article><h3>接單</h3><p>每批員工的第一趟只有一張單，固定跑 31、32、33 樓。住宅裡沒有怪物，電梯按樓層數字就能到。</p></article>
-    <article><h3>上樓</h3><p>第二趟起，全隊從兩張單選一張。電梯面板換成十二地支，照單上的三碼密碼上樓。連跑三層，每層的工作都不同，件數看派遣單。</p></article>
+    <article><h3>接單</h3><p>試用期只有一張單，第二趟起才有兩張讓全隊挑。每張單跑三層，每層做一種工作，要做幾件都寫在單上。</p></article>
+    <article><h3>上樓</h3><p>第一趟按樓層數字就能上樓，住宅裡也沒有怪物。交單後，公寓宣布「試用期結束」。再進電梯，就得照派遣單輸入三碼密碼。</p></article>
     <article><h3>交單</h3><p>中途回一樓可以補給，再上去繼續做。就算還差幾件，只要有人活著回管理室交單，就能按完成比例領錢。</p></article>
   </div>
-  <div class="contract"><div><h3>做滿一份合約</h3><p>每四趟考核一次，連過三段才算做滿。差一點時可以花公款買通，但能補的幅度有限。沒過，公司就換下一批人。</p></div>
+  <div class="contract"><div><h3>做滿一份合約</h3><p>每四趟考核一次。差一點就能過關時，可以花公款買通，但能補的進度有限。三次考核都通過，你就還清了債。中途沒過，公司就換下一批人。</p></div>
   <div class="ticks" aria-label="一份合約分三段，每段四趟"><span>第一段</span><span>第二段</span><span>第三段</span></div></div>
 </section></div>
 <section id="jobs" class="wrap duo">
@@ -75,7 +74,7 @@
 <section id="places" class="wrap">
   <div class="index">04　公寓</div><h2>電梯之外，還有一條路。</h2>
   <div class="places">
-    <figure><img loading="lazy" src="img/lift_panel.jpg" alt="電梯內的地支按鍵"><figcaption>電梯</figcaption><p>每層的密碼固定。多跑幾趟，你會開始記得哪三個字能把你送回熟悉的地方。</p></figure>
+    <figure><img loading="lazy" src="img/lift_panel.jpg" alt="電梯內的地支按鍵"><figcaption>電梯</figcaption><p>每層的密碼都固定，先按一個地支，再按兩個數字。忘了怎麼回一樓？密碼就印在面板上。</p></figure>
     <figure><img loading="lazy" src="img/show_stairs.jpg" alt="公寓外牆的樓梯"><figcaption>外圍逃生梯</figcaption><p>電梯停了也能走外梯。先在平台上想好要往哪裡走，踩上第一階就只能沿著那個方向前進。</p></figure>
     <figure><img loading="lazy" src="img/show_otherworld.jpg" alt="黑暗中亮著紅光的地下空間"><figcaption>異界</figcaption><p>回收者把屍體拖進黑霧後，幽靈得下到公寓底下，在這裡找回自己的身體。</p></figure>
   </div><small>以上為開發版實機截圖</small>
@@ -102,9 +101,10 @@
 <section id="life" class="wrap duo">
   <figure><img loading="lazy" src="img/lift_recovery.jpg" alt="一樓亮著紅燈的回收電梯"><figcaption>回收電梯<span>開發版實機截圖</span></figcaption></figure>
   <div><div class="index">06　倒地與死亡</div><h2>把人帶回來。</h2>
-    <p>受傷倒地後，你還能慢慢爬，隊友可以把你扶起來。倒地次數用完再受致命傷，就得看這具身體黑化到什麼程度。</p>
-    <details open><summary>死亡後，誰去找身體？</summary><p>一般死亡後，你會變成幽靈，能穿門，卻拿不起東西。趁回收者還沒帶走屍體，隊友可以把它搬進回收電梯。救得回來，身體也會更黑一點。來不及搶回，就得去異界找。</p></details>
-    <details><summary>黑化到 100% 會怎樣？</summary><p>黑化越深，你在暗處看得越清楚，怪物也越容易發現你。即使到了 100%，你仍能走動和工作。如果倒地次數已經用完，這時再受致命傷，就會黑化癱瘓。</p><p>多人時，隊友能把你搬去 8 樓浴池救回來。單人派遣時，公寓會直接吞噬你。這一趟失敗，你會回到一樓接單前的狀態。</p></details>
+    <p>受傷倒地後，你還能慢慢爬，隊友也能把你扶起來。用完倒地次數後再受致命傷，能不能用回收電梯救人，就得看身體黑化到什麼程度。</p>
+    <details open><summary>死亡後，誰去找身體？</summary><p>一般死亡後，你會變成幽靈，能穿門，卻拿不起東西。隊友要搶在回收者之前，把你的屍體搬進回收電梯。你會活過來，但身體也會變黑一點。要是屍體被拖進黑霧，你就得自己去異界找回來。</p></details>
+    <details><summary>黑化到 100% 會怎樣？</summary><p>黑色從指尖開始，慢慢往全身蔓延。你在暗處看得越來越清楚，怪物也越容易發現你。即使到了 100%，你仍能走動和工作。如果倒地次數已經用完，這時再受致命傷，就會黑化癱瘓。</p><p>多人時，隊友能把你搬去 8 樓浴池救回來。單人派遣時，公寓會直接吞噬你。這一趟失敗，你會回到一樓接單前的狀態。</p></details>
+    <details id="assimilation"><summary>車上的手印代表什麼？（劇透）</summary><p>你在合約上按下手印，也把身體交給了公寓。地底的「它」會吸收、同化死去或黑化的員工。你看見指尖變黑時，同化已經開始了。</p></details>
   </div>
 </section>
 <section id="items" class="wrap duo">
@@ -120,7 +120,7 @@
   <div class="flow">
     <article><h3>一個人也能做完</h3><p>必要工作都能獨自完成。有隊友時能分頭跑，用無線電報位置。派送戶數、怪物數量和獎金也會跟著人數調整。</p></article>
     <article><h3>只有你收到的委託</h3><p>手機偶爾會震一下，有人私下請你從住戶櫃子裡取走一件東西。你可以拒絕。接了並做完，購買券只給你。單人也可能接到這類委託。</p></article>
-    <article><h3>換下一批人</h3><p>夜班賺來的錢要拿去買裝備，還是留著過考核？要是合約沒能繼續，下一批人來時，照片牆還在，置物櫃裡也可能留著幾件東西。</p></article>
+    <article><h3>換下一批人</h3><p>一樓的照片牆上，掛著前幾批員工的照片，旁邊還空著幾格。換下一批人來上班時，照片會留下來，置物櫃裡也可能還有上一批用過的東西。</p></article>
   </div>
 </section>
 <section id="art"><div class="wrap">
