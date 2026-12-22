@@ -30,7 +30,7 @@
 <header><div class="bar">
   <a class="brand" href="#top"><svg><use href="#mark"/></svg>異常公寓</a>
   <nav id="nav" aria-label="章節">
-    <a href="#story">故事</a><a href="#loop">怎麼玩</a><a href="#jobs">工作</a><a href="#places">樓層</a><a href="#monsters">怪物</a><a href="#life">倒地與死亡</a><a href="#items">道具</a><a href="#endings">結局</a>
+    <a href="#story">故事</a><a href="#loop">怎麼玩</a><a href="#jobs">工作</a><a href="#items">道具</a><a href="#places">樓層</a><a href="#monsters">怪物</a><a href="#life">倒地與死亡</a><a href="#endings">結局</a>
   </nav>
   <a class="artlink" href="#art">美術選案 <svg><use href="#arrow"/></svg></a>
   <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="章節選單"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
@@ -96,8 +96,18 @@
     <dt>派送包裹</dt><dd>放進指定住戶家裡就算送到，不必留下來等人簽收，你說門沒鎖?沒鎖就沒鎖，管那麼多幹嘛。</dd>
   </dl>
 </section>
+<section id="items" class="wrap duo">
+  <div><div class="index">04　道具</div><h2>頭燈要不要順便帶一盞？符不買一下嗎?</h2><p>對，商店也是我顧。你現在覺得手電筒就夠了，等一下兩手抱著垃圾袋，走廊的燈一滅，你就知道我為什麼問了。</p></div>
+  <div>
+    <details open><summary>工具與補給</summary><p>手電筒、頭燈都能照路。東西多就用推車。受傷有繃帶，跑不動有提神飲料。背心買了記得穿，放在包包裡是要保護什麼？</p></details>
+    <details><summary>符與法器</summary><p>公寓裡找得到驅邪符、符水跟天蓬尺。你先跟我講，碰到的是實體還是靈體，我才知道該叫你拿哪一樣。</p>
+</details>
+    <details><summary>戰利品與詛咒裝備</summary><p>你說櫃子、抽屜裡翻到的東西我收不收。你是搶匪還是來上班的，我是能收啦，但價格不會高，你也知道的，收這種東西有風險嘛。<br><br>還有，那個看起來不妙的東西我是建議不要穿啦，上一個穿的說他跑得飛快，但脫不下來。別說我沒講喔。</p>
+      <p class="setting">（戰利品可以出售，不計入工作進度。）</p></details>
+  </div>
+</section>
 <section id="places" class="wrap">
-  <div class="index">04　樓層與公寓</div><h2>你們是去送信，怎麼跑去看電影了？</h2>
+  <div class="index">05　樓層與公寓</div><h2>你們是去送信，怎麼跑去看電影了？</h2>
   <p>喔，你說電梯一開，旁邊就是電影院。對，那層一半是住戶，一半是影廳。<br>所以我再問一次，信呢？</p>
   <p class="setting">（樓層為系統代號。實際顯示會是隨機號碼。）</p>
   <div class="directory">
@@ -139,7 +149,7 @@
   </div>
 </section>
 <div class="band"><section id="monsters" class="wrap duo">
-  <div><div class="index">05　怪物</div><h2>有髒東西在追你，呸呸呸別亂說話。</h2>
+  <div><div class="index">06　怪物</div><h2>有髒東西在追你，呸呸呸別亂說話。</h2>
     <p>前幾批也反映過。那個叫拖囊者，專挑手上拿著工作物品的人追。信放在背包裡沒事，一拿出來，牠就盯上你了。</p>
     <p>聽見拖袋聲，先把信放下，空著手等一會兒，牠才會走。等牠走遠了，再把信撿起來投。</p>
     <p class="note">你問我怎麼不在單上註明哪層有髒東西？我也得等你們上去才知道啊。上去以後，自己留意燈光和走廊裡的聲音。</p>
@@ -158,7 +168,7 @@
 </section></div>
 <section id="life" class="wrap duo">
   <figure><img loading="lazy" src="img/lift_recovery.jpg" alt="一樓亮著紅燈的回收電梯"><figcaption>回收電梯<span>開發版實機截圖</span></figcaption></figure>
-  <div><div class="index">06　倒地與死亡</div><h2>受傷了?這又沒什麼。</h2>
+  <div><div class="index">07　倒地與死亡</div><h2>受傷了?這又沒什麼。</h2>
     <p>啊人都趴在地上了，你們還站在那邊看？趕快去扶他起來啊。人家也是肉做的，哪禁得起你們這樣三番兩次地折騰。哪天扶不起來了，就換你們扛了。</p>
     <details open><summary>你說沒氣了？</summary><p>電擊器用過嗎?沒錢買?不然電梯下面那個回收紐有看到嗎?把身體扛進去，人就活過來了。怎麼活的你就別問了，反正我來上班的時候就有這台了。<br/>
       啊不過也不是白白讓你活過來的，每搭一次，身上就會再黑一點。所以沒事還是少搭比較好。<br/>
@@ -168,16 +178,6 @@
     <details open><summary>葛了？</summary><p>沒死沒死，靈魂出竅有沒有聽過，看到那個傢伙出來的霧了嗎，跟上去身體拿得回來的啦。</p></details>
     <details><summary>全身都黑了？還要上班嗎?</summary><p>能走就能上班啊，你錢是還清了嗎?身體越黑，你在暗處會看得更清楚，怪物也更容易發現你，有好有壞啦。</p><p>就算全身都黑了，照樣能走。但再挨一下要命的，整個人就會癱在那邊。這種的記得送去泡個澡，不要又給我塞進回收電梯。</p></details>
   
-  </div>
-</section>
-<section id="items" class="wrap duo">
-  <div><div class="index">07　道具</div><h2>頭燈要不要順便帶一盞？符不買一下嗎?</h2><p>對，商店也是我顧。你現在覺得手電筒就夠了，等一下兩手抱著垃圾袋，走廊的燈一滅，你就知道我為什麼問了。</p></div>
-  <div>
-    <details open><summary>工具與補給</summary><p>手電筒、頭燈都能照路。東西多就用推車。受傷有繃帶，跑不動有提神飲料。背心買了記得穿，放在包包裡是要保護什麼？</p></details>
-    <details><summary>符與法器</summary><p>公寓裡找得到驅邪符、符水跟天蓬尺。你先跟我講，碰到的是實體還是靈體，我才知道該叫你拿哪一樣。</p>
-</details>
-    <details><summary>戰利品與詛咒裝備</summary><p>你說櫃子、抽屜裡翻到的東西我收不收。你是搶匪還是來上班的，我是能收啦，但價格不會高，你也知道的，收這種東西有風險嘛。<br><br>還有，那個看起來不妙的東西我是建議不要穿啦，上一個穿的說他跑得飛快，但脫不下來。別說我沒講喔。</p>
-      <p class="setting">（戰利品可以出售，不計入工作進度。）</p></details>
   </div>
 </section>
 <section id="endings" class="wrap">
