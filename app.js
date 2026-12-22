@@ -47,7 +47,32 @@ function press(id,chosen){
 options('scenes',scenes,i=>{scene=i;render()});
 options('switchScene',scenes,i=>{scene=i;render()});
 options('switchStyle',letters,i=>{style=i;zoom()});
+const lights=[...document.querySelectorAll('.light-studies figure')];
+let lightIndex=0;
+options('switchLight',['霧氣','浮塵','冷暖光'],i=>{lightIndex=i;zoom()});
+function openViewer(light){
+  const viewer=$('viewer');
+  viewer.toggleAttribute('data-light',light);
+  viewer.setAttribute('aria-label',light?'放大比較環境氛圍與燈光':'放大比較場景');
+  $('switchLight').hidden=!light;
+  $('switchScene').hidden=light;
+  $('switchStyle').hidden=light;
+  zoom();
+  viewer.showModal();
+}
+lights.forEach((figure,i)=>{
+  figure.querySelector('button').onclick=()=>{lightIndex=i;openViewer(true)};
+});
 function zoom(){
+  if($('viewer').hasAttribute('data-light')){
+    const figure=lights[lightIndex];
+    const image=figure.querySelector('img');
+    $('caption').textContent=figure.querySelector('figcaption').textContent;
+    $('big').src=image.src;
+    $('big').alt=image.alt;
+    press('switchLight',lightIndex);
+    return;
+  }
   $('caption').textContent=scenes[scene]+'　／　'+letters[style]+'．'+styles[style];
   $('big').src=pictures[scene][style];
   $('big').alt=$('caption').textContent;
@@ -68,7 +93,7 @@ function render(){
 styles.forEach((name,i)=>{
   const el=document.createElement('article');
   el.innerHTML='<button class="pic"><img alt=""><svg><use href="#expand"/></svg></button><h3><em>'+letters[i]+'</em>'+name+'</h3><p></p>';
-  el.querySelector('button').onclick=()=>{style=i;zoom();$('viewer').showModal()};
+  el.querySelector('button').onclick=()=>{style=i;openViewer(false)};
   $('cards').appendChild(el);
 });
 render();
@@ -76,7 +101,11 @@ $('close').onclick=()=>$('viewer').close();
 $('viewer').onclick=e=>{if(e.target===$('viewer'))$('viewer').close()};
 $('viewer').onkeydown=e=>{
   if(['ArrowLeft','ArrowRight'].includes(e.key)){
-    e.preventDefault();style=(style+(e.key==='ArrowRight'?1:2))%3;zoom();
+    e.preventDefault();
+    const step=e.key==='ArrowRight'?1:-1;
+    if($('viewer').hasAttribute('data-light')) lightIndex=(lightIndex+step+lights.length)%lights.length;
+    else style=(style+step+styles.length)%styles.length;
+    zoom();
   }
 };
 const choices=[...letters,'都不選'];

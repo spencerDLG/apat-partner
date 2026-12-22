@@ -20,7 +20,10 @@
 @media(max-width:948px){#art .art-compare small{display:block}#art .art-compare th:first-child{width:92px}#art .art-compare :is(th,td){padding:12px 10px}}
 @media(max-width:600px){#art .art-compare strong{display:block}#art .art-compare li{white-space:normal}#art .art-compare li+li{margin-top:14px}}
 #art .light-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0 44px}
-#art .light-studies a{display:block;cursor:zoom-in}
+#viewer [hidden]{display:none}
+#switchLight{flex-wrap:wrap}
+#viewer[data-light] #big{aspect-ratio:1408/768}
+#viewer[data-light] #close{flex-shrink:0}
 #art .light-studies img{aspect-ratio:auto;height:auto}
 #art .light-studies figcaption{margin:14px 0 4px;font-size:18px}
 #art .light-studies p{margin:0;font-size:15px}
@@ -217,9 +220,9 @@
   <p class="intro">公寓裡的燈只照亮一小塊地方。站在燈下，能看清空氣裡飄的灰塵。再往前看，門和牆慢慢隱進冷灰藍的霧裡，只剩遠處一點紅光。</p>
   <p class="setting">（光影與氛圍方向已確定。這三張圖只用來說明光線、霧氣與色調，圖中的走廊格局、建築造型和擺設都不代表定案。）</p>
   <div class="light-studies">
-    <figure><a href="img/light-fog.webp" target="_blank" rel="noopener"><img width="1408" height="768" loading="lazy" src="img/light-fog.webp" alt="壁燈照亮近處的霧，遠方只看得見一點紅光，另開原圖"></a><figcaption>霧中的能見度</figcaption><p>近處的牆角還看得清楚，走廊盡頭已經看不出輪廓。</p></figure>
-    <figure><a href="img/light-dust.webp" target="_blank" rel="noopener"><img width="1408" height="768" loading="lazy" src="img/light-dust.webp" alt="冷白吊燈下的浮塵與地面光斑，另開原圖"></a><figcaption>燈下的浮塵</figcaption><p>灰塵飄進光束才看得見，兩側的門和鞋架留在暗處。</p></figure>
-    <figure><a href="img/light-color.webp" target="_blank" rel="noopener"><img width="1408" height="768" loading="lazy" src="img/light-color.webp" alt="冷灰藍的走廊裡有一盞偏暖的吊燈與遠處的紅色指示燈，另開原圖"></a><figcaption>冷暖光與紅色亮點</figcaption><p>吊燈下帶一點暖色，四周仍偏冷。視線很容易被遠處的紅燈吸引。</p></figure>
+    <figure><button type="button" class="pic" aria-label="放大比較霧中的能見度"><img width="1408" height="768" loading="lazy" src="img/light-fog.webp" alt="壁燈照亮近處的霧，遠方只看得見一點紅光"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption>霧中的能見度</figcaption><p>近處的牆角還看得清楚，走廊盡頭已經看不出輪廓。</p></figure>
+    <figure><button type="button" class="pic" aria-label="放大比較燈下的浮塵"><img width="1408" height="768" loading="lazy" src="img/light-dust.webp" alt="冷白吊燈下的浮塵與地面光斑"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption>燈下的浮塵</figcaption><p>灰塵飄進光束才看得見，兩側的門和鞋架留在暗處。</p></figure>
+    <figure><button type="button" class="pic" aria-label="放大比較冷暖光與紅色亮點"><img width="1408" height="768" loading="lazy" src="img/light-color.webp" alt="冷灰藍的走廊裡有一盞偏暖的吊燈與遠處的紅色指示燈"><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption>冷暖光與紅色亮點</figcaption><p>吊燈下帶一點暖色，四周仍偏冷。視線很容易被遠處的紅燈吸引。</p></figure>
   </div>
   <h2 class="environment-title">環境、建築與物件風格</h2>
   <p class="intro">這裡才是要請你選的部分。切換住宅走廊、一樓大廳和管理室，比較 A、B、C 三案的門框弧度、牆面起伏和家具表面的筆觸。哪一種最適合整棟公寓？</p>
@@ -257,7 +260,7 @@
 <dialog id="viewer" aria-label="放大比較場景">
   <div class="viewerbar"><span id="caption" aria-live="polite"></span><button id="close" aria-label="關閉大圖">✕</button></div>
   <img id="big" alt="放大的場景模擬圖">
-  <div class="viewerbar"><div id="switchScene" role="group" aria-label="切換場景"></div><div id="switchStyle" role="group" aria-label="切換美術方案"></div></div>
+  <div class="viewerbar"><div id="switchLight" role="group" aria-label="切換燈光示意圖" hidden></div><div id="switchScene" role="group" aria-label="切換場景"></div><div id="switchStyle" role="group" aria-label="切換美術方案"></div></div>
 </dialog>
-<script src="app.js?v=art-09"></script>
+<script src="app.js?v=art-light-1"></script>
 </body></html>
