@@ -102,3 +102,62 @@ $('copy').onclick=async()=>{
     $('msg').textContent='瀏覽器限制自動複製，請複製下方文字。';
   }
 };
+
+// 手機保留整份選單，另外提供可左右滑動的章節列。
+const strip=document.createElement('nav');
+strip.className='chapters';
+strip.setAttribute('aria-label','快速切換章節');
+const links=[...$('nav').querySelectorAll('a'),document.querySelector('.artlink')];
+const chapters=links.map(link=>{
+  const tab=document.createElement('a');
+  tab.href=link.hash;
+  tab.textContent=link.textContent.trim();
+  strip.append(tab);
+  return {link,tab,section:document.querySelector(link.hash)};
+});
+const header=document.querySelector('header');
+header.append(strip);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let active, pending=false;
+function trackSection(force=false){
+  pending=false;
+  const boundary=header.offsetHeight+22;
+  const current=chapters.filter(c=>c.section.getBoundingClientRect().top<=boundary).pop();
+  if(current===active&&!force)return;
+  active=current;
+  for(const c of chapters)for(const a of [c.link,c.tab]){
+    if(c===current)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+  if(strip.clientWidth){
+    const t=current?.tab;
+    const left=t?t.getBoundingClientRect().left+strip.scrollLeft+(t.offsetWidth-strip.clientWidth)/2:0;
+    strip.scrollTo({left,behavior:reduced.matches||force?'instant':'smooth'});
+  }
+}
+function scheduleTrack(){
+  if(!pending){pending=true;requestAnimationFrame(()=>trackSection())}
+}
+window.addEventListener('scroll',scheduleTrack,{passive:true});
+window.addEventListener('resize',()=>trackSection(true));
+window.addEventListener('pageshow',()=>trackSection(true));
+const layoutWatch=new ResizeObserver(scheduleTrack);
+chapters.forEach(c=>layoutWatch.observe(c.section));
+trackSection(true);
+
+function atmosphere(parent,hero){
+  const air=document.createElement('div');
+  air.className='air';
+  air.setAttribute('aria-hidden','true');
+  const count=hero?62:26;
+  for(let i=0;i<count;i++){
+    const dust=document.createElement('i');
+    const size=0.8+Math.random()*1.65;
+    const x=hero?63+(Math.random()-Math.random())*42:Math.random()*100;
+    dust.style.cssText='left:'+x+'%;top:'+(Math.random()*100+6)+'%;width:'+size+'px;height:'+size+'px;--glow:'+((hero ? .24 : .08)+Math.random()*(hero ? .47 : .24))+';animation-duration:'+(10+Math.random()*16)+'s;animation-delay:-'+Math.random()*26+'s';
+    air.append(dust);
+  }
+  parent.append(air);
+}
+atmosphere(document.body,false);
+atmosphere(document.querySelector('.cover'),true);

@@ -169,3 +169,29 @@ p:not(.setting):has(+p.setting){margin-bottom:0}
 #endings details .setting{margin:12px 0 22px}
 @media(max-width:980px){.directory,.routes,.routes.pair{grid-template-columns:1fr;row-gap:20px}.routes article:last-child .setting{margin-bottom:0}}
 @media(max-width:740px){.directory dt{font-size:14px}.directory dd{padding-left:14px}#endings summary{font-size:16px}}
+
+/* 章節定位 */
+.chapters{display:none}
+header a[aria-current]{color:#ff9380}
+nav a[aria-current]{box-shadow:inset 0 -2px var(--red)}
+@media(max-width:980px){
+  html{scroll-padding-top:106px}
+  .bar{height:54px;gap:6px}
+  .chapters{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;color:#c3d0d5;white-space:nowrap;padding:0 5%;height:43px;border-top:1px solid #ffffff12}
+  .chapters::-webkit-scrollbar{display:none}
+  .chapters a{flex:none;line-height:42px}
+  #nav.open{max-height:calc(100dvh - 98px);overflow:auto;gap:8px 20px;padding-block:12px}
+  #nav.open a{padding:7px 0}
+  .heroText{padding-top:max(104px,16svh)}
+}
+@media(max-width:360px){.artlink svg{display:none}.brand{letter-spacing:.08em}}
+/* 只在封面及內文背景顯示 */
+.air{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:-1;background:radial-gradient(ellipse 42% 85% at 76% 0%,#8dc5da14,transparent)}
+body{isolation:isolate}
+.cover .air{position:absolute;z-index:-1;background:none}
+.air:before{content:"";position:absolute;inset:0;background:conic-gradient(from 148deg at 76% 0%,transparent 0deg,#bfdffa08 12deg,#b8e2ff14 26deg,#bfebff0a 31deg,#beeaff19 36deg,transparent 61deg);mask-image:linear-gradient(#000,transparent 90%);animation:breathe 9s ease-in-out infinite alternate}
+.cover .air:before{background:radial-gradient(ellipse 23% 50% at 63% 7%,#defaff35,transparent),conic-gradient(from 149deg at 63% 3%,transparent,#cfedff26 20deg,#bde8ff14 27deg,#d6f3ff36 39deg,transparent 66deg)}
+.air i{position:absolute;border-radius:50%;background:#e0f6ff;box-shadow:0 0 4px #b7e7ff80;opacity:0;animation:floatDust linear infinite}
+@keyframes breathe{from{opacity:.55}to{opacity:1}}
+@keyframes floatDust{0%,100%{opacity:0}35%,65%{opacity:var(--glow)}50%{transform:translate(12px,-48px)}100%{transform:translate(-15px,-95px)}}
+@media(prefers-reduced-motion:reduce){.air:before{animation:none}.air i{animation:none;opacity:var(--glow)}html{scroll-behavior:auto}}
