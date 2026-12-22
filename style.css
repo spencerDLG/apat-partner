@@ -185,13 +185,65 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--red)}
   .heroText{padding-top:max(104px,16svh)}
 }
 @media(max-width:360px){.artlink svg{display:none}.brand{letter-spacing:.08em}}
-/* 只在封面及內文背景顯示 */
-.air{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:-1;background:radial-gradient(ellipse 42% 85% at 76% 0%,#8dc5da14,transparent)}
+/* 燈光、薄霧與浮塵位於文字後方。美術選案區以實色背景隔開。 */
 body{isolation:isolate}
-.cover .air{position:absolute;z-index:-1;background:none}
-.air:before{content:"";position:absolute;inset:0;background:conic-gradient(from 148deg at 76% 0%,transparent 0deg,#bfdffa08 12deg,#b8e2ff14 26deg,#bfebff0a 31deg,#beeaff19 36deg,transparent 61deg);mask-image:linear-gradient(#000,transparent 90%);animation:breathe 9s ease-in-out infinite alternate}
-.cover .air:before{background:radial-gradient(ellipse 23% 50% at 63% 7%,#defaff35,transparent),conic-gradient(from 149deg at 63% 3%,transparent,#cfedff26 20deg,#bde8ff14 27deg,#d6f3ff36 39deg,transparent 66deg)}
-.air i{position:absolute;border-radius:50%;background:#e0f6ff;box-shadow:0 0 4px #b7e7ff80;opacity:0;animation:floatDust linear infinite}
-@keyframes breathe{from{opacity:.55}to{opacity:1}}
-@keyframes floatDust{0%,100%{opacity:0}35%,65%{opacity:var(--glow)}50%{transform:translate(12px,-48px)}100%{transform:translate(-15px,-95px)}}
-@media(prefers-reduced-motion:reduce){.air:before{animation:none}.air i{animation:none;opacity:var(--glow)}html{scroll-behavior:auto}}
+.band{background:#15202755}
+.air{
+  --lamp:81%;--ceiling:64px;--strength:.58;
+  position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;
+  mask-image:linear-gradient(black 78%,transparent);
+}
+.cover:after{z-index:-2}
+.cover .air{
+  position:absolute;--lamp:63%;--ceiling:8%;--strength:.95;
+  mask-image:linear-gradient(black 60%,transparent 97%);
+}
+.air:before,.air:after{content:"";position:absolute;inset:0}
+.air:before{
+  background:
+    radial-gradient(ellipse 17% 24% at var(--lamp) var(--ceiling),#e7fbff94,#a1daf633 43%,transparent 95%),
+    conic-gradient(from 145deg at var(--lamp) var(--ceiling),
+      transparent,#a3dfff12 14deg,#b7e2fa4a 25deg,#bfeeff23 29deg,
+      #cff1ff66 37deg,#cbecff45 42deg,#d7f3ff20 44deg,
+      #c2e9ff56 48deg,#a6dfff20 55deg,transparent 69deg),
+    radial-gradient(ellipse 40% 60% at var(--lamp) 30%,#86bdd629,transparent);
+  mask-image:linear-gradient(black 15%,#0009 51%,transparent 87%);
+  transform-origin:var(--lamp) var(--ceiling);
+  filter:blur(7px);opacity:var(--strength);animation:lamp 7s ease-in-out infinite alternate
+}
+.air:after{
+  inset:0 -16%;
+  background:
+    radial-gradient(ellipse 24% 9% at 68% 42%,#b5e0f324,transparent),
+    radial-gradient(ellipse 30% 13% at 83% 50%,#8dc5db20,transparent),
+    radial-gradient(ellipse 36% 12% at 24% 77%,#80b7ce1c,transparent),
+    radial-gradient(ellipse 30% 8% at 51% 71%,#b9ddeb17,transparent);
+  animation:mist 13s ease-in-out infinite alternate
+}
+.air i{
+  position:absolute;border-radius:50%;width:var(--size);height:var(--size);
+  background:radial-gradient(circle,#fff 5%,#dbf6ff 32%,#b2deff66 53%,transparent 72%);
+  box-shadow:0 0 6px #b7e7ff47;opacity:var(--glow);animation:floatDust linear infinite
+}
+.air .near{background:radial-gradient(circle,#dcf7ff99,#cbefff30 38%,transparent 70%);box-shadow:none}
+@keyframes lamp{
+  0%,46%{opacity:var(--strength);transform:rotate(-2deg)}
+  50%{opacity:calc(var(--strength)*.72)}
+  56%{opacity:var(--strength)}
+  100%{opacity:calc(var(--strength)*.68);transform:rotate(3deg)}
+}
+@keyframes mist{from{transform:translate(-10%,4%);opacity:.5}to{transform:translate(10%,-4%);opacity:1}}
+@keyframes floatDust{
+  0%,100%{opacity:0}
+  18%,73%{opacity:var(--glow)}
+  42%{opacity:calc(var(--glow)*.52);transform:translate(var(--drift),calc(var(--rise)*.43))}
+  100%{transform:translate(calc(var(--drift)*-.65),var(--rise))}
+}
+@media(max-width:740px){
+  .air{--lamp:86%;--ceiling:92px;--strength:.49}
+  .cover .air{--lamp:74%;--ceiling:11%}
+  .air i:nth-child(3n){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .air:before,.air:after,.air i{animation:none}
+}

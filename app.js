@@ -149,12 +149,23 @@ function atmosphere(parent,hero){
   const air=document.createElement('div');
   air.className='air';
   air.setAttribute('aria-hidden','true');
-  const count=hero?62:26;
+  const count=hero?176:104;
   for(let i=0;i<count;i++){
     const dust=document.createElement('i');
-    const size=0.8+Math.random()*1.65;
-    const x=hero?63+(Math.random()-Math.random())*42:Math.random()*100;
-    dust.style.cssText='left:'+x+'%;top:'+(Math.random()*100+6)+'%;width:'+size+'px;height:'+size+'px;--glow:'+((hero ? .24 : .08)+Math.random()*(hero ? .47 : .24))+';animation-duration:'+(10+Math.random()*16)+'s;animation-delay:-'+Math.random()*26+'s';
+    const near=i%11===0;
+    const lit=i%3!==0;
+    const size=near?9+Math.random()*9:1.9+Math.random()*3.1;
+    const x=lit?'calc(var(--lamp) + '+((Math.random()-Math.random())*36)+'%)':Math.random()*100+'%';
+    const glow=(hero ? 1.25 : .70)*(lit ? .51 : .23)+Math.random()*.32;
+    const seconds=(near?6:9)+Math.random()*9;
+    if(near)dust.className='near';
+    dust.style.cssText=[
+      'left:'+x,'top:'+(Math.random()*100+9)+'%',
+      '--size:'+size+'px','--glow:'+glow,
+      '--rise:-'+(near?225:105+Math.random()*75)+'px',
+      '--drift:'+(Math.random()-.5)*78+'px',
+      'animation-duration:'+seconds+'s','animation-delay:-'+Math.random()*seconds+'s'
+    ].join(';');
     air.append(dust);
   }
   parent.append(air);
