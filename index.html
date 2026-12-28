@@ -233,7 +233,7 @@
   <div class="files">
     <div>
       <h2 id="monster-title">怪物檔案</h2>
-      <p class="file-guide">依出沒區域與出現條件分類，收錄各類怪物的辨識特徵、目標判定及應對方式。</p>
+      <p class="file-guide">依出沒區域與出現條件分類，收錄各類怪物的辨識特徵、目標判定及應對方式。標示「設計提案」的檔案記錄預想玩法，細節尚未定案。</p>
       <div class="file-tabs" aria-label="怪物分類" hidden>
         <button type="button" id="tab-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4l10-2v20L4 21ZM14 4h6v17h-6M11 12v1"/></svg>住宅主要怪物</button>
         <button type="button" id="tab-eye"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12ZM15 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z"/></svg>干擾怪物</button>
@@ -389,10 +389,80 @@
             <p>遭破壞的樓層燈具在本趟派遣中無法修復。隨著照明範圍縮小，員工更依賴隨身光源，也更容易引來借光怪。</p>
           </div>
         </details>
+        <details>
+          <summary>稽查員<span class="kind">設計提案</span></summary>
+          <div class="record">
+            <h4>基本資料</h4>
+            <table class="identity" aria-label="稽查員基本資料">
+            <tbody>
+              <tr><th scope="row">分類</th><td>住宅主要怪物</td></tr>
+              <tr><th scope="row">型態</th><td>待確認</td></tr>
+              <tr><th scope="row">出沒區域</th><td>住宅樓層的住戶門口</td></tr>
+              <tr><th scope="row">辨識特徵</th><td>隨身攜帶亂碼簿冊，右手可抽出細線。查驗中的門口會出現橫線。</td></tr>
+            </tbody>
+            </table>
+            <p class="setting">（以下為行為設計提案，尚未納入正式派遣。）</p>
+            <h4>背景紀錄</h4>
+            <p>稽查員沿住宅走廊逐戶查驗。簿冊上的文字無法辨讀，查驗對象只能從門框間拉起的細線辨認。</p>
+            <h4>行為特性</h4>
+            <p>停在住戶門前時，稽查員會翻開簿冊，從右手拉出細線。線拉直前仍可通行。拉直後，第一名穿過門口的員工會成為追擊目標。</p>
+            <h4>攻擊方式</h4>
+            <p>發現違規者後立即收線，追上目標後揮動右臂。揮擊結束時仍在攻擊範圍內的員工會受傷並遭擊退。</p>
+            <h4>目標判定</h4>
+            <table class="targets" aria-label="稽查員目標判定">
+            <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
+            <tbody>
+              <tr><td>細線尚未拉直</td><td>通行不會引發追擊</td></tr>
+              <tr><td>細線拉直後進出該戶</td><td>鎖定最先穿越的員工</td></tr>
+              <tr><td>留在屋內或從門外經過</td><td>未穿越門口便不觸發</td></tr>
+              <tr><td>只將包裹投進屋內</td><td>不視為員工穿越</td></tr>
+            </tbody>
+            </table>
+            <h4>應對方式</h4>
+            <p>等細線收回後再進出，或先處理其他住戶的工作。遭追擊後可利用轉角阻斷視線，持續拉開距離。</p>
+            <h4>威脅特性</h4>
+            <p>同一扇門會暫時隔開屋內與走廊上的隊員。搬運者若急著出門，容易在狹窄的門口遭到攔截。</p>
+          </div>
+        </details>
+        <details>
+          <summary>籠燈頭<span class="kind">設計提案</span></summary>
+          <div class="record">
+            <h4>基本資料</h4>
+            <table class="identity" aria-label="籠燈頭基本資料">
+            <tbody>
+              <tr><th scope="row">分類</th><td>住宅主要怪物</td></tr>
+              <tr><th scope="row">型態</th><td>待確認</td></tr>
+              <tr><th scope="row">出沒區域</th><td>住宅樓層的走廊與轉角</td></tr>
+              <tr><th scope="row">辨識特徵</th><td>頭部為燈籠狀燈具，巡邏時光束左右掃動，照到人後逐漸收窄。</td></tr>
+            </tbody>
+            </table>
+            <p class="setting">（以下為行為設計提案，尚未納入正式派遣。）</p>
+            <h4>背景紀錄</h4>
+            <p>籠燈頭以頭部燈具搜尋員工。光束收窄的過程可用來判斷哪名員工即將受到攻擊。</p>
+            <h4>行為特性</h4>
+            <p>光束掃過員工時會暫停轉動，集中照向該人。若視線持續暢通，光圈便會收緊並鎖定目標。短暫被光掃過仍有機會脫離。</p>
+            <h4>攻擊方式</h4>
+            <p>光圈完全收緊時，籠燈頭會固定照射方向，沿光束向前突刺。突刺途中不再轉向，牆壁與關閉的門能擋住攻擊。</p>
+            <h4>目標判定</h4>
+            <table class="targets" aria-label="籠燈頭目標判定">
+            <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
+            <tbody>
+              <tr><td>短暫被光掃過</td><td>開始警戒，尚未出手</td></tr>
+              <tr><td>持續留在光圈內</td><td>鎖定並準備突刺</td></tr>
+              <tr><td>光圈收緊前躲到牆後</td><td>解除警戒</td></tr>
+              <tr><td>光束同時照到多名員工</td><td>優先鎖定最近且未受遮擋的人</td></tr>
+            </tbody>
+            </table>
+            <h4>應對方式</h4>
+            <p>光束停止掃動時，可先離開光圈或躲進轉角。若光圈已經收緊，往側面閃開比沿著光束後退更有效。</p>
+            <h4>威脅特性</h4>
+            <p>籠燈頭會迫使員工在搬運途中尋找掩護。隊友即使沒有被鎖定，仍可能在穿越光束時受到突刺波及。</p>
+          </div>
+        </details>
       </div>
       <div class="file-group" id="files-eye">
         <h3>干擾怪物</h3>
-        <p class="file-intro">出沒於住宅及混合樓層，可與主要怪物同時出現。常見影響包括限制移動、遮蔽視野及引來其他怪物。</p>
+        <p class="file-intro">這類怪物會限制行動、干擾視線或打亂派送。部分可與住宅主要怪物同時出現，假玩家則隨借光異常出現。</p>
         <details open>
           <summary>陰影團<span class="kind">靈體</span></summary>
           <div class="record">
@@ -531,10 +601,150 @@
             <p>牽引會改變員工原本的行進方向。走廊內若同時有其他怪物，受影響者可能在失去視野前就被帶入危險範圍。</p>
           </div>
         </details>
+        <details>
+          <summary>倒掛維修員<span class="kind">設計提案</span></summary>
+          <div class="record">
+            <h4>基本資料</h4>
+            <table class="identity" aria-label="倒掛維修員基本資料">
+            <tbody>
+              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
+              <tr><th scope="row">型態</th><td>待確認</td></tr>
+              <tr><th scope="row">出沒區域</th><td>住宅與混合樓層的走廊上方</td></tr>
+              <tr><th scope="row">辨識特徵</th><td>以鉤爪懸掛在天花板，移動時發出金屬碰撞聲，伸手前地面會出現晃動的鉤影。</td></tr>
+            </tbody>
+            </table>
+            <p class="setting">（以下為行為設計提案，尚未納入正式派遣。）</p>
+            <h4>背景紀錄</h4>
+            <p>倒掛維修員靠鉤爪在天花板上移動，兩條抓臂垂向地面，外形近似懸在半空的維修設備。</p>
+            <h4>行為特性</h4>
+            <p>沿走廊上方移動，發現下方有人時便停住。抓臂展開後，鉤影會落在預定下抓的位置，位置確定後不再跟著員工移動。</p>
+            <h4>攻擊方式</h4>
+            <p>抓臂垂直落下，將仍停在鉤影內的員工短暫吊離地面。受抓者無法行動，稍後會被放回原處。抓取本身不造成直接傷害。</p>
+            <h4>目標判定</h4>
+            <table class="targets" aria-label="倒掛維修員目標判定">
+            <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
+            <tbody>
+              <tr><td>從下方經過</td><td>停下並展開抓臂</td></tr>
+              <tr><td>鉤影固定後離開落點</td><td>抓空後收臂</td></tr>
+              <tr><td>停在鉤影內</td><td>被短暫吊起</td></tr>
+              <tr><td>隊友攻擊已垂下的抓臂</td><td>提前放開受抓者</td></tr>
+            </tbody>
+            </table>
+            <h4>應對方式</h4>
+            <p>聽到上方傳來金屬聲時，先確認地面鉤影的位置。離開落點即可避開抓取。隊友可擊中垂下的抓臂，縮短受困時間。</p>
+            <h4>威脅特性</h4>
+            <p>停下來領取物品、開門或等候同伴時，員工較容易被抓住。短暫滯留也可能使隊伍在撤離途中分散。</p>
+          </div>
+        </details>
+        <details>
+          <summary>摺梯人<span class="kind">設計提案</span></summary>
+          <div class="record">
+            <h4>基本資料</h4>
+            <table class="identity" aria-label="摺梯人基本資料">
+            <tbody>
+              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
+              <tr><th scope="row">型態</th><td>待確認</td></tr>
+              <tr><th scope="row">出沒區域</th><td>住宅與混合樓層的走廊</td></tr>
+              <tr><th scope="row">辨識特徵</th><td>肢體像摺梯般逐節展開，追蹤時頂端會調整到與目標頭部相同的高度。</td></tr>
+            </tbody>
+            </table>
+            <p class="setting">（以下為行為設計提案，尚未納入正式派遣。）</p>
+            <h4>背景紀錄</h4>
+            <p>摺梯人透過調整身體高度追蹤員工。每次展開前，關節會依序扣緊，發出連續的卡榫聲。</p>
+            <h4>行為特性</h4>
+            <p>發現員工時先比對頭部高度。卡榫扣緊後會維持當時的高度，朝仍與自身同高的人靠近。鎖定期間不會跟著目標一起降低高度。</p>
+            <h4>攻擊方式</h4>
+            <p>靠近後將摺疊的肢體橫向展開，擋住去路，並將碰到的員工推開。肢體收回後，通道便能再次通行。</p>
+            <h4>目標判定</h4>
+            <table class="targets" aria-label="摺梯人目標判定">
+            <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
+            <tbody>
+              <tr><td>站立時與摺梯人同高</td><td>開始追蹤</td></tr>
+              <tr><td>卡榫扣緊後蹲下</td><td>失去高度匹配，停止追蹤</td></tr>
+              <tr><td>肢體尚未收回便站起</td><td>可能再次被攔截</td></tr>
+              <tr><td>位於其他樓層或牆後</td><td>不列入追蹤對象</td></tr>
+            </tbody>
+            </table>
+            <h4>應對方式</h4>
+            <p>等卡榫聲結束後改變姿勢，維持蹲姿直到肢體收回。已經展開的肢體仍會擋路，須等收合後再通過。</p>
+            <h4>威脅特性</h4>
+            <p>趕路時突然需要蹲行或停步，容易打亂整隊的行進速度。前方員工順利通過後，仍站著的隊友也可能被攔下。</p>
+          </div>
+        </details>
+        <details>
+          <summary>代班人（模仿者）<span class="kind">設計提案</span></summary>
+          <div class="record">
+            <h4>基本資料</h4>
+            <table class="identity" aria-label="代班人基本資料">
+            <tbody>
+              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
+              <tr><th scope="row">型態</th><td>待確認</td></tr>
+              <tr><th scope="row">出沒區域</th><td>住宅與混合樓層的派送路線</td></tr>
+              <tr><th scope="row">辨識特徵</th><td>外貌與在場員工相同，接近派送人員時會伸手接貨，取得物品後改往其他門牌。</td></tr>
+            </tbody>
+            </table>
+            <p class="setting">（模仿員工、搶走工作物品及送錯住戶的行為已確定。可搶的物品種類與取回方式仍在討論。）</p>
+            <h4>背景紀錄</h4>
+            <p>代班人會模仿員工的外貌，主動搶走工作物品，送往錯誤的住戶。</p>
+            <h4>行為特性</h4>
+            <p>優先接近手持待派送物品的員工，伸手後才嘗試奪取。得手後會攜帶原物品離開，沿著走廊走向與派遣單不符的門牌。</p>
+            <h4>攻擊方式</h4>
+            <p>以搶奪及錯送干擾工作，不直接傷害員工。物品會被留在錯誤住戶的門外，原本的派送工作仍未完成。</p>
+            <h4>目標判定</h4>
+            <table class="targets" aria-label="代班人目標判定">
+            <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
+            <tbody>
+              <tr><td>手持尚未送達的信件、包裹或乾淨洗衣袋</td><td>可能被搶走</td></tr>
+              <tr><td>收在背包內或放在推車上的物品</td><td>不列入本次搶奪</td></tr>
+              <tr><td>一般工具、私人裝備或已交付的物品</td><td>不搶奪</td></tr>
+              <tr><td>送到錯誤的住戶門口</td><td>物品可取回，不算交付</td></tr>
+            </tbody>
+            </table>
+            <h4>應對方式</h4>
+            <p>伸手時收起物品或拉開距離即可避開搶奪。若物品已被奪走，隊友可在途中攔下代班人取回原物，也可沿路追至錯誤門牌重新拾取。</p>
+            <h4>威脅特性</h4>
+            <p>外貌相同的員工可能把貨物帶往完全不同的方向。交接後若未核對門牌與工作進度，隊伍可能到撤離前才發現漏送。</p>
+          </div>
+        </details>
+        <details>
+          <summary>假玩家<span class="kind">借光異常</span></summary>
+          <div class="record">
+            <h4>基本資料</h4>
+            <table class="identity" aria-label="假玩家基本資料">
+            <tbody>
+              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
+              <tr><th scope="row">型態</th><td>待確認</td></tr>
+              <tr><th scope="row">出沒區域</th><td>發生「借光」異常的樓層暗區</td></tr>
+              <tr><th scope="row">辨識特徵</th><td>外貌與真人員工相同，可能在隊伍後方緩慢跟隨，受到注視時停下。</td></tr>
+            </tbody>
+            </table>
+            <p class="setting">（借光異常目前為測試原型。假玩家是否會致人死亡尚未定案。）</p>
+            <h4>背景紀錄</h4>
+            <p>借光異常加深後，暗處可能出現與在場員工外貌相同的身影。現有紀錄中，只有代班人會伸手搶走工作物品。</p>
+            <h4>行為特性</h4>
+            <p>當所有人都移開視線時，暗區可能發生變化。假玩家只會在員工視野以外出現，可能停留、注視、緩慢行走，或跟在隊伍後方。</p>
+            <h4>攻擊方式</h4>
+            <p>目前已記錄的干擾方式是模仿及跟隨。是否會直接攻擊員工、在何種情況下致人死亡，尚未定案。</p>
+            <h4>目標判定</h4>
+            <table class="targets" aria-label="假玩家目標判定">
+            <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
+            <tbody>
+              <tr><td>亮著燈的區域</td><td>不在該處生成</td></tr>
+              <tr><td>仍有員工注視的暗區</td><td>該處不發生新的變化</td></tr>
+              <tr><td>異常程度升高且暗區無人注視</td><td>可能生成假玩家</td></tr>
+              <tr><td>已出現的假玩家受到注視</td><td>可能停住，未確認會消失</td></tr>
+            </tbody>
+            </table>
+            <h4>應對方式</h4>
+            <p>推進照明前，可由隊員分工監看即將熄燈的區域。隊尾出現相同身影時，可透過通訊核對真人所在位置與行進方向。</p>
+            <h4>威脅特性</h4>
+            <p>切換配電箱會讓原先的亮區陷入黑暗。隊伍回頭確認人員時，熟悉的外貌不足以證明對方就是原本的隊友。</p>
+          </div>
+        </details>
       </div>
       <div class="file-group" id="files-stairs">
         <h3>區域專屬怪物</h3>
-        <p class="file-intro">這類怪物只在特定區域出現。外梯有獨立的遭遇規則，即使在試用期，通行外梯仍可能遇到黑霧怪。</p>
+        <p class="file-intro">這類怪物只在特定區域出現。通行外梯時，即使在試用期也可能遇到黑霧怪。游泳池裡的人影則隨熄燈週期出現。</p>
         <details open>
           <summary>外梯黑霧怪<span class="kind">靈體</span></summary>
           <div class="record">
@@ -568,6 +778,43 @@
             <p>長鳴期間應移開視線。遇到衝鋒時須避開行進路徑。若以法器成功將黑霧怪擊退，本次遭遇便會結束。</p>
             <h4>威脅特性</h4>
             <p>員工進入樓層後便看不見外梯上的黑霧怪，但遭遇仍可能持續。留在樓梯間的其他人依然會受到威脅。</p>
+          </div>
+        </details>
+        <details>
+          <summary>池底人影<span class="kind">游泳池</span></summary>
+          <div class="record">
+            <h4>基本資料</h4>
+            <table class="identity" aria-label="池底人影基本資料">
+            <tbody>
+              <tr><th scope="row">分類</th><td>區域專屬怪物</td></tr>
+              <tr><th scope="row">型態</th><td>待確認</td></tr>
+              <tr><th scope="row">出沒區域</th><td>游泳池館內的水池</td></tr>
+              <tr><th scope="row">辨識特徵</th><td>燈光閃爍後熄滅，池底出現平躺的黑色人影。照明恢復後人影仍會短暫停留。</td></tr>
+            </tbody>
+            </table>
+            <p class="setting">（游泳池仍在規劃中。以下紀錄依照目前的泳池原型整理。）</p>
+            <h4>背景紀錄</h4>
+            <p>池底人影只在泳池館的熄燈循環中現身。人影的來歷尚不明，是否消失是判斷水中活動能否恢復的重要線索。</p>
+            <h4>行為特性</h4>
+            <p>有人進入泳池館後，照明會由正常轉為閃爍，接著全館熄燈。短暫的潛水準備時間結束後，池底人影便會對水中的異常動作產生反應。</p>
+            <p>即使燈光重新亮起，只要人影仍在，水中的限制就尚未解除。</p>
+            <h4>攻擊方式</h4>
+            <p>水中員工違規時，黑手會從池底伸出，將違規者拖入水下。一般情況下會直接死亡，跳過倒地階段，隊友無法在拖行途中救回。</p>
+            <h4>目標判定</h4>
+            <table class="targets" aria-label="池底人影目標判定">
+            <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
+            <tbody>
+              <tr><td>全程留在岸上</td><td>不受影響</td></tr>
+              <tr><td>頭部完全沒入水中，放開方向鍵並保持靜止</td><td>安全</td></tr>
+              <tr><td>露出水面、主動游動或仍按著方向鍵</td><td>觸發拖下</td></tr>
+              <tr><td>人影尚未消失便爬上岸</td><td>觸發拖下</td></tr>
+              <tr><td>被隊友輕微撞動</td><td>不因這次被動位移受罰</td></tr>
+            </tbody>
+            </table>
+            <h4>應對方式</h4>
+            <p>燈光開始閃爍時，水中的員工可按住蹲下鍵潛水，放開所有方向鍵並保持靜止。等到燈光恢復且人影消失，才可浮出水面或上岸。</p>
+            <h4>威脅特性</h4>
+            <p>重新亮燈與解除限制之間存在時間差。穿越主泳池前往外梯時，最容易發生的誤判是看見燈亮便立刻上浮。</p>
           </div>
         </details>
       </div>
@@ -714,7 +961,7 @@
       </div>
       <div class="file-group" id="files-gate">
         <h3>異界怪物</h3>
-        <p class="file-intro">背管工預計出沒於異界，現階段僅供指定測試。以下行為紀錄取自公寓測試版。</p>
+        <p class="file-intro">背管工循聲尋人，目前僅供指定測試。壁縫人的設計則針對找回身體後、沿牆前往出口的員工。</p>
         <details open>
           <summary>背管工<span class="kind">實體</span></summary>
           <div class="record">
@@ -748,6 +995,41 @@
             <p>蹲行可避免腳步聲引來調查。遭到追擊後，須持續保持安靜，同時拉開足夠的距離，背管工才會放棄追擊。</p>
             <h4>威脅特性</h4>
             <p>員工停下腳步後，背管工仍會前往先前的聲源。留在原地等待，可能使雙方的距離越來越近。</p>
+          </div>
+        </details>
+        <details>
+          <summary>壁縫人<span class="kind">設計提案</span></summary>
+          <div class="record">
+            <h4>基本資料</h4>
+            <table class="identity" aria-label="壁縫人基本資料">
+            <tbody>
+              <tr><th scope="row">分類</th><td>異界怪物</td></tr>
+              <tr><th scope="row">型態</th><td>待確認</td></tr>
+              <tr><th scope="row">出沒區域</th><td>異界的破損牆面</td></tr>
+              <tr><th scope="row">辨識特徵</th><td>牆縫呈不自然的人形，接近時縫隙張開，伴隨刮擦聲。</td></tr>
+            </tbody>
+            </table>
+            <p class="setting">（以下為異界遭遇提案，尚未納入正式異界。）</p>
+            <h4>背景紀錄</h4>
+            <p>壁縫人藏在異界的受損牆面內。靜止時只能看見一道接近人形的裂縫，身體大部分仍埋在牆內。</p>
+            <h4>行為特性</h4>
+            <p>活人經過藏身處時，裂縫會朝對方張開。若對方及時離開牆邊，裂縫便會重新閉合。</p>
+            <h4>攻擊方式</h4>
+            <p>從裂縫伸出手臂，抓住仍貼近牆面的人，將其拉向牆邊並造成傷害。攻擊結束後手臂縮回，無法離開牆面追擊。</p>
+            <h4>目標判定</h4>
+            <table class="targets" aria-label="壁縫人目標判定">
+            <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
+            <tbody>
+              <tr><td>尚未附身的幽靈經過</td><td>不觸發抓取</td></tr>
+              <tr><td>活人靠近異常裂縫</td><td>縫隙張開，發出刮擦聲</td></tr>
+              <tr><td>手臂伸出前遠離牆面</td><td>取消抓取</td></tr>
+              <tr><td>多人同時沿牆通過</td><td>優先抓取最靠近裂縫的人</td></tr>
+            </tbody>
+            </table>
+            <h4>應對方式</h4>
+            <p>辨認人形裂縫後可改走通道中間。牆面發出刮擦聲時，向遠離牆面的方向移動即可離開抓取範圍。</p>
+            <h4>威脅特性</h4>
+            <p>員工常沿牆行進以避開巡邏中的怪物。壁縫人使這條路線也帶有風險，尤其是在尋回身體、重新成為活人之後。</p>
           </div>
         </details>
       </div>
