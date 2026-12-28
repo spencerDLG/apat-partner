@@ -29,6 +29,46 @@
 #art .light-studies p{margin:0;font-size:15px}
 #art .environment-title{border-top:1px solid var(--line);padding-top:44px}
 @media(max-width:800px){#art .light-studies{grid-template-columns:1fr;gap:26px}}
+/* 怪物檔案 */
+#monsters .files{display:grid;grid-template-columns:minmax(245px,30%) minmax(0,1fr);gap:clamp(42px,7vw,108px);align-items:start}
+#monsters h2{margin:0 0 18px}
+#monsters .file-guide{margin:0 0 28px}
+#monsters .file-tabs{border-bottom:1px solid var(--line)}
+#monsters .file-tabs[hidden],#monsters [role=tabpanel][hidden]{display:none}
+#monsters .file-tabs button{display:flex;align-items:center;width:100%;gap:15px;min-height:58px;padding:10px 16px;color:var(--muted);border-top:1px solid var(--line);text-align:left}
+#monsters .file-tabs button:is(:hover,[aria-selected=true]){color:var(--ink);background:#ffffff08}
+#monsters .file-tabs button[aria-selected=true]{box-shadow:inset 3px 0 var(--red);background:#ee705c14}
+#monsters .file-tabs button[aria-selected=true] svg{color:var(--red)}
+#monsters .file-tabs button[aria-selected=true]:after{content:'›';margin-left:auto;color:var(--red);font:22px/1 serif}
+#monsters .file-tabs svg{flex:none;stroke-linecap:round;stroke-linejoin:round}
+#monsters .file-group+.file-group:not([role]){margin-top:38px}
+#monsters .file-group[role=tabpanel]{margin-top:0}
+#monsters h3{font:700 clamp(23px,2vw,30px)/1.5 var(--serif);letter-spacing:.055em}
+#monsters .file-intro{margin:9px 0 23px}
+#monsters summary{align-items:center;justify-content:flex-start;gap:10px;padding:17px 0}
+#monsters summary:after{margin-left:auto}
+#monsters .kind{color:#b8cbcf;border:1px solid #9ab6c14d;padding:2px 7px;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:.08em}
+#monsters .spoiler{font-size:13px;color:var(--red);font-weight:400}
+#monsters .record{padding:0 24px 22px 0}
+#monsters .record p{margin:0 0 12px}
+#monsters .record p:last-child{margin:0}
+#monsters .record .tell{color:var(--ink);font-weight:500;line-height:1.65;padding-left:13px;border-left:2px solid var(--red)}
+#monsters .record b{color:#d7e2e3;margin-right:.85em;font-size:.9em;font-weight:600;letter-spacing:.07em}
+@media(max-width:820px){
+  #monsters .files{grid-template-columns:1fr;gap:30px}
+  #monsters .file-guide{margin-bottom:20px}
+  #monsters .file-tabs{display:flex;flex-wrap:wrap;gap:8px;border:0}
+  #monsters .file-tabs button{width:auto;min-height:44px;padding:7px 12px;border:1px solid var(--line);font-size:14px;gap:7px}
+  #monsters .file-tabs button[aria-selected=true]{box-shadow:none;border-color:var(--red)}
+  #monsters .file-tabs button[aria-selected=true]:after{display:none}
+  #monsters .file-tabs svg{width:17px;height:17px}
+  #monsters .record{padding-right:0}
+}
+@media(max-width:520px){
+  #monsters .file-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #monsters .file-tabs button{padding:7px 9px}
+  #monsters summary{gap:7px;letter-spacing:.02em}
+}
 </style>
 </head>
 <body>
@@ -172,23 +212,195 @@
     </dl>
   </div>
 </section>
-<div class="band"><section id="monsters" class="wrap duo">
-  <div><div class="index">06　怪物</div><h2>有髒東西在追你，呸呸呸別亂說話。</h2>
-    <p>前幾批也反映過。那個叫拖囊者，專挑手上拿著工作物品的人追。信放在背包裡沒事，一拿出來，牠就盯上你了。</p>
-    <p>聽見拖袋聲，先把信放下，空著手等一會兒，牠才會走。等牠走遠了，再把信撿起來投。</p>
-    <p class="note">你問我怎麼不在單上註明哪層有髒東西？我也得等你們上去才知道啊。上去以後，自己留意燈光和走廊裡的聲音。</p>
+<div class="band"><section id="monsters" class="wrap" aria-labelledby="monster-title">
+  <div class="index">06　怪物</div>
+  <div class="files">
+    <div>
+      <h2 id="monster-title">怪物檔案</h2>
+      <p class="file-guide">同一條走廊，有時得趕快跑，有時連一步都不能動。怎麼分？先聽聲音，再看牠的動作。</p>
+      <div class="file-tabs" aria-label="怪物分類" hidden>
+        <button type="button" id="tab-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4l10-2v20L4 21ZM14 4h6v17h-6M11 12v1"/></svg>住宅主要怪物</button>
+        <button type="button" id="tab-eye"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12ZM15 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z"/></svg>干擾怪物</button>
+        <button type="button" id="tab-stairs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h5v-5h5v-5h5V5h5M3 13l9-9M5 4h7v7"/></svg>區域專屬怪物</button>
+        <button type="button" id="tab-pulse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>特殊事件怪物</button>
+        <button type="button" id="tab-gate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21v-9a9 9 0 0 1 18 0v9M7 21v-9a5 5 0 0 1 10 0v9M11 21v-9a1 1 0 0 1 2 0v9"/></svg>異界怪物</button>
+      </div>
+    </div>
+    <div class="cases">
+      <div class="file-group" id="files-home">
+        <h3>住宅主要怪物</h3>
+        <p class="file-intro">每層住宅遇到的怪物可能都不一樣，派遣單上也不會寫。走廊裡的拖袋聲、突然熄掉的燈，都是線索。</p>
+        <details open>
+          <summary>拖囊者<span class="kind">實體</span></summary>
+          <div class="record">
+            <p class="tell">拖袋聲突然變急了。</p>
+            <p>信放在背包裡沒事。一拿出來投，讓牠看見了，牠就會追過來。靠得夠近，隔著牆牠也聞得到。推著裝有工作物品的車，牠也會追你。</p>
+            <p><b>怎麼應對</b>先把信放下，空著手躲一會兒，或是跟牠拉開距離。等牠停下來聞一聞，轉身走遠了，再回去撿。</p>
+          </div>
+        </details>
+        <details>
+          <summary>廣播點名<span class="kind">靈體</span></summary>
+          <div class="record">
+            <p class="tell">廣播響了，走廊多了一套空制服。</p>
+            <p>廣播說「點名檢查即將開始」，這時還來得及停下來。等開頭那段提示音播完，整層樓誰在動，牠都知道。就算你躲在門後，只要還在移動，那套空制服就能突然出現在你面前。</p>
+            <p><b>怎麼應對</b>站在原地就能做的工作可以繼續。等廣播說「檢查結束」，再往下一戶走。</p>
+          </div>
+        </details>
+        <details>
+          <summary>閥口獸<span class="kind">實體</span></summary>
+          <div class="record">
+            <p class="tell">一聲低吼，背上的閥輪亮起紅光。</p>
+            <p>牠得有一條夠寬的直路才能衝過來。一旦衝出去，沿路撞上的人都會受傷，連倒在地上的隊友也會被波及。</p>
+            <p><b>怎麼應對</b>趁牠還在瞄準，先轉過牆角或躲進屋裡。牠撞上牆或關著的門就會停下來，趁牠還沒緩過來趕快走。</p>
+          </div>
+        </details>
+        <details>
+          <summary>借光怪<span class="kind">靈體</span></summary>
+          <div class="record">
+            <p class="tell">走廊的燈一盞接一盞熄掉。</p>
+            <p>抬頭看，牠會沿著天花板爬向最近的光源。手電筒丟在地上，只要還亮著，牠照樣會咬壞。要是還拿在手裡，連人也會被咬。</p>
+            <p><b>怎麼應對</b>看到牠朝你爬過來，先把手電筒和頭燈關掉。牠會轉去找別的光，整層都暗了就停在原地。</p>
+          </div>
+        </details>
+      </div>
+      <div class="file-group" id="files-eye">
+        <h3>干擾怪物</h3>
+        <p class="file-intro">住宅和混合樓層都可能遇到。麻煩的是，牠們能跟主要怪物一起出現。正要開手電筒照散陰影時，先看看地上有沒有娃娃。</p>
+        <details open>
+          <summary>陰影團<span class="kind">靈體</span></summary>
+          <div class="record">
+            <p class="tell">腳邊伸出一隻手，跑也跑不快。</p>
+            <p>經過沒開燈的房間或陰暗的轉角，陰影團會抓住你，一路拖在身後。牠不會咬你，但要是同時被兩團抓住，你會跑得更慢。</p>
+            <p><b>怎麼應對</b>走進亮著燈的房間或走廊就能甩掉牠。附近沒燈的話，用手電筒或頭燈對準牠，持續照到牠散開。</p>
+          </div>
+        </details>
+        <details>
+          <summary>大頭娃娃<span class="kind">實體</span></summary>
+          <div class="record">
+            <p class="tell">地上有個四處亂爬的娃娃。</p>
+            <p>盯著牠看太久，或是手電筒、頭燈掃到牠，牠就會停下來哭。哭聲會把同層正在巡邏的怪物引過來。</p>
+            <p><b>怎麼應對</b>靠近牠，按住互動鍵安撫到牠安靜，也可以用驅邪符趕走牠。直接打碎反而可能冒出更多娃娃，而且一出來就在哭。</p>
+          </div>
+        </details>
+        <details>
+          <summary>紅衣小女孩<span class="kind">靈體</span></summary>
+          <div class="record">
+            <p class="tell">燈下有人哼歌，越走近越大聲。</p>
+            <p>她會站在必經的走廊上，頭頂的燈忽明忽暗。靠得太近，她會突然撲到你面前，讓你當場倒地，接著又回到原位。</p>
+            <p><b>怎麼應對</b>找到配電箱，把整層的燈關掉，她就會消失。手電筒和頭燈還能用。再把電打開時，她可能已經換到另一盞燈下了。</p>
+          </div>
+        </details>
+        <details>
+          <summary>飄浮的眼球<span class="kind">實體</span></summary>
+          <div class="record">
+            <p class="tell">視線自己轉了過去。</p>
+            <p>牠會挑最近又看得見的人，硬把對方的視線拉過來。等牠到了視野正中央，你就會不由自主地朝牠走過去。黏上臉就會遮住半邊視野，再黏一顆就什麼都看不見了。</p>
+            <p><b>怎麼應對</b>趁還沒黏上，朝反方向用力轉開視線，光按後退沒用。已經黏上了，可以請隊友幫忙拔掉，或等牠自己掉下來。</p>
+          </div>
+        </details>
+      </div>
+      <div class="file-group" id="files-stairs">
+        <h3>區域專屬怪物</h3>
+        <p class="file-intro">走外梯就有機會遇到黑霧怪。就算試用期的住宅很安全，踏上外梯後也可能碰到牠。</p>
+        <details open>
+          <summary>外梯黑霧怪<span class="kind">靈體</span></summary>
+          <div class="record">
+            <p class="tell">下一個平台有團披著長袍的黑霧往回爬。</p>
+            <p>有時牠只是擦身而過，有時會在你靠近時尖叫。聽見拖長的鳴叫，別盯著兜帽裡的眼睛看，牠會發狂追人。要是牠一出現就紅著眼衝過來，碰到誰，誰就會受傷。</p>
+            <p><b>怎麼應對</b>趕快讓開牠爬過來的路。用法器把牠擊退，這次遭遇就結束了。自己躲進門裡只能避開牠，還在外梯上的隊友依然有危險。</p>
+          </div>
+        </details>
+      </div>
+      <div class="file-group" id="files-pulse">
+        <h3>特殊事件怪物</h3>
+        <p class="file-intro">救人之前，先分清楚隊友是死了，還是黑化到動不了。同樣是把人送進回收電梯，結果可能完全相反。</p>
+        <details open>
+          <summary>回收者<span class="kind">實體</span></summary>
+          <div class="record">
+            <p class="tell">隊友死後，四周冒起一陣煙。</p>
+            <p>回收者會把屍體包起來，扛進黑霧。光是走近，牠不會理你。可你一扛起隊友，牠就會追著你打。挨上一下，肩上的人就掉了。</p>
+            <p><b>怎麼應對</b>趁還沒進黑霧，隊友都能把屍體搶回來，送進回收電梯救人。要是慢了一步，死去的玩家就得自己去異界找身體。</p>
+          </div>
+        </details>
+        <details>
+          <summary>電極怪<span class="kind">實體</span></summary>
+          <div class="record">
+            <p class="tell">全身發黑的隊友站了起來，走一步就抽搐一下。</p>
+            <p>黑化到癱瘓的人還活著。這時用電擊器電他，或把他送進回收電梯，反而會害他喪命。留下的身體會變成電極怪，朝離牠最近的活人直衝過去，靠近就放電。</p>
+            <p><b>怎麼避免</b>先確認隊友的狀態。黑化癱瘓要把人送去浴池。要是已經變成電極怪，牠不會繞路追人，可以先躲到牆後拉開距離。</p>
+          </div>
+        </details>
+        <details>
+          <summary>狂化複製體<span class="kind">型態未定</span></summary>
+          <div class="record">
+            <p class="tell">複製機做出來的新身體開始追人。</p>
+            <p>每個人能複製身體的次數有限。用到最後一次，做出來的身體一定會狂化。它會自己站起來，追著玩家反覆攻擊。</p>
+            <p><b>要留意</b>補辦 ID 卡或換隊友來刷，都不會讓複製次數重新起算。沒人附身的普通複製體也會自己動，光看它站起來還分不出來。</p>
+            <p class="setting">（如何驅離狂化複製體，還沒定案。）</p>
+          </div>
+        </details>
+        <details>
+          <summary>被留下的人<span class="kind">型態未定</span><span class="spoiler">含結局劇透</span></summary>
+          <div class="record">
+            <p class="tell">住宅走廊裡，出現了一個熟悉的身影。</p>
+            <p>在「它選了一個人」這個結局裡，會有一名員工被公寓留下。等下一批人上樓工作，原本該有怪物的那層，追過來的可能就是他。</p>
+            <p><b>認出他</b>這時候的他由遊戲控制。外觀看起來還是那個人，只是整個身影暗了下來。</p>
+            <p class="setting">（目前暫用拖囊者的追擊方式。放下工作物能不能讓他停手，還沒定案。）</p>
+          </div>
+        </details>
+      </div>
+      <div class="file-group" id="files-gate">
+        <h3>異界怪物</h3>
+        <p class="file-intro">背管工預計會在異界出現。正式遊玩時還遇不到牠，以下是目前測試版的玩法。</p>
+        <details open>
+          <summary>背管工<span class="kind">實體</span></summary>
+          <div class="record">
+            <p class="tell">遠處傳來斷斷續續的敲管聲。</p>
+            <p>牠會停下來聽四周的動靜。如果你跑過走廊，身後跟著響起一聲金屬碰撞聲，牠就要過來找你了。牠在附近搜索時，你再弄出聲音，就可能被追上。</p>
+            <p><b>怎麼應對</b>蹲著走，盡量別出聲。已經被盯上時，只是停在牠身邊還不夠，得安靜一陣子，也跟牠拉開距離，牠才會放棄追你。</p>
+          </div>
+        </details>
+      </div>
+    </div>
   </div>
-  <div class="cases">
-    <details open><summary>廣播點名</summary><p>有時候樓上會有廣播，叫你不要動你就不要動。之前有個傢伙說他就差一封信，投完就好。但那玩意兒才不管你剩幾封。</p></details>
-    <details><summary>閥口獸</summary><p>這隻比較麻煩，看到人就往前衝。你們上樓的時候稍微記一下哪裡有轉角。啊就不要傻傻地跟牠比誰跑得快。</p></details>
-    <details><summary>借光怪</summary><p>走廊的燈要是一盞一盞滅掉，記得抬頭看一下。那隻東西很愛吃燈，連你頭上戴的手上拿的牠也吃。先說好喔，這個公司不賠，樓下有賣新的。</p></details>
-    <details><summary>陰影團</summary><p>有時候暗暗的地方會有手伸出來抓你，拿手電筒照一下就好了。</p></details>
-    <details><summary>大頭娃娃</summary><p>啊你照之前先看一下地上，有個大頭娃娃在爬，那個千萬不要照。牠一哭，整層樓的牛鬼蛇神都來了。</p></details>
-    <details><summary>紅衣小女孩</summary><p>看到有個穿紅衣服的小妹妹在燈底下哼歌，去把燈關掉就好了。你問我她是哪一戶的？我在這裡做這麼久了，她還是那個年紀，你說呢？</p></details>
-   <details><summary>飄浮的眼球</summary><p>那顆眼球飄來飄去，硬要你看牠，有時候還會直接黏到你臉上。上次有人跟我說他只看得到一半，我還以為他在偷懶。</p></details>
-    <details><summary>外梯黑霧怪</summary><p>走外梯遇到那陀黑色的，不要管他就好。但運氣不好的話...</p></details>
-    <details><summary>背管工</summary><p><p class="setting">（開發進度｜背管工目前只在指定測試中出現。）</p></p></details>
-  </div>
+  <script>
+(() => {
+  const archive = document.getElementById('monsters');
+  const list = archive.querySelector('.file-tabs');
+  const tabs = [...list.querySelectorAll('button')];
+  const groups = [...archive.querySelectorAll('.file-group')];
+  const narrow = matchMedia('(max-width: 820px)');
+  const orient = () => list.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical');
+  function select(index) {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', i === index);
+      tab.tabIndex = i === index ? 0 : -1;
+      groups[i].hidden = i !== index;
+    });
+  }
+  list.setAttribute('role', 'tablist');
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', groups[i].id);
+    groups[i].setAttribute('role', 'tabpanel');
+    groups[i].setAttribute('aria-labelledby', tab.id);
+    groups[i].tabIndex = 0;
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', e => {
+      const keys = {Home:0, End:tabs.length-1, ArrowLeft:i-1, ArrowRight:i+1, ArrowUp:i-1, ArrowDown:i+1};
+      if (!(e.key in keys) || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      const next = (keys[e.key]+tabs.length)%tabs.length;
+      select(next);
+      tabs[next].focus();
+    });
+  });
+  orient();
+  narrow.addEventListener('change', orient);
+  select(0);
+  list.hidden = false;
+})();
+  </script>
 </section></div>
 <section id="life" class="wrap duo">
   <figure><img loading="lazy" src="img/lift_recovery.jpg" alt="一樓亮著紅燈的回收電梯"><figcaption>回收電梯<span>開發版實機截圖</span></figcaption></figure>
