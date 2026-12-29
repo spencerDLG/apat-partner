@@ -30,60 +30,76 @@
 #art .environment-title{border-top:1px solid var(--line);padding-top:44px}
 @media(max-width:800px){#art .light-studies{grid-template-columns:1fr;gap:26px}}
 /* 怪物檔案 */
-#monsters .files{display:grid;grid-template-columns:minmax(245px,30%) minmax(0,1fr);gap:clamp(42px,7vw,108px);align-items:start}
-#monsters h2{margin:0 0 18px}
-#monsters .file-guide{margin:0 0 28px}
-#monsters .file-tabs{border-bottom:1px solid var(--line)}
-#monsters .file-tabs[hidden],#monsters [role=tabpanel][hidden]{display:none}
-#monsters .file-tabs button{display:flex;align-items:center;width:100%;gap:15px;min-height:58px;padding:10px 16px;color:var(--muted);border-top:1px solid var(--line);text-align:left}
-#monsters .file-tabs button:is(:hover,[aria-selected=true]){color:var(--ink);background:#ffffff08}
-#monsters .file-tabs button[aria-selected=true]{box-shadow:inset 3px 0 var(--red);background:#ee705c14}
-#monsters .file-tabs button[aria-selected=true] svg{color:var(--red)}
-#monsters .file-tabs button[aria-selected=true]:after{content:'›';margin-left:auto;color:var(--red);font:22px/1 serif}
-#monsters .file-tabs svg{flex:none;stroke-linecap:round;stroke-linejoin:round}
-#monsters .file-group+.file-group:not([role]){margin-top:38px}
-#monsters .file-group[role=tabpanel]{margin-top:0}
-#monsters h3{font:700 clamp(23px,2vw,30px)/1.5 var(--serif);letter-spacing:.055em}
-#monsters .file-intro{margin:9px 0 23px}
-#monsters summary{align-items:center;justify-content:flex-start;gap:10px;padding:17px 0}
-#monsters summary:after{margin-left:auto}
-#monsters .kind{color:#b8cbcf;border:1px solid #9ab6c14d;padding:2px 7px;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:.08em}
-#monsters .spoiler{font-size:13px;color:var(--red);font-weight:400}
-#monsters .file-group{scroll-margin-top:16px}
-#monsters .record{padding:0 0 34px;color:var(--muted)}
-#monsters .record h4{margin:24px 0 8px;display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px;line-height:1.6;letter-spacing:.07em;font-weight:600}
-#monsters .record h4:before{content:"";width:3px;height:1em;background:var(--red)}
-#monsters .record h4:first-child{margin-top:3px}
-#monsters .record p{margin:0;max-width:44em}
-#monsters .record p+p{margin-top:9px}
-#monsters .record table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;line-height:1.65;text-align:left}
-#monsters .record :is(th,td){padding:10px 14px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-#monsters .record th{font-weight:500;color:var(--ink);background:#ffffff08}
-#monsters .record .identity th{width:7.8em;letter-spacing:.08em}
-#monsters .record .identity{border-top:1px solid var(--line)}
-#monsters .record .targets th{background:#ffffff0c}
-#monsters .record .targets th:first-child{width:53%}
-#monsters .record .targets td+td{border-left:1px solid var(--line)}
-#monsters details[open] summary{color:var(--red)}
-@media(min-width:821px) and (min-height:740px){#monsters .files>div:first-child{position:sticky;top:120px}}
-@media(max-width:520px){
-  #monsters .record :is(th,td){padding:9px 10px}
-  #monsters .record .identity th{width:6em;letter-spacing:.03em}
-  #monsters .record .targets th:first-child{width:50%}
+#monsters [hidden]{display:none!important}
+#monsters{--frost:#bad7de;--edge:#a5c6d538;--top:86px}
+#monsters .mast,#monsters .shelf button,#monsters .serial,#monsters .caption,#monsters .roster button,#monsters .steps{display:flex;align-items:center;gap:12px}
+#monsters .mast:after{content:"";flex:1;height:1px;background:var(--edge)}
+#monsters .mast span{order:2;font-size:13px;letter-spacing:.14em;color:var(--frost)}
+#monsters h2{margin:0}
+#monsters .guide{margin:10px 0 25px}
+#monsters .shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+#monsters .shelf button{background:#8dabb40c;border-bottom:2px solid var(--edge);padding:14px 6px;justify-content:center;gap:9px;font-size:15px;color:#bbcad0}
+#monsters .shelf button[aria-pressed=true]{background:#91bec326;border-color:var(--frost);color:white}
+#monsters small,#monsters .serial b{font:14px monospace;color:var(--frost);letter-spacing:.05em}
+#monsters .shelf small{opacity:.8}
+#monsters .file-group>h3{margin-top:25px}
+#monsters .brief{font-size:15px;margin:18px 0 24px}
+#monsters .activeDesk{display:grid;grid-template-columns:28% minmax(0,1fr);gap:clamp(16px,2.4vw,36px);align-items:start}
+#monsters .roster{position:sticky;top:var(--top);max-height:calc(100dvh - var(--top) - 14px);overflow:auto;scrollbar-width:thin;scrollbar-color:#61747b transparent;border-top:1px solid var(--edge)}
+#monsters .roster button{width:100%;text-align:left;padding:12px;line-height:1.45;border-bottom:1px solid var(--edge);color:#e2e6e5}
+#monsters .roster button:after{content:'›';margin-left:auto;color:#8ea3ac}
+#monsters .roster button[aria-current=true]{background:linear-gradient(100deg,#a63e303d,transparent);box-shadow:inset 3px 0 var(--red)}
+#monsters .roster button[aria-current=true] :is(small,span),#monsters .roster button[aria-current=true]:after{color:#ff9f8b}
+#monsters .roster button:is(:hover,:focus-visible),#monsters .shelf button:hover{background-color:#8baab31c}
+#monsters button:focus-visible{outline-offset:-2px}
+#monsters .roster b{font-weight:500}
+#monsters .roster span{display:block;margin-top:3px;font-size:13px;color:#a9b9c0}
+#monsters .sheet{padding:clamp(20px,3vw,44px);background:linear-gradient(140deg,#223139,#141e24 480px);border:1px solid var(--edge);margin-bottom:18px;color:#d7e0e3;line-height:1.8;scroll-margin-top:8px}
+#monsters .serial{font-size:13px;color:#b2c5cb;border-bottom:1px solid var(--edge);padding-bottom:14px}
+#monsters .serial i{width:64px;height:19px;margin-left:auto;background:repeating-linear-gradient(90deg,#94acb5 0 1px,transparent 1px 4px,#94acb5 4px 7px,transparent 7px 9px,#94acb5 9px 11px,transparent 11px 16px);opacity:.56}
+#monsters h4{font:700 clamp(29px,3vw,40px)/1.35 var(--serif);letter-spacing:.07em;margin:0;color:var(--ink);outline:none}
+#monsters .caption{margin:22px 0 7px;flex-wrap:wrap}
+#monsters em{margin-left:auto;transform:rotate(-4deg);border:3px double #e57765ac;color:#ff9c89;font:600 15px/1.7 var(--serif);padding:2px 10px;letter-spacing:.14em}
+#monsters .meta{color:var(--frost);font-size:15px}
+#monsters strong{color:#ffa796}
+#monsters .sign,#monsters .warning{display:grid;grid-template-columns:6em 1fr;margin-top:20px}
+#monsters .sign b{color:var(--frost)}
+#monsters .warning{background:#942e202b;padding:14px 18px;border-left:3px solid #c55c4e;color:#f2e0d9}
+#monsters .warning b{color:#ff9c89}
+#monsters h5{font-size:18px;letter-spacing:.08em;display:flex;align-items:center;gap:16px;margin:26px 0 10px;color:var(--ink)}
+#monsters h5:after{content:'';height:1px;background:var(--edge);flex:1}
+#monsters .sheet p{margin:8px 0}
+#monsters .sheet p:not(.setting){color:#ccd6db}
+#monsters table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:15px}
+#monsters :is(td,th){border-bottom:1px solid var(--edge);padding:9px 12px;vertical-align:top}
+#monsters th{background:#98cfdf10;color:var(--frost)}
+#monsters .steps{justify-content:space-between;margin-top:30px;border-top:1px solid var(--edge);padding-top:16px}
+#monsters .steps button,#monsters .back{color:var(--frost);font-size:15px;min-height:44px}
+#monsters .steps button:hover,#monsters .back:hover{color:var(--red)}
+#monsters .back{display:none}
+@media(max-width:1100px){#monsters .shelf button{gap:5px;font-size:14px}#monsters .shelf svg{width:16px}}
+@media(max-width:980px){#monsters{--top:110px}#monsters .shelf svg{display:none}}
+@media(max-width:850px){
+#monsters .activeDesk{display:block}
+#monsters .roster{position:static;max-height:none}
+#monsters .roster button{padding:12px 8px;gap:16px}
+#monsters .roster span{display:inline;margin-left:12px}
+#monsters .shelf{display:flex;flex-wrap:wrap;gap:5px}
+#monsters .shelf button{flex:auto;padding:9px 7px}
+#monsters .reading .roster,#monsters .reading .brief,#monsters .file-group:not(.reading) .activeDesk .papers{display:none}
+#monsters .back{display:block;position:sticky;top:98px;background:#121d23;z-index:2;text-align:left;width:100%;padding-left:12px;border-bottom:1px solid var(--edge)}
+#monsters .sheet{scroll-margin-top:45px}
 }
-@media(max-width:820px){
-  #monsters .files{grid-template-columns:1fr;gap:30px}
-  #monsters .file-guide{margin-bottom:20px}
-  #monsters .file-tabs{display:flex;flex-wrap:wrap;gap:8px;border:0}
-  #monsters .file-tabs button{width:auto;min-height:44px;padding:7px 12px;border:1px solid var(--line);font-size:14px;gap:7px}
-  #monsters .file-tabs button[aria-selected=true]{box-shadow:none;border-color:var(--red)}
-  #monsters .file-tabs button[aria-selected=true]:after{display:none}
-  #monsters .file-tabs svg{width:17px;height:17px}
-}
-@media(max-width:520px){
-  #monsters .file-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  #monsters .file-tabs button{padding:7px 9px}
-  #monsters summary{gap:7px;letter-spacing:.02em}
+@media(max-width:600px){
+#monsters .mast span{font-size:11px;letter-spacing:0}
+#monsters .sign,#monsters .warning{display:block}
+#monsters .sign b,#monsters .warning b{display:block;margin-bottom:4px}
+#monsters .sheet{padding:18px 15px}
+#monsters .serial{gap:5px;letter-spacing:0}
+#monsters .serial i{width:32px}
+#monsters .roster span{display:block;margin-left:0}
+#monsters :is(td,th){padding:8px;font-size:14px}
+#monsters em{font-size:13px;padding:1px 6px}
 }
 </style>
 </head>
@@ -230,44 +246,20 @@
 </section>
 <div class="band"><section id="monsters" class="wrap" aria-labelledby="monster-title">
   <div class="index">06　怪物</div>
-  <div class="files">
-    <div>
-      <h2 id="monster-title">怪物檔案</h2>
-      <p class="file-guide">依出沒區域與出現條件分類，收錄各類怪物的辨識特徵、目標判定及應對方式。標示「設計提案」的檔案記錄預想玩法，細節尚未定案。</p>
-      <div class="file-tabs" aria-label="怪物分類" hidden>
-        <button type="button" id="tab-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4l10-2v20L4 21ZM14 4h6v17h-6M11 12v1"/></svg>住宅主要怪物</button>
-        <button type="button" id="tab-eye"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12ZM15 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z"/></svg>干擾怪物</button>
-        <button type="button" id="tab-stairs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h5v-5h5v-5h5V5h5M3 13l9-9M5 4h7v7"/></svg>區域專屬怪物</button>
-        <button type="button" id="tab-pulse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>特殊事件怪物</button>
-        <button type="button" id="tab-gate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21v-9a9 9 0 0 1 18 0v9M7 21v-9a5 5 0 0 1 10 0v9M11 21v-9a1 1 0 0 1 2 0v9"/></svg>異界怪物</button>
-      </div>
-    </div>
-    <div class="cases">
-      <div class="file-group" id="files-home">
-        <h3>住宅主要怪物</h3>
-        <p class="file-intro">派遣單不顯示怪物種類。員工在住宅樓層停留一段時間後，該層的主要怪物才會出現。一般試用期的住宅不會出現這類怪物。</p>
-        <details open>
-          <summary>拖囊者<span class="kind">實體</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="拖囊者基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>住宅主要怪物</td></tr>
-              <tr><th scope="row">型態</th><td>實體</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅樓層</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>持續拖行袋子所發出的摩擦聲</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>由過去被派遣至公寓的員工轉變而成，生前職務及異變原因尚不明。對於員工搬運的工作物品有異常強烈的執著。</p>
-            <h4>行為特性</h4>
-            <p>平時在住宅走廊緩慢巡邏，透過視覺尋找正在搬運工作物品的員工。</p>
-            <p>當目標進入視線範圍，並確認手中拿有任務道具，便會展開追擊。</p>
-            <p>進入追擊狀態後，拖袋聲和腳步聲會明顯變得急促。</p>
-            <h4>攻擊方式</h4>
-            <p>接近目標後發動揮擊，造成傷害與擊退，並使受擊者掉落手中的工作物品。揮擊動作結束時才判定是否命中，過程中仍有機會閃避。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="拖囊者目標判定">
+<div class="mast"><h2 id="monster-title">怪物檔案</h2><span>公寓管理處　／　內部查閱</span></div>
+<p class="guide">依出沒區域與事件查閱 27 份紀錄。標有「設計提案」的內容仍在討論中。</p>
+<div class="shelf" hidden aria-label="怪物分類" role="group"><button type="button" id="tab-home"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M4 21V4l10-2v20L4 21ZM14 4h6v17h-6M11 12v1"></path></svg>住宅主要怪物<small>09</small></button><button type="button" id="tab-eye"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12ZM15 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z"></path></svg>干擾怪物<small>10</small></button><button type="button" id="tab-stairs"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M2 20h5v-5h5v-5h5V5h5M3 13l9-9M5 4h7v7"></path></svg>區域專屬怪物<small>02</small></button><button type="button" id="tab-pulse"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"></path></svg>特殊事件怪物<small>04</small></button><button type="button" id="tab-gate"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 21v-9a9 9 0 0 1 18 0v9M7 21v-9a5 5 0 0 1 10 0v9M11 21v-9a1 1 0 0 1 2 0v9"></path></svg>異界怪物<small>02</small></button></div>
+<div class="file-group" id="files-home"><h3>住宅主要怪物</h3><p class="brief">派遣單不顯示怪物種類。員工在住宅樓層停留一段時間後，該層的主要怪物才會出現。一般試用期的住宅不會出現這類怪物。</p><div class="desk"><div class="roster" hidden></div><div class="papers">
+<article class="sheet" data-code="R-01" data-tag="追擊搬運者" data-state="">
+<div class="serial"><b>APAT　/　R-01</b>　住宅主要怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">拖囊者</h4><em>追擊搬運者</em></div>
+<div class="meta">實體　·　住宅樓層 <strong></strong></div>
+
+<div class="sign"><b>辨識線索</b>持續拖行袋子所發出的摩擦聲。</div>
+<div class="warning"><b>現場警示</b>拖袋聲突然加快，表示追擊已經開始。放下工作物品並保持空手，或拉開距離。</div>
+<h5>應對方式</h5><p>放下手中的工作物品並維持空手狀態，或與拖囊者拉開足夠的距離，皆可使其放棄追擊。</p>
+<p>失去目標後，拖囊者會短暫停留在原地，隨後恢復巡邏。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="拖囊者目標判定">
             <thead><tr><th scope="col">員工狀態</th><th scope="col">是否追擊</th></tr></thead>
             <tbody>
               <tr><td>手持信件、包裹等工作物品</td><td>是</td></tr>
@@ -277,34 +269,22 @@
               <tr><td>空手</td><td>否</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>放下手中的工作物品並維持空手狀態，或與拖囊者拉開足夠的距離，皆可使其放棄追擊。</p>
-            <p>失去目標後，拖囊者會短暫停留在原地嗅聞，隨後恢復巡邏。</p>
-            <h4>威脅特性</h4>
-            <p>拖囊者會直接干擾搬運工作。員工必須在繼續運送與暫時放下物品之間做出取捨。多人合作時，也能透過分工搬運與引開怪物降低風險。</p>
-          </div>
-        </details>
-        <details>
-          <summary>點名怪<span class="kind">靈體</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="廣播點名基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>住宅主要怪物</td></tr>
-              <tr><th scope="row">型態</th><td>靈體</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅樓層</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>廣播響起，點名怪隨即現身</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>由過去派駐公寓的員工轉變而成。在廣播期間如果還移動就會從正面突然出現。</p>
-            <h4>行為特性</h4>
-            <p>點名開始前，廣播會先通知員工停止移動。開頭的提示音結束後，整層樓都納入檢查範圍。</p>
-            <p>空制服能察覺牆壁或門後的移動。若多名員工同時移動，會優先找上距離最近的人。</p>
-            <h4>攻擊方式</h4>
-            <p>點名怪會瞬間出現在目標面前，隨後發動攻擊。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="廣播點名目標判定">
+<h5>行為觀察</h5><p>平時在住宅走廊緩慢巡邏，透過視覺尋找正在搬運工作物品的員工。</p>
+<p>當目標進入視線範圍，並確認手中拿有任務道具，便會展開追擊。</p>
+<p>進入追擊狀態後，拖袋聲和腳步聲會明顯變得急促。</p>
+<h5>接觸後果</h5><p>接近目標後發動揮擊，造成傷害與擊退，並使受擊者掉落手中的工作物品。揮擊動作結束時才判定是否命中，過程中仍有機會閃避。</p>
+<h5>威脅分析</h5><p>拖囊者會直接干擾搬運工作。員工必須在繼續運送與暫時放下物品之間做出取捨。多人合作時，也能透過分工搬運與引開怪物降低風險。</p>
+<h5>背景紀錄</h5><p>由過去被派遣至公寓的員工轉變而成，生前職務及異變原因尚不明。對於員工搬運的工作物品有異常強烈的執著。</p>
+</article>
+<article class="sheet" data-code="R-02" data-tag="移動觸發" data-state="">
+<div class="serial"><b>APAT　/　R-02</b>　住宅主要怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">點名怪</h4><em>移動觸發</em></div>
+<div class="meta">靈體　·　住宅樓層 <strong></strong></div>
+
+<div class="sign"><b>辨識線索</b>廣播響起，點名怪隨即現身。</div>
+<div class="warning"><b>現場警示</b>預告聲結束前停步。廣播停頓時仍須留在原地，聽到結束提示音才能走。</div>
+<h5>應對方式</h5><p>在預告聲結束前停下腳步，直到結束提示音響起再移動。可以站在原地完成的工作仍可繼續。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="廣播點名目標判定">
             <thead><tr><th scope="col">員工狀態</th><th scope="col">是否列入點名目標</th></tr></thead>
             <tbody>
               <tr><td>預告聲尚未結束時移動</td><td>否</td></tr>
@@ -313,33 +293,21 @@
               <tr><td>倒地後爬行</td><td>是</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>在預告聲結束前停下腳步，直到結束提示音響起再移動。可以站在原地完成的工作仍可繼續。</p>
-            <h4>威脅特性</h4>
-            <p>點名期間，牆壁無法提供掩護。若同層還有其他威脅，停下腳步也可能讓員工錯失躲避的時機。</p>
-          </div>
-        </details>
-        <details>
-          <summary>衝撞怪<del>閥口獸</del>名字可替換<span class="kind">實體</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="閥口獸基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>住宅主要怪物</td></tr>
-              <tr><th scope="row">型態</th><td>實體</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅樓層</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>低沉的四腳腳步聲。瞄準時發出低吼，身體呈彈射姿勢</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>由過去派駐公寓的員工又或是員工餵養的動物轉變而成。</p>
-            <h4>行為特性</h4>
-            <p>平時沿走廊巡邏。如果看到員工，會鎖定員工並且進入伏擊姿勢然後開始低吼。</p>
-            <p>低吼接近尾聲時，衝撞怪會鎖定衝刺方向，衝刺距離是直到撞到牆。衝刺結束後會停頓、休息，之後才重新尋找目標。</p>
-            <h4>攻擊方式</h4>
-            <p>沿鎖定方向直線衝刺，撞上牆壁或關閉的門時停止。衝刺途中可撞傷多名員工，使其暈眩並掉落手中物品。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="閥口獸目標判定">
+<h5>行為觀察</h5><p>點名開始前，廣播會先通知員工停止移動。開頭的提示音結束後，整層樓都納入檢查範圍。</p>
+<p>空制服能察覺牆壁或門後的移動。若多名員工同時移動，會優先找上距離最近的人。</p>
+<h5>接觸後果</h5><p>點名怪會瞬間出現在目標面前，隨後發動攻擊。</p>
+<h5>威脅分析</h5><p>點名期間，牆壁無法提供掩護。若同層還有其他威脅，停下腳步也可能讓員工錯失躲避的時機。</p>
+<h5>背景紀錄</h5><p>由過去派駐公寓的員工轉變而成。在廣播期間如果還移動就會從正面突然出現。</p>
+</article>
+<article class="sheet" data-code="R-03" data-tag="直線衝撞" data-state="">
+<div class="serial"><b>APAT　/　R-03</b>　住宅主要怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">衝撞怪</h4><em>直線衝撞</em></div>
+<div class="meta">實體　·　住宅樓層 <strong></strong></div>
+（名稱暫定，舊稱「閥口獸」。）
+<div class="sign"><b>辨識線索</b>低沉的四腳腳步聲。瞄準時發出低吼，身體呈彈射姿勢。</div>
+<div class="warning"><b>現場警示</b>低吼是閃避的時機。先轉進牆角，等牠衝過去再穿越走廊。</div>
+<h5>應對方式</h5><p>低吼響起時，可趁方向尚未鎖定，轉入牆角後方或躲入住戶房內。衝刺結束後的停頓期適合通過走廊。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="閥口獸目標判定">
             <thead><tr><th scope="col">員工位置或狀態</th><th scope="col">閥口獸的反應</th></tr></thead>
             <tbody>
               <tr><td>位於可供衝刺的直線通道上</td><td>可成為瞄準目標</td></tr>
@@ -348,33 +316,21 @@
               <tr><td>已經倒地</td><td>不會被瞄準，仍可能被撞傷</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>低吼響起時，可趁方向尚未鎖定，轉入牆角後方或躲入住戶房內。衝刺結束後的停頓期適合通過走廊。</p>
-            <h4>威脅特性</h4>
-            <p>狹長走廊內的閃避空間有限。多人沿直線行進時，即使只有前方的員工被瞄準，後方的隊友也可能同時受傷。</p>
-          </div>
-        </details>
-        <details>
-          <summary>嗜光怪<span class="kind">靈體</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="嗜光怪基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>住宅主要怪物</td></tr>
-              <tr><th scope="row">型態</th><td>實體</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅樓層</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>沿牆面及天花板爬行，停留處的燈光逐漸轉暗</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>由過去派駐公寓的員工轉變而成。主要活動於天花板及牆面，會取食公寓燈具與員工攜帶的光源。</p>
-            <h4>行為特性</h4>
-            <p>定期尋找同層距離最近的光源。若目標在途中熄滅，便改往其他亮處。</p>
-            <p>嗜光怪視線範圍中如果無燈光便會開始遊蕩。確認有燈時就會加速衝過去破壞燈具吸食燈光。</p>
-            <h4>攻擊方式</h4>
-            <p>停在固定燈具上進食，直到燈泡損壞。咬壞手電筒或頭燈時，也會咬傷持有者的手部或頭部。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="嗜光怪目標判定">
+<h5>行為觀察</h5><p>平時沿走廊巡邏。如果看到員工，會鎖定員工並且進入伏擊姿勢然後開始低吼。</p>
+<p>低吼接近尾聲時，衝撞怪會鎖定衝刺方向，衝刺距離是直到撞到牆。衝刺結束後會停頓、休息，之後才重新尋找目標。</p>
+<h5>接觸後果</h5><p>沿鎖定方向直線衝刺，撞上牆壁或關閉的門時停止。衝刺途中可撞傷多名員工，使其暈眩並掉落手中物品。</p>
+<h5>威脅分析</h5><p>狹長走廊內的閃避空間有限。多人沿直線行進時，即使只有前方的員工被瞄準，後方的隊友也可能同時受傷。</p>
+<h5>背景紀錄</h5><p>由過去派駐公寓的員工又或是員工餵養的動物轉變而成。</p>
+</article>
+<article class="sheet" data-code="R-04" data-tag="破壞照明" data-state="">
+<div class="serial"><b>APAT　/　R-04</b>　住宅主要怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">嗜光怪</h4><em>破壞照明</em></div>
+<div class="meta">靈體　·　住宅樓層 <strong></strong></div>
+
+<div class="sign"><b>辨識線索</b>沿牆面及天花板爬行，停留處的燈光逐漸轉暗。</div>
+<div class="warning"><b>現場警示</b>燈光沿著牆面逐盞變暗時，先關掉被盯上的手電筒或頭燈，以免連人一起被咬傷。</div>
+<h5>應對方式</h5><p>在嗜光怪靠近前關閉被鎖定的照明設備，即可使其轉移目標。若需直接驅離，可使用法器。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="嗜光怪目標判定">
             <thead><tr><th scope="col">光源狀態</th><th scope="col">是否鎖定</th></tr></thead>
             <tbody>
               <tr><td>亮著的樓層燈具</td><td>是</td></tr>
@@ -383,33 +339,21 @@
               <tr><td>工作手機螢幕或已關閉的燈具</td><td>否</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>在嗜光怪靠近前關閉被鎖定的照明設備，即可使其轉移目標。若需直接驅離，可使用法器。</p>
-            <h4>威脅特性</h4>
-            <p>樓層燈具被破壞後，員工更依賴隨身光源，也更容易引來嗜光怪。倒掛維修員能在同一趟派遣中修好燈具，但重新亮起的燈仍可能再次被嗜光怪盯上。</p>
-          </div>
-        </details>
-        <details>
-          <summary>稽查員<span class="kind">設計提案</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="稽查員基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>住宅主要怪物</td></tr>
-              <tr><th scope="row">型態</th><td>待確認</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅樓層的住戶門口</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>隨身攜帶亂碼簿冊，右手可抽出細線。查驗中的門口會出現橫線。</td></tr>
-            </tbody>
-            </table>
-            <p class="setting">（以下為行為設計提案，尚未納入正式派遣。）</p>
-            <h4>背景紀錄</h4>
-            <p>稽查員沿住宅走廊逐戶查驗。簿冊上的文字無法辨讀，查驗對象只能從門框間拉起的細線辨認。</p>
-            <h4>行為特性</h4>
-            <p>停在住戶門前時，稽查員會翻開簿冊，從右手拉出細線。線拉直前仍可通行。拉直後，第一名穿過門口的員工會成為追擊目標。</p>
-            <h4>攻擊方式</h4>
-            <p>發現違規者後立即收線，追上目標後揮動右臂。揮擊結束時仍在攻擊範圍內的員工會受傷並遭擊退。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="稽查員目標判定">
+<h5>行為觀察</h5><p>定期尋找同層距離最近的光源。若目標在途中熄滅，便改往其他亮處。</p>
+<p>嗜光怪視線範圍中如果無燈光便會開始遊蕩。確認有燈時就會加速衝過去破壞燈具吸食燈光。</p>
+<h5>接觸後果</h5><p>停在固定燈具上進食，直到燈泡損壞。咬壞手電筒或頭燈時，也會咬傷持有者的手部或頭部。</p>
+<h5>威脅分析</h5><p>樓層燈具被破壞後，員工更依賴隨身光源，也更容易引來嗜光怪。倒掛維修員能在同一趟派遣中修好燈具，但重新亮起的燈仍可能再次被嗜光怪盯上。</p>
+<h5>背景紀錄</h5><p>由過去派駐公寓的員工轉變而成。主要活動於天花板及牆面，會取食公寓燈具與員工攜帶的光源。</p>
+</article>
+<article class="sheet" data-code="R-05" data-tag="封鎖門口" data-state="設計提案">
+<div class="serial"><b>APAT　/　R-05</b>　住宅主要怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">稽查員</h4><em>封鎖門口</em></div>
+<div class="meta">型態待確認　·　住宅樓層的住戶門口 <strong>設計提案</strong></div>
+<p class="setting">（以下為行為設計提案，尚未納入正式派遣。）</p>
+<div class="sign"><b>辨識線索</b>隨身攜帶亂碼簿冊，右手可抽出細線。查驗中的門口會出現橫線。</div>
+<div class="warning"><b>現場警示</b>門口出現細線，代表查驗仍在進行。等線收回再通行。</div>
+<h5>應對方式</h5><p>等細線收回後再進出，或先處理其他住戶的工作。遭追擊後可利用轉角阻斷視線，持續拉開距離。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="稽查員目標判定">
             <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
             <tbody>
               <tr><td>細線尚未拉直</td><td>通行不會引發追擊</td></tr>
@@ -418,33 +362,20 @@
               <tr><td>只將包裹投進屋內</td><td>不視為員工穿越</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>等細線收回後再進出，或先處理其他住戶的工作。遭追擊後可利用轉角阻斷視線，持續拉開距離。</p>
-            <h4>威脅特性</h4>
-            <p>同一扇門會暫時隔開屋內與走廊上的隊員。搬運者若急著出門，容易在狹窄的門口遭到攔截。</p>
-          </div>
-        </details>
-        <details>
-          <summary>籠燈頭<span class="kind">設計提案</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="籠燈頭基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>住宅主要怪物</td></tr>
-              <tr><th scope="row">型態</th><td>待確認</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅樓層的走廊與轉角</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>頭部為燈籠狀燈具，巡邏時光束左右掃動，照到人後逐漸收窄。</td></tr>
-            </tbody>
-            </table>
-            <p class="setting">（以下為行為設計提案，尚未納入正式派遣。）</p>
-            <h4>背景紀錄</h4>
-            <p>籠燈頭以頭部燈具搜尋員工。光束收窄的過程可用來判斷哪名員工即將受到攻擊。</p>
-            <h4>行為特性</h4>
-            <p>光束掃過員工時會暫停轉動，集中照向該人。若視線持續暢通，光圈便會收緊並鎖定目標。短暫被光掃過仍有機會脫離。</p>
-            <h4>攻擊方式</h4>
-            <p>光圈完全收緊時，籠燈頭會固定照射方向，沿光束向前突刺。突刺途中不再轉向，牆壁與關閉的門能擋住攻擊。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="籠燈頭目標判定">
+<h5>行為觀察</h5><p>停在住戶門前時，稽查員會翻開簿冊，從右手拉出細線。線拉直前仍可通行。拉直後，第一名穿過門口的員工會成為追擊目標。</p>
+<h5>接觸後果</h5><p>發現違規者後立即收線，追上目標後揮動右臂。揮擊結束時仍在攻擊範圍內的員工會受傷並遭擊退。</p>
+<h5>威脅分析</h5><p>同一扇門會暫時隔開屋內與走廊上的隊員。搬運者若急著出門，容易在狹窄的門口遭到攔截。</p>
+<h5>背景紀錄</h5><p>稽查員沿住宅走廊逐戶查驗。簿冊上的文字無法辨讀，查驗對象只能從門框間拉起的細線辨認。</p>
+</article>
+<article class="sheet" data-code="R-06" data-tag="光束突刺" data-state="設計提案">
+<div class="serial"><b>APAT　/　R-06</b>　住宅主要怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">籠燈頭</h4><em>光束突刺</em></div>
+<div class="meta">型態待確認　·　住宅樓層的走廊與轉角 <strong>設計提案</strong></div>
+<p class="setting">（以下為行為設計提案，尚未納入正式派遣。）</p>
+<div class="sign"><b>辨識線索</b>頭部為燈籠狀燈具，巡邏時光束左右掃動，照到人後逐漸收窄。</div>
+<div class="warning"><b>現場警示</b>光束停止掃動後會逐漸收窄。往側面躲，沿著光束後退仍在突刺路線上。</div>
+<h5>應對方式</h5><p>光束停止掃動時，可先離開光圈或躲進轉角。若光圈已經收緊，往側面閃開比沿著光束後退更有效。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="籠燈頭目標判定">
             <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
             <tbody>
               <tr><td>短暫被光掃過</td><td>開始警戒，尚未出手</td></tr>
@@ -453,34 +384,20 @@
               <tr><td>光束同時照到多名員工</td><td>優先鎖定最近且未受遮擋的人</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>光束停止掃動時，可先離開光圈或躲進轉角。若光圈已經收緊，往側面閃開比沿著光束後退更有效。</p>
-            <h4>威脅特性</h4>
-            <p>籠燈頭會迫使員工在搬運途中尋找掩護。隊友即使沒有被鎖定，仍可能在穿越光束時受到突刺波及。</p>
-          </div>
-        </details>
-        <details>
-          <summary>避人者<span class="kind">住宅主要怪物</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="避人者基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>住宅主要怪物</td></tr>
-              <tr><th scope="row">型態</th><td>實體（暫定）</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅樓層的住戶房間與走廊</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>蜷縮在房內啜泣。恐慌加深時，呼吸轉急，全身發抖，隔著門也聽得見哭聲。</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>避人者生前是被派進公寓的員工。遭到同化後，牠依然害怕靠近的人。房門一開，牠往往會朝開門的人衝去，因為那是牠唯一的出路。</p>
-            <h4>行為特性</h4>
-            <p>避人者平時躲在住戶房內。長時間沒有動靜，牠會探頭查看走廊，趁附近沒人時換房間。途中撞見員工也會受驚。</p>
-            <p>每次受驚都會累積恐慌。牠先是越來越常換房，接著逃得更快，呼吸也變得急促。躲起來後仍不停發抖、大聲哭泣，表示牠已瀕臨崩潰。</p>
-            <h4>攻擊方式</h4>
-            <p>受驚時，避人者會衝出房門，逃往另一戶。擋在路上的員工會被撞傷、擊退。牠不會回頭追人。</p>
-            <p>恐慌達到極限時，牠會停在原地持續尖叫。附近的員工會感到畫面晃動、暈眩，耳鳴蓋過其他聲音，移動方向也會錯亂。尖叫結束後，牠會重新躲進房間，恐慌隨之歸零。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="避人者目標判定">
+<h5>行為觀察</h5><p>光束掃過員工時會暫停轉動，集中照向該人。若視線持續暢通，光圈便會收緊並鎖定目標。短暫被光掃過仍有機會脫離。</p>
+<h5>接觸後果</h5><p>光圈完全收緊時，籠燈頭會固定照射方向，沿光束向前突刺。突刺途中不再轉向，牆壁與關閉的門能擋住攻擊。</p>
+<h5>威脅分析</h5><p>籠燈頭會迫使員工在搬運途中尋找掩護。隊友即使沒有被鎖定，仍可能在穿越光束時受到突刺波及。</p>
+<h5>背景紀錄</h5><p>籠燈頭以頭部燈具搜尋員工。光束收窄的過程可用來判斷哪名員工即將受到攻擊。</p>
+</article>
+<article class="sheet" data-code="R-07" data-tag="受驚逃竄" data-state="">
+<div class="serial"><b>APAT　/　R-07</b>　住宅主要怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">避人者</h4><em>受驚逃竄</em></div>
+<div class="meta">實體（暫定）　·　住宅樓層的住戶房間與走廊 <strong></strong></div>
+
+<div class="sign"><b>辨識線索</b>蜷縮在房內啜泣。恐慌加深時，呼吸轉急，全身發抖，隔著門也聽得見哭聲。</div>
+<div class="warning"><b>現場警示</b>門後有啜泣聲時，先讓出門口。反覆驚嚇會引發尖叫，使附近的人難以辨認方向。</div>
+<h5>應對方式</h5><p>聽到啜泣聲時，先停下推車，蹲著通過。必須開門時，站在門框側邊，讓出逃跑路線。尖叫開始後，先用短距離移動確認方向，再往遠離避人者的方向撤離。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="避人者目標判定">
             <thead><tr><th scope="col">員工行為</th><th scope="col">避人者反應</th></tr></thead>
             <tbody>
               <tr><td>蹲行經過</td><td>沒有反應</td></tr>
@@ -490,33 +407,22 @@
               <tr><td>打開牠躲藏的房門</td><td>必定受到驚嚇</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>聽到啜泣聲時，先停下推車，蹲著通過。必須開門時，站在門框側邊，讓出逃跑路線。尖叫開始後，先用短距離移動確認方向，再往遠離避人者的方向撤離。</p>
-            <h4>威脅特性</h4>
-            <p>避人者會自己換房，隊友剛確認過的空房也可能成為新的藏身處。一名員工推車經過，可能讓站在門前的另一名員工被撞傷。</p>
-          </div>
-        </details>
-        <details>
-          <summary>聚肉<span class="kind">設計提案</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="聚肉基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>住宅主要怪物</td></tr>
-              <tr><th scope="row">型態</th><td>待確認</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅樓層的走廊與住戶房間</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>散落各處的肉塊會同時抽動，接著往同一處爬去。</td></tr>
-            </tbody>
-            </table>
-            <p class="setting">（融合後能否再次打散，仍待確認。）</p>
-            <h4>背景紀錄</h4>
-            <p>被公寓同化後，前輩的身體只剩下散落各處的血肉。每塊血肉都在尋找失去的部分，彼此接觸後就會重新長在一起。</p>
-            <h4>行為特性</h4>
-            <p>肉塊會沿著通道尋找同群的個體。兩團越靠越近時，抽動的節奏會逐漸一致。融合後，原本從不同方向傳來的爬行聲會變成一陣沉重的拖行聲。</p>
-            <h4>攻擊方式</h4>
-            <p>小團的血肉會攀在經過的員工身上。融合後，聚肉能抓住員工，將人拖向其他肉塊。體積再大一些，牠便會沿著走廊翻滾，試圖包住擋路的人。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="聚肉目標判定">
+<h5>行為觀察</h5><p>避人者平時躲在住戶房內。長時間沒有動靜，牠會探頭查看走廊，趁附近沒人時換房間。途中撞見員工也會受驚。</p>
+<p>每次受驚都會累積恐慌。牠先是越來越常換房，接著逃得更快，呼吸也變得急促。躲起來後仍不停發抖、大聲哭泣，表示牠已瀕臨崩潰。</p>
+<h5>接觸後果</h5><p>受驚時，避人者會衝出房門，逃往另一戶。擋在路上的員工會被撞傷、擊退。牠不會回頭追人。</p>
+<p>恐慌達到極限時，牠會停在原地持續尖叫。附近的員工會感到畫面晃動、暈眩，耳鳴蓋過其他聲音，移動方向也會錯亂。尖叫結束後，牠會重新躲進房間，恐慌隨之歸零。</p>
+<h5>威脅分析</h5><p>避人者會自己換房，隊友剛確認過的空房也可能成為新的藏身處。一名員工推車經過，可能讓站在門前的另一名員工被撞傷。</p>
+<h5>背景紀錄</h5><p>避人者生前是被派進公寓的員工。遭到同化後，牠依然害怕靠近的人。房門一開，牠往往會朝開門的人衝去，因為那是牠唯一的出路。</p>
+</article>
+<article class="sheet" data-code="R-08" data-tag="融合擴張" data-state="設計提案">
+<div class="serial"><b>APAT　/　R-08</b>　住宅主要怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">聚肉</h4><em>融合擴張</em></div>
+<div class="meta">型態待確認　·　住宅樓層的走廊與住戶房間 <strong>設計提案</strong></div>
+<p class="setting">（融合後能否再次打散，仍待確認。）</p>
+<div class="sign"><b>辨識線索</b>散落各處的肉塊會同時抽動，接著往同一處爬去。</div>
+<div class="warning"><b>現場警示</b>肉塊朝同一處爬行時，關門隔開。帶著肉塊的員工也要遠離聚集處。</div>
+<h5>應對方式</h5><p>看見兩團肉塊相向而行，可先關上中間的門。若同伴身上已經附著肉塊，先引導他遠離其餘個體。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="聚肉目標判定">
             <thead><tr><th scope="col">接觸情況</th><th scope="col">行為</th></tr></thead>
             <tbody>
               <tr><td>兩團肉塊隔著關閉的門</td><td>尋找其他通路，無法隔門融合</td></tr>
@@ -525,33 +431,20 @@
               <tr><td>身上帶著肉塊靠近另一團</td><td>接觸後仍可能融合</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>看見兩團肉塊相向而行，可先關上中間的門。若同伴身上已經附著肉塊，先引導他遠離其餘個體。</p>
-            <h4>威脅特性</h4>
-            <p>分頭工作的員工可能各自帶著肉塊回到電梯口。隊伍會合時，原本分散在不同住戶的聚肉也跟著聚在一起。</p>
-          </div>
-        </details>
-        <details>
-          <summary>抱群者<span class="kind">設計提案</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="抱群者基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>住宅主要怪物</td></tr>
-              <tr><th scope="row">型態</th><td>待確認</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅樓層的走廊與岔路</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>幾個人影緊緊抱在一起，最外側的手會轉向離隊的員工。</td></tr>
-            </tbody>
-            </table>
-            <p class="setting">（落單判定仍在討論。單人暫擬在牠張開手臂時停步，收手後再走，被抓住時可掙扎脫身。）</p>
-            <h4>背景紀錄</h4>
-            <p>幾名被同化的前輩至今仍緊抱著彼此。每當有人獨自離開隊伍，最外面的一雙手便會朝那個人伸去。</p>
-            <h4>行為特性</h4>
-            <p>員工結伴經過時，抱群者會留在遠處觀察。有人離隊，牠便轉向跟隨。若在被抓住前重新會合，牠會放棄追逐。</p>
-            <h4>攻擊方式</h4>
-            <p>最外側的手先抓住落單者，接著其餘手臂依序收緊，逐漸把人拖進中央。留在外面的同伴可以趁受困者還沒被完全包住時把人拉出來。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="抱群者目標判定">
+<h5>行為觀察</h5><p>肉塊會沿著通道尋找同群的個體。兩團越靠越近時，抽動的節奏會逐漸一致。融合後，原本從不同方向傳來的爬行聲會變成一陣沉重的拖行聲。</p>
+<h5>接觸後果</h5><p>小團的血肉會攀在經過的員工身上。融合後，聚肉能抓住員工，將人拖向其他肉塊。體積再大一些，牠便會沿著走廊翻滾，試圖包住擋路的人。</p>
+<h5>威脅分析</h5><p>分頭工作的員工可能各自帶著肉塊回到電梯口。隊伍會合時，原本分散在不同住戶的聚肉也跟著聚在一起。</p>
+<h5>背景紀錄</h5><p>被公寓同化後，前輩的身體只剩下散落各處的血肉。每塊血肉都在尋找失去的部分，彼此接觸後就會重新長在一起。</p>
+</article>
+<article class="sheet" data-code="R-09" data-tag="拖走落單者" data-state="設計提案">
+<div class="serial"><b>APAT　/　R-09</b>　住宅主要怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">抱群者</h4><em>拖走落單者</em></div>
+<div class="meta">型態待確認　·　住宅樓層的走廊與岔路 <strong>設計提案</strong></div>
+<p class="setting">（落單判定仍在討論。單人暫擬在牠張開手臂時停步，收手後再走，被抓住時可掙扎脫身。）</p>
+<div class="sign"><b>辨識線索</b>幾個人影緊緊抱在一起，最外側的手會轉向離隊的員工。</div>
+<div class="warning"><b>現場警示</b>外側的手轉向離隊者時，趕快靠攏。等手臂全部收緊，救援就來不及了。</div>
+<h5>應對方式</h5><p>分頭工作前先約好會合地點。看見最外側的手朝同伴伸去，盡快靠近他。若已經被抓住，從外側拉住受困者，協助他脫身。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="抱群者目標判定">
             <thead><tr><th scope="col">員工狀態</th><th scope="col">行為</th></tr></thead>
             <tbody>
               <tr><td>結伴通過</td><td>留在遠處觀察</td></tr>
@@ -560,36 +453,21 @@
               <tr><td>同伴已被抓住</td><td>手臂逐漸收緊，靠近後仍需將人拉出</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>分頭工作前先約好會合地點。看見最外側的手朝同伴伸去，盡快靠近他。若已經被抓住，從外側拉住受困者，協助他脫身。</p>
-            <h4>威脅特性</h4>
-            <p>兩人隔著一面牆，彼此聽得見，卻可能得繞過整條走廊才能碰面。分頭進屋前，先確認趕回同伴身邊要走多遠。</p>
-          </div>
-        </details>
-      </div>
-      <div class="file-group" id="files-eye">
-        <h3>干擾怪物</h3>
-        <p class="file-intro">這類怪物會限制行動、干擾視線或打亂派送。部分可與住宅主要怪物同時出現，假玩家則隨借光異常出現。</p>
-        <details open>
-          <summary>陰影團<span class="kind">靈體</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="陰影團基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
-              <tr><th scope="row">型態</th><td>靈體</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅、混合樓層</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>暗處聚集的陰影，靠近時會伸出手臂</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>屬於公寓內的干擾性靈體，個別成因尚不明。主要出沒於未開燈的房間及走廊轉角。</p>
-            <h4>行為特性</h4>
-            <p>平時藏在暗處。員工經過時，陰影團會伸手抓住對方，並跟在身後移動。散去一段時間後，會在其他暗處重新出現。</p>
-            <h4>攻擊方式</h4>
-            <p>抓取不會直接造成傷害，但會拖慢行走及衝刺速度。同時被多團陰影抓住時，行動會更加遲緩。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="陰影團目標判定">
+<h5>行為觀察</h5><p>員工結伴經過時，抱群者會留在遠處觀察。有人離隊，牠便轉向跟隨。若在被抓住前重新會合，牠會放棄追逐。</p>
+<h5>接觸後果</h5><p>最外側的手先抓住落單者，接著其餘手臂依序收緊，逐漸把人拖進中央。留在外面的同伴可以趁受困者還沒被完全包住時把人拉出來。</p>
+<h5>威脅分析</h5><p>兩人隔著一面牆，彼此聽得見，卻可能得繞過整條走廊才能碰面。分頭進屋前，先確認趕回同伴身邊要走多遠。</p>
+<h5>背景紀錄</h5><p>幾名被同化的前輩至今仍緊抱著彼此。每當有人獨自離開隊伍，最外面的一雙手便會朝那個人伸去。</p>
+</article></div></div></div>
+<div class="file-group" id="files-eye"><h3>干擾怪物</h3><p class="brief">這類怪物會限制行動、干擾視線或打亂派送。部分可與住宅主要怪物同時出現，假玩家則隨借光異常出現。</p><div class="desk"><div class="roster" hidden></div><div class="papers">
+<article class="sheet" data-code="D-01" data-tag="拖慢行動" data-state="">
+<div class="serial"><b>APAT　/　D-01</b>　干擾怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">陰影團</h4><em>拖慢行動</em></div>
+<div class="meta">靈體　·　住宅、混合樓層 <strong></strong></div>
+
+<div class="sign"><b>辨識線索</b>暗處聚集的陰影，靠近時會伸出手臂。</div>
+<div class="warning"><b>現場警示</b>暗處有手伸出時，保持光束直射。多團陰影同時抓住一人，會讓行動更慢。</div>
+<h5>應對方式</h5><p>前往有照明的區域，或以手電筒、頭燈持續照射陰影團。若中間有牆壁遮擋，照射無法生效。法器與驅邪符也能將其驅散。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="陰影團目標判定">
             <thead><tr><th scope="col">員工狀態</th><th scope="col">陰影團的反應</th></tr></thead>
             <tbody>
               <tr><td>進入暗處的抓取範圍</td><td>伸手抓住員工</td></tr>
@@ -598,33 +476,20 @@
               <tr><td>持續受到手電筒或頭燈照射</td><td>散去</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>前往有照明的區域，或以手電筒、頭燈持續照射陰影團。若中間有牆壁遮擋，照射無法生效。法器與驅邪符也能將其驅散。</p>
-            <h4>威脅特性</h4>
-            <p>陰影團本身不會致命，但在逃離其他怪物時，移動受阻可能使員工無法及時抵達安全地點。</p>
-          </div>
-        </details>
-        <details>
-          <summary>大頭娃娃<span class="kind">實體</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="大頭娃娃基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
-              <tr><th scope="row">型態</th><td>實體</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅、混合樓層</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>頭部比例異常的娃娃，在地面緩慢爬行</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>出沒於員工活動的樓層，來源尚不明。對持續的注視與隨身照明有明顯反應。</p>
-            <h4>行為特性</h4>
-            <p>平時在地面四處爬行。被持續注視或受到手電筒、頭燈照射時，會停在原地哭泣。</p>
-            <p>哭聲會反覆吸引同層正在巡邏的主要怪物，已在追擊或攻擊中的怪物不受影響。</p>
-            <h4>攻擊方式</h4>
-            <p>不直接攻擊員工。主要威脅來自哭聲引來的怪物，以及娃娃被打碎後的分裂現象。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="大頭娃娃目標判定">
+<h5>行為觀察</h5><p>平時藏在暗處。員工經過時，陰影團會伸手抓住對方，並跟在身後移動。散去一段時間後，會在其他暗處重新出現。</p>
+<h5>接觸後果</h5><p>抓取不會直接造成傷害，但會拖慢行走及衝刺速度。同時被多團陰影抓住時，行動會更加遲緩。</p>
+<h5>威脅分析</h5><p>陰影團本身不會致命，但在逃離其他怪物時，移動受阻可能使員工無法及時抵達安全地點。</p>
+<h5>背景紀錄</h5><p>屬於公寓內的干擾性靈體，個別成因尚不明。主要出沒於未開燈的房間及走廊轉角。</p>
+</article>
+<article class="sheet" data-code="D-02" data-tag="哭聲引怪" data-state="">
+<div class="serial"><b>APAT　/　D-02</b>　干擾怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">大頭娃娃</h4><em>哭聲引怪</em></div>
+<div class="meta">實體　·　住宅、混合樓層 <strong></strong></div>
+
+<div class="sign"><b>辨識線索</b>頭部比例異常的娃娃，在地面緩慢爬行。</div>
+<div class="warning"><b>現場警示</b>視線和燈光都要移開。哭聲會引來其他怪物，打碎娃娃還會讓牠分裂。</div>
+<h5>應對方式</h5><p>經過時避免長時間注視，並將光束移離娃娃。哭泣後可靠近並持續安撫，或使用驅邪符將其驅離。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="大頭娃娃目標判定">
             <thead><tr><th scope="col">觸發條件</th><th scope="col">娃娃的反應</th></tr></thead>
             <tbody>
               <tr><td>在近處持續注視，視線未受遮擋</td><td>開始哭泣</td></tr>
@@ -633,33 +498,21 @@
               <tr><td>成功安撫</td><td>停止哭泣並消失</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>經過時避免長時間注視，並將光束移離娃娃。哭泣後可靠近並持續安撫，或使用驅邪符將其驅離。</p>
-            <h4>威脅特性</h4>
-            <p>照明可以驅散陰影團，卻可能使附近的娃娃開始哭泣。貿然揮擊也可能讓原本單一的聲源擴散。</p>
-          </div>
-        </details>
-        <details>
-          <summary>紅衣小女孩<span class="kind">靈體</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="紅衣小女孩基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
-              <tr><th scope="row">型態</th><td>靈體</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅、混合樓層</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>身穿紅衣，背對走廊或低頭站在燈下，伴隨哼歌聲</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>出現在員工必經的走廊，身分及來歷尚不明。是否現身與頭頂燈具的明暗直接相關。</p>
-            <h4>行為特性</h4>
-            <p>平時靜止不動。員工接近後，頭頂的燈開始閃爍，哼歌聲也隨距離縮短而增強。</p>
-            <p>頭頂燈光熄滅後，小女孩會消失。恢復供電後，她會在遠離員工的另一盞燈下重新出現。</p>
-            <h4>攻擊方式</h4>
-            <p>員工過度靠近時，小女孩會突然轉身撲向對方，使其直接倒地。攻擊後隨即回到原位。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="紅衣小女孩目標判定">
+<h5>行為觀察</h5><p>平時在地面四處爬行。被持續注視或受到手電筒、頭燈照射時，會停在原地哭泣。</p>
+<p>哭聲會反覆吸引同層正在巡邏的主要怪物，已在追擊或攻擊中的怪物不受影響。</p>
+<h5>接觸後果</h5><p>不直接攻擊員工。主要威脅來自哭聲引來的怪物，以及娃娃被打碎後的分裂現象。</p>
+<h5>威脅分析</h5><p>照明可以驅散陰影團，卻可能使附近的娃娃開始哭泣。貿然揮擊也可能讓原本單一的聲源擴散。</p>
+<h5>背景紀錄</h5><p>出沒於員工活動的樓層，來源尚不明。對持續的注視與隨身照明有明顯反應。</p>
+</article>
+<article class="sheet" data-code="D-03" data-tag="近身撲擊" data-state="">
+<div class="serial"><b>APAT　/　D-03</b>　干擾怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">紅衣小女孩</h4><em>近身撲擊</em></div>
+<div class="meta">靈體　·　住宅、混合樓層 <strong></strong></div>
+
+<div class="sign"><b>辨識線索</b>身穿紅衣，背對走廊或低頭站在燈下，伴隨哼歌聲。</div>
+<div class="warning"><b>現場警示</b>燈下傳來哼歌聲時，繞開那盞燈。靠得太近會被撲倒。</div>
+<h5>應對方式</h5><p>可透過配電箱關閉樓層照明，手電筒與頭燈仍能使用。若無法接近配電箱，可在安全距離外使用驅邪符驅離。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="紅衣小女孩目標判定">
             <thead><tr><th scope="col">員工位置或照明狀態</th><th scope="col">小女孩的反應</th></tr></thead>
             <tbody>
               <tr><td>進入警示範圍</td><td>開始哼歌，頭頂燈光閃爍</td></tr>
@@ -668,32 +521,21 @@
               <tr><td>樓層恢復照明</td><td>改在其他燈下現身</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>可透過配電箱關閉樓層照明，手電筒與頭燈仍能使用。若無法接近配電箱，可在安全距離外使用驅邪符驅離。</p>
-            <h4>威脅特性</h4>
-            <p>小女孩攻擊後仍留在原地。若隊友倒在她身旁，其他員工直接前往救援，也可能接連倒地。</p>
-          </div>
-        </details>
-        <details>
-          <summary>飄浮的眼球<span class="kind">實體</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="飄浮的眼球基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
-              <tr><th scope="row">型態</th><td>實體</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅、混合樓層</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>在走廊中緩慢飄移，高度接近成人頭部</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>來源尚不明。能牽引員工的視線，並在接觸後附著於臉部。其他員工可從眼球所在的一側辨認受影響的視野。</p>
-            <h4>行為特性</h4>
-            <p>優先牽引距離最近、未受牆壁遮擋的員工。目標的視線會逐漸轉向眼球，當眼球移至視野中央時，員工便會不由自主地向前走。</p>
-            <h4>攻擊方式</h4>
-            <p>接觸後黏附於臉部，遮住左側或右側視野。若兩側都被遮住，員工將暫時失去全部視野。黏附本身不會造成傷害。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="飄浮的眼球目標判定">
+<h5>行為觀察</h5><p>平時靜止不動。員工接近後，頭頂的燈開始閃爍，哼歌聲也隨距離縮短而增強。</p>
+<p>頭頂燈光熄滅後，小女孩會消失。恢復供電後，她會在遠離員工的另一盞燈下重新出現。</p>
+<h5>接觸後果</h5><p>員工過度靠近時，小女孩會突然轉身撲向對方，使其直接倒地。攻擊後隨即回到原位。</p>
+<h5>威脅分析</h5><p>小女孩攻擊後仍留在原地。若隊友倒在她身旁，其他員工直接前往救援，也可能接連倒地。</p>
+<h5>背景紀錄</h5><p>出現在員工必經的走廊，身分及來歷尚不明。是否現身與頭頂燈具的明暗直接相關。</p>
+</article>
+<article class="sheet" data-code="D-04" data-tag="遮蔽視野" data-state="">
+<div class="serial"><b>APAT　/　D-04</b>　干擾怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">飄浮的眼球</h4><em>遮蔽視野</em></div>
+<div class="meta">實體　·　住宅、混合樓層 <strong></strong></div>
+
+<div class="sign"><b>辨識線索</b>在走廊中緩慢飄移，高度接近成人頭部。</div>
+<div class="warning"><b>現場警示</b>視線被拉走時，立即朝反方向轉頭。只往後退仍可能被眼球黏住。</div>
+<h5>應對方式</h5><p>受到牽引時須迅速朝反方向轉開視線，單靠後退無法抵銷牽引。黏附後可由隊友逐顆拔除，或等待眼球自行脫落。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="飄浮的眼球目標判定">
             <thead><tr><th scope="col">員工狀態</th><th scope="col">眼球的反應</th></tr></thead>
             <tbody>
               <tr><td>進入牽引範圍且中間沒有牆壁</td><td>優先牽引最近的員工</td></tr>
@@ -702,33 +544,21 @@
               <tr><td>接觸員工臉部</td><td>黏附並遮擋視野</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>受到牽引時須迅速朝反方向轉開視線，單靠後退無法抵銷牽引。黏附後可由隊友逐顆拔除，或等待眼球自行脫落。</p>
-            <h4>威脅特性</h4>
-            <p>牽引會改變員工原本的行進方向。走廊內若同時有其他怪物，受影響者可能在失去視野前就被帶入危險範圍。</p>
-          </div>
-        </details>
-        <details>
-          <summary>倒掛維修員<span class="kind">實體</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="倒掛維修員基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
-              <tr><th scope="row">型態</th><td>實體</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅與混合樓層的走廊上方</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>燈具反覆閃爍，天花板傳來金屬敲擊聲與電流聲。</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>公寓裡長年累積的維修執念與殘留意念，受到異常力量影響，逐漸形成了倒掛維修員。牠只顧著讓燈亮起來，連員工戴在頭上的燈也會拆去當材料。</p>
-            <h4>行為特性</h4>
-            <p>維修員沿著走廊天花板巡視，能修好嗜光怪破壞的燈具。沒有材料時也能修燈，只是花的時間更長。即使整條走廊都亮著，牠仍會抓人，預先收集材料。</p>
-            <h4>攻擊方式</h4>
-            <p>牠先把人吊起來，再檢查身上的裝備。受困者無法自行移動，會持續失血。維修員能吊著人四處移動，甚至照常停下來修燈。</p>
-            <p>修好燈也不會放人。若未能脫身，員工會一直被吊到倒地。其他怪物的攻擊只要碰得到受困者，仍然能造成傷害。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="倒掛維修員目標判定">
+<h5>行為觀察</h5><p>優先牽引距離最近、未受牆壁遮擋的員工。目標的視線會逐漸轉向眼球，當眼球移至視野中央時，員工便會不由自主地向前走。</p>
+<h5>接觸後果</h5><p>接觸後黏附於臉部，遮住左側或右側視野。若兩側都被遮住，員工將暫時失去全部視野。黏附本身不會造成傷害。</p>
+<h5>威脅分析</h5><p>牽引會改變員工原本的行進方向。走廊內若同時有其他怪物，受影響者可能在失去視野前就被帶入危險範圍。</p>
+<h5>背景紀錄</h5><p>來源尚不明。能牽引員工的視線，並在接觸後附著於臉部。其他員工可從眼球所在的一側辨認受影響的視野。</p>
+</article>
+<article class="sheet" data-code="D-05" data-tag="吊起員工" data-state="">
+<div class="serial"><b>APAT　/　D-05</b>　干擾怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">倒掛維修員</h4><em>吊起員工</em></div>
+<div class="meta">實體　·　住宅與混合樓層的走廊上方 <strong></strong></div>
+
+<div class="sign"><b>辨識線索</b>燈具反覆閃爍，天花板傳來金屬敲擊聲與電流聲。</div>
+<div class="warning"><b>現場警示</b>同伴被吊走後會持續失血。救援時要打中天花板上的維修員。</div>
+<h5>應對方式</h5><p>多人派遣時，受困者無法自行掙脫。隊友用能命中實體的武器或法器打中維修員，就能驅散牠並救下同伴。</p>
+<p>單人派遣時可持續掙扎脫身，掙扎期間仍會失血。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="倒掛維修員目標判定">
             <thead><tr><th scope="col">抓取時的狀態</th><th scope="col">物品去向</th></tr></thead>
             <tbody>
               <tr><td>空手或沒帶照明設備</td><td>仍會被抓住並持續吊掛</td></tr>
@@ -738,34 +568,21 @@
               <tr><td>正在推車</td><td>被迫鬆手，推車留在地面</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>多人派遣時，受困者無法自行掙脫。隊友用能命中實體的武器或法器打中維修員，就能驅散牠並救下同伴。</p>
-            <p>單人派遣時可持續掙扎脫身，掙扎期間仍會失血。</p>
-            <h4>威脅特性</h4>
-            <p>在燈修好前擊中維修員，牠會把尚未耗用的設備完整丟回來。燈修好後，用掉的設備會損壞並落地，撿回後可帶到一樓商店付費修理。</p>
-          </div>
-        </details>
-        <details>
-          <summary>摺梯人<span class="kind">設計提案</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="摺梯人基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
-              <tr><th scope="row">型態</th><td>待確認</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅與混合樓層的走廊</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>肢體像摺梯般逐節展開，追蹤時頂端會調整到與目標頭部相同的高度。</td></tr>
-            </tbody>
-            </table>
-            <p class="setting">（以下為行為設計提案，尚未納入正式派遣。）</p>
-            <h4>背景紀錄</h4>
-            <p>摺梯人透過調整身體高度追蹤員工。每次展開前，關節會依序扣緊，發出連續的卡榫聲。</p>
-            <h4>行為特性</h4>
-            <p>發現員工時先比對頭部高度。卡榫扣緊後會維持當時的高度，朝仍與自身同高的人靠近。鎖定期間不會跟著目標一起降低高度。</p>
-            <h4>攻擊方式</h4>
-            <p>靠近後將摺疊的肢體橫向展開，擋住去路，並將碰到的員工推開。肢體收回後，通道便能再次通行。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="摺梯人目標判定">
+<h5>行為觀察</h5><p>維修員沿著走廊天花板巡視，能修好嗜光怪破壞的燈具。沒有材料時也能修燈，只是花的時間更長。即使整條走廊都亮著，牠仍會抓人，預先收集材料。</p>
+<h5>接觸後果</h5><p>牠先把人吊起來，再檢查身上的裝備。受困者無法自行移動，會持續失血。維修員能吊著人四處移動，甚至照常停下來修燈。</p>
+<p>修好燈也不會放人。若未能脫身，員工會一直被吊到倒地。其他怪物的攻擊只要碰得到受困者，仍然能造成傷害。</p>
+<h5>威脅分析</h5><p>在燈修好前擊中維修員，牠會把尚未耗用的設備完整丟回來。燈修好後，用掉的設備會損壞並落地，撿回後可帶到一樓商店付費修理。</p>
+<h5>背景紀錄</h5><p>公寓裡長年累積的維修執念與殘留意念，受到異常力量影響，逐漸形成了倒掛維修員。牠只顧著讓燈亮起來，連員工戴在頭上的燈也會拆去當材料。</p>
+</article>
+<article class="sheet" data-code="D-06" data-tag="封堵通道" data-state="設計提案">
+<div class="serial"><b>APAT　/　D-06</b>　干擾怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">摺梯人</h4><em>封堵通道</em></div>
+<div class="meta">型態待確認　·　住宅與混合樓層的走廊 <strong>設計提案</strong></div>
+<p class="setting">（以下為行為設計提案，尚未納入正式派遣。）</p>
+<div class="sign"><b>辨識線索</b>肢體像摺梯般逐節展開，追蹤時頂端會調整到與目標頭部相同的高度。</div>
+<div class="warning"><b>現場警示</b>等卡榫聲停下再改變姿勢。肢體完全收回前，通道仍有阻擋。</div>
+<h5>應對方式</h5><p>等卡榫聲結束後改變姿勢，維持蹲姿直到肢體收回。已經展開的肢體仍會擋路，須等收合後再通過。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="摺梯人目標判定">
             <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
             <tbody>
               <tr><td>站立時與摺梯人同高</td><td>開始追蹤</td></tr>
@@ -774,33 +591,20 @@
               <tr><td>位於其他樓層或牆後</td><td>不列入追蹤對象</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>等卡榫聲結束後改變姿勢，維持蹲姿直到肢體收回。已經展開的肢體仍會擋路，須等收合後再通過。</p>
-            <h4>威脅特性</h4>
-            <p>趕路時突然需要蹲行或停步，容易打亂整隊的行進速度。前方員工順利通過後，仍站著的隊友也可能被攔下。</p>
-          </div>
-        </details>
-        <details>
-          <summary>代班人（模仿者）<span class="kind">設計提案</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="代班人基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
-              <tr><th scope="row">型態</th><td>待確認</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅與混合樓層的派送路線</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>外貌與在場員工相同，接近派送人員時會伸手接貨，取得物品後改往其他門牌。</td></tr>
-            </tbody>
-            </table>
-            <p class="setting">（模仿員工、搶走工作物品及送錯住戶的行為已確定。可搶的物品種類與取回方式仍在討論。）</p>
-            <h4>背景紀錄</h4>
-            <p>代班人會模仿員工的外貌，主動搶走工作物品，送往錯誤的住戶。</p>
-            <h4>行為特性</h4>
-            <p>優先接近手持待派送物品的員工，伸手後才嘗試奪取。得手後會攜帶原物品離開，沿著走廊走向與派遣單不符的門牌。</p>
-            <h4>攻擊方式</h4>
-            <p>以搶奪及錯送干擾工作，不直接傷害員工。物品會被留在錯誤住戶的門外，原本的派送工作仍未完成。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="代班人目標判定">
+<h5>行為觀察</h5><p>發現員工時先比對頭部高度。卡榫扣緊後會維持當時的高度，朝仍與自身同高的人靠近。鎖定期間不會跟著目標一起降低高度。</p>
+<h5>接觸後果</h5><p>靠近後將摺疊的肢體橫向展開，擋住去路，並將碰到的員工推開。肢體收回後，通道便能再次通行。</p>
+<h5>威脅分析</h5><p>趕路時突然需要蹲行或停步，容易打亂整隊的行進速度。前方員工順利通過後，仍站著的隊友也可能被攔下。</p>
+<h5>背景紀錄</h5><p>摺梯人透過調整身體高度追蹤員工。每次展開前，關節會依序扣緊，發出連續的卡榫聲。</p>
+</article>
+<article class="sheet" data-code="D-07" data-tag="搶奪錯送" data-state="設計提案">
+<div class="serial"><b>APAT　/　D-07</b>　干擾怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">代班人（模仿者）</h4><em>搶奪錯送</em></div>
+<div class="meta">型態待確認　·　住宅與混合樓層的派送路線 <strong>設計提案</strong></div>
+<p class="setting">（模仿員工、搶走工作物品及送錯住戶的行為已確定。可搶的物品種類與取回方式仍在討論。）</p>
+<div class="sign"><b>辨識線索</b>外貌與在場員工相同，接近派送人員時會伸手接貨，取得物品後改往其他門牌。</div>
+<div class="warning"><b>現場警示</b>有人伸手接貨時，先收起物品。被搶走的貨可能會出現在別戶門口。</div>
+<h5>應對方式</h5><p>伸手時收起物品或拉開距離即可避開搶奪。若物品已被奪走，隊友可在途中攔下代班人取回原物，也可沿路追至錯誤門牌重新拾取。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="代班人目標判定">
             <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
             <tbody>
               <tr><td>手持尚未送達的信件、包裹或乾淨洗衣袋</td><td>可能被搶走</td></tr>
@@ -809,33 +613,20 @@
               <tr><td>送到錯誤的住戶門口</td><td>物品可取回，不算交付</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>伸手時收起物品或拉開距離即可避開搶奪。若物品已被奪走，隊友可在途中攔下代班人取回原物，也可沿路追至錯誤門牌重新拾取。</p>
-            <h4>威脅特性</h4>
-            <p>外貌相同的員工可能把貨物帶往完全不同的方向。交接後若未核對門牌與工作進度，隊伍可能到撤離前才發現漏送。</p>
-          </div>
-        </details>
-        <details>
-          <summary>假玩家<span class="kind">借光異常</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="假玩家基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
-              <tr><th scope="row">型態</th><td>待確認</td></tr>
-              <tr><th scope="row">出沒區域</th><td>發生「借光」異常的樓層暗區</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>外貌與真人員工相同，可能在隊伍後方緩慢跟隨，受到注視時停下。</td></tr>
-            </tbody>
-            </table>
-            <p class="setting">（借光異常目前為測試原型。假玩家是否會致人死亡尚未定案。）</p>
-            <h4>背景紀錄</h4>
-            <p>借光異常加深後，暗處可能出現與在場員工外貌相同的身影。現有紀錄中，只有代班人會伸手搶走工作物品。</p>
-            <h4>行為特性</h4>
-            <p>當所有人都移開視線時，暗區可能發生變化。假玩家只會在員工視野以外出現，可能停留、注視、緩慢行走，或跟在隊伍後方。</p>
-            <h4>攻擊方式</h4>
-            <p>目前已記錄的干擾方式是模仿及跟隨。是否會直接攻擊員工、在何種情況下致人死亡，尚未定案。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="假玩家目標判定">
+<h5>行為觀察</h5><p>優先接近手持待派送物品的員工，伸手後才嘗試奪取。得手後會攜帶原物品離開，沿著走廊走向與派遣單不符的門牌。</p>
+<h5>接觸後果</h5><p>以搶奪及錯送干擾工作，不直接傷害員工。物品會被留在錯誤住戶的門外，原本的派送工作仍未完成。</p>
+<h5>威脅分析</h5><p>外貌相同的員工可能把貨物帶往完全不同的方向。交接後若未核對門牌與工作進度，隊伍可能到撤離前才發現漏送。</p>
+<h5>背景紀錄</h5><p>代班人會模仿員工的外貌，主動搶走工作物品，送往錯誤的住戶。</p>
+</article>
+<article class="sheet" data-code="D-08" data-tag="混入隊尾" data-state="測試原型">
+<div class="serial"><b>APAT　/　D-08</b>　干擾怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">假玩家</h4><em>混入隊尾</em></div>
+<div class="meta">型態待確認　·　發生「借光」異常的樓層暗區 <strong>測試原型</strong></div>
+<p class="setting">（借光異常目前為測試原型。假玩家是否會致人死亡尚未定案。）</p>
+<div class="sign"><b>辨識線索</b>外貌與真人員工相同，可能在隊伍後方緩慢跟隨，受到注視時停下。</div>
+<div class="warning"><b>現場警示</b>借光期間，隊尾若多出一名相同的員工，先透過通訊核對位置和方向。</div>
+<h5>應對方式</h5><p>推進照明前，可由隊員分工監看即將熄燈的區域。隊尾出現相同身影時，可透過通訊核對真人所在位置與行進方向。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="假玩家目標判定">
             <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
             <tbody>
               <tr><td>亮著燈的區域</td><td>不在該處生成</td></tr>
@@ -844,33 +635,21 @@
               <tr><td>已出現的假玩家受到注視</td><td>可能停住，未確認會消失</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>推進照明前，可由隊員分工監看即將熄燈的區域。隊尾出現相同身影時，可透過通訊核對真人所在位置與行進方向。</p>
-            <h4>威脅特性</h4>
-            <p>切換配電箱會讓原先的亮區陷入黑暗。隊伍回頭確認人員時，熟悉的外貌不足以證明對方就是原本的隊友。</p>
-          </div>
-        </details>
-        <details>
-          <summary>寄背者<span class="kind">實體（暫定）</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="寄背者基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
-              <tr><th scope="row">型態</th><td>實體（暫定）</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅與混合樓層</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>雙腿萎縮，手臂細長。攀上人背後，雙手會從肩膀兩側垂到胸前。</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>寄背者生前是公寓的員工。逃離怪物時，他受了傷，耗盡體力，再也站不起來。同伴為了逃命，把他留在走廊上。直到最後，他還朝著逐漸遠去的背影伸手，希望有人能背他一起走。</p>
-            <p>被「它」吸收同化後，他的雙腿逐漸萎縮，手臂卻越長越長。如今，牠仍會朝著經過的背影伸手。</p>
-            <h4>行為特性</h4>
-            <p>寄背者平時攀附在牆面、門框上方或天花板。員工從下方走過，背部朝向牠時，牠才會撲下。攀附成功後，牠會緊貼背部，隨著對方的腳步移動。</p>
-            <h4>攻擊方式</h4>
-            <p>寄背者的重量會拖慢員工的腳步，走路和衝刺都會變慢。衝刺時耐力消耗得更快，停下休息時也恢復得更慢。寄生本身不會直接扣除生命值。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="寄背者目標判定">
+<h5>行為觀察</h5><p>當所有人都移開視線時，暗區可能發生變化。假玩家只會在員工視野以外出現，可能停留、注視、緩慢行走，或跟在隊伍後方。</p>
+<h5>接觸後果</h5><p>目前已記錄的干擾方式是模仿及跟隨。是否會直接攻擊員工、在何種情況下致人死亡，尚未定案。</p>
+<h5>威脅分析</h5><p>切換配電箱會讓原先的亮區陷入黑暗。隊伍回頭確認人員時，熟悉的外貌不足以證明對方就是原本的隊友。</p>
+<h5>背景紀錄</h5><p>借光異常加深後，暗處可能出現與在場員工外貌相同的身影。現有紀錄中，只有代班人會伸手搶走工作物品。</p>
+</article>
+<article class="sheet" data-code="D-09" data-tag="消耗耐力" data-state="設計中">
+<div class="serial"><b>APAT　/　D-09</b>　干擾怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">寄背者</h4><em>消耗耐力</em></div>
+<div class="meta">實體（暫定）　·　住宅與混合樓層 <strong>設計中</strong></div>
+
+<div class="sign"><b>辨識線索</b>雙腿萎縮，手臂細長。攀上人背後，雙手會從肩膀兩側垂到胸前。</div>
+<div class="warning"><b>現場警示</b>耳後多了一道呼吸聲，腳步也變沉時，先請同伴檢查背後。繼續衝刺會更快耗盡耐力。</div>
+<h5>應對方式</h5><p>察覺腳步變慢或耳後傳來另一道呼吸聲時，可請隊友查看背部。隊友能從背後將寄背者扯下。獨自行動時，可用背部撞牆讓牠鬆手。</p>
+<p class="setting">（攀附條件、耐力變化與解除方式仍在設計中。）</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="寄背者目標判定">
             <thead><tr><th scope="col">員工狀態</th><th scope="col">判定結果</th></tr></thead>
             <tbody>
               <tr><td>面向藏身處經過</td><td>不會從正面撲來</td></tr>
@@ -879,34 +658,21 @@
               <tr><td>寄背者脫落</td><td>解除減速及耐力負擔，已消耗的耐力依原規則恢復</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>察覺腳步變慢或耳後傳來另一道呼吸聲時，可請隊友查看背部。隊友能從背後將寄背者扯下。獨自行動時，可用背部撞牆讓牠鬆手。</p>
-            <p class="setting">（攀附條件、耐力變化與解除方式仍在設計中。）</p>
-            <h4>威脅特性</h4>
-            <p>寄背者只想有人背牠離開。背著牠的員工卻會逐漸跟不上隊伍，最後也可能被留在走廊上。</p>
-          </div>
-        </details>
-        <details>
-          <summary>污漬團<span class="kind">設計提案</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="污漬團基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>干擾怪物</td></tr>
-              <tr><th scope="row">型態</th><td>待確認</td></tr>
-              <tr><th scope="row">出沒區域</th><td>住宅與混合樓層的地面</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>看似普通污漬，邊緣卻會緩慢朝腳步靠攏。</td></tr>
-            </tbody>
-            </table>
-            <p class="setting">（踩中會大幅減速。離開後何時恢復速度，以及能否用拖把推開污漬團，仍待確認。）</p>
-            <h4>背景紀錄</h4>
-            <p>走廊上有些污漬明明已經被拖開，等員工轉身，散開的痕跡又會聚成一團。</p>
-            <h4>行為特性</h4>
-            <p>平時攤在門邊或走廊轉角。感受到腳步後，污漬團會慢慢移向來人。從旁經過時，能看見邊緣微微收縮。</p>
-            <h4>攻擊方式</h4>
-            <p>鞋底一踩上去，整片污漬便向腳下收攏。員工仍能轉身、挪動，但移動速度會大幅降低。每次抬腳都能聽見黏滯的拉扯聲。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="污漬團目標判定">
+<h5>行為觀察</h5><p>寄背者平時攀附在牆面、門框上方或天花板。員工從下方走過，背部朝向牠時，牠才會撲下。攀附成功後，牠會緊貼背部，隨著對方的腳步移動。</p>
+<h5>接觸後果</h5><p>寄背者的重量會拖慢員工的腳步，走路和衝刺都會變慢。衝刺時耐力消耗得更快，停下休息時也恢復得更慢。寄生本身不會直接扣除生命值。</p>
+<h5>威脅分析</h5><p>寄背者只想有人背牠離開。背著牠的員工卻會逐漸跟不上隊伍，最後也可能被留在走廊上。</p>
+<h5>背景紀錄</h5><p>寄背者生前是公寓的員工。逃離怪物時，他受了傷，耗盡體力，再也站不起來。同伴為了逃命，把他留在走廊上。直到最後，他還朝著逐漸遠去的背影伸手，希望有人能背他一起走。</p>
+<p>被「它」吸收同化後，他的雙腿逐漸萎縮，手臂卻越長越長。如今，牠仍會朝著經過的背影伸手。</p>
+</article>
+<article class="sheet" data-code="D-10" data-tag="大幅減速" data-state="設計提案">
+<div class="serial"><b>APAT　/　D-10</b>　干擾怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">污漬團</h4><em>大幅減速</em></div>
+<div class="meta">型態待確認　·　住宅與混合樓層的地面 <strong>設計提案</strong></div>
+<p class="setting">（踩中會大幅減速。離開後何時恢復速度，以及能否用拖把推開污漬團，仍待確認。）</p>
+<div class="sign"><b>辨識線索</b>看似普通污漬，邊緣卻會緩慢朝腳步靠攏。</div>
+<div class="warning"><b>現場警示</b>踩中後從最近的邊緣退出。沿原路向前硬闖，可能得慢慢走完整片污漬。</div>
+<h5>應對方式</h5><p>推車經過門口或轉角前，先看清車頭前方的地面。踩中後，朝最近的邊緣退出，避免沿著整片污漬往前走。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="污漬團目標判定">
             <thead><tr><th scope="col">接觸情況</th><th scope="col">判定結果</th></tr></thead>
             <tbody>
               <tr><td>從旁經過，腳未踩中</td><td>不受緩速影響</td></tr>
@@ -915,37 +681,21 @@
               <tr><td>多人同時踩中</td><td>分別依各自的落腳位置判定</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>推車經過門口或轉角前，先看清車頭前方的地面。踩中後，朝最近的邊緣退出，避免沿著整片污漬往前走。</p>
-            <h4>威脅特性</h4>
-            <p>推車輪能順利通過，跟在車後的人卻可能突然慢下來。污漬團與派遣單上的清潔工作分開判定，趕走牠不會增加工作進度。</p>
-          </div>
-        </details>
-      </div>
-      <div class="file-group" id="files-stairs">
-        <h3>區域專屬怪物</h3>
-        <p class="file-intro">這類怪物只在特定區域出現。通行外梯時，即使在試用期也可能遇到黑霧怪。游泳池裡的人影則隨熄燈週期出現。</p>
-        <details open>
-          <summary>外梯黑霧怪<span class="kind">靈體</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="外梯黑霧怪基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>區域專屬怪物</td></tr>
-              <tr><th scope="row">型態</th><td>靈體</td></tr>
-              <tr><th scope="row">出沒區域</th><td>公寓外圍逃生梯</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>黑霧披著破舊長袍，兜帽內布滿眼睛，以多條蒼白手臂撐地爬行</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>出沒範圍限於外梯。員工踏上外梯或抵達下一層時，都可能在前方平台遇見黑霧怪。</p>
-            <h4>行為特性</h4>
-            <p>現身後會由前方平台往員工出發的平台爬行。有時僅從身旁經過，有時會在員工靠近時尖叫。</p>
-            <p>發出長鳴時，若有人持續注視，黑霧怪便會發狂。另有現身時雙眼已泛紅、直接向人群衝來的情形。</p>
-            <h4>攻擊方式</h4>
-            <p>進入追擊狀態後，會追向同段外梯上最近的活人。衝鋒時，所有與黑霧接觸的員工都會受傷，防護背心無法減輕傷害。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="外梯黑霧怪目標判定">
+<h5>行為觀察</h5><p>平時攤在門邊或走廊轉角。感受到腳步後，污漬團會慢慢移向來人。從旁經過時，能看見邊緣微微收縮。</p>
+<h5>接觸後果</h5><p>鞋底一踩上去，整片污漬便向腳下收攏。員工仍能轉身、挪動，但移動速度會大幅降低。每次抬腳都能聽見黏滯的拉扯聲。</p>
+<h5>威脅分析</h5><p>推車輪能順利通過，跟在車後的人卻可能突然慢下來。污漬團與派遣單上的清潔工作分開判定，趕走牠不會增加工作進度。</p>
+<h5>背景紀錄</h5><p>走廊上有些污漬明明已經被拖開，等員工轉身，散開的痕跡又會聚成一團。</p>
+</article></div></div></div>
+<div class="file-group" id="files-stairs"><h3>區域專屬怪物</h3><p class="brief">這類怪物只在特定區域出現。通行外梯時，即使在試用期也可能遇到黑霧怪。游泳池裡的人影則隨熄燈週期出現。</p><div class="desk"><div class="roster" hidden></div><div class="papers">
+<article class="sheet" data-code="A-01" data-tag="黑霧衝鋒" data-state="">
+<div class="serial"><b>APAT　/　A-01</b>　區域專屬怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">外梯黑霧怪</h4><em>黑霧衝鋒</em></div>
+<div class="meta">靈體　·　公寓外圍逃生梯 <strong></strong></div>
+
+<div class="sign"><b>辨識線索</b>黑霧披著破舊長袍，兜帽內布滿眼睛，以多條蒼白手臂撐地爬行。</div>
+<div class="warning"><b>現場警示</b>長鳴時移開視線，衝鋒時讓出路徑。防護背心擋不住黑霧。</div>
+<h5>應對方式</h5><p>長鳴期間應移開視線。遇到衝鋒時須避開行進路徑。若以法器成功將黑霧怪擊退，本次遭遇便會結束。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="外梯黑霧怪目標判定">
             <thead><tr><th scope="col">遭遇情況</th><th scope="col">黑霧怪的反應</th></tr></thead>
             <tbody>
               <tr><td>沿梯經過，未出現警示</td><td>不主動攻擊</td></tr>
@@ -954,34 +704,21 @@
               <tr><td>現身時已在衝鋒</td><td>沿途接觸者均會受傷</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>長鳴期間應移開視線。遇到衝鋒時須避開行進路徑。若以法器成功將黑霧怪擊退，本次遭遇便會結束。</p>
-            <h4>威脅特性</h4>
-            <p>員工進入樓層後便看不見外梯上的黑霧怪，但遭遇仍可能持續。留在樓梯間的其他人依然會受到威脅。</p>
-          </div>
-        </details>
-        <details>
-          <summary>池底人影<span class="kind">游泳池</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="池底人影基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>區域專屬怪物</td></tr>
-              <tr><th scope="row">型態</th><td>待確認</td></tr>
-              <tr><th scope="row">出沒區域</th><td>游泳池館內的水池</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>燈光閃爍後熄滅，池底出現平躺的黑色人影。照明恢復後人影仍會短暫停留。</td></tr>
-            </tbody>
-            </table>
-            <p class="setting">（游泳池仍在規劃中。以下紀錄依照目前的泳池原型整理。）</p>
-            <h4>背景紀錄</h4>
-            <p>池底人影只在泳池館的熄燈循環中現身。人影的來歷尚不明，是否消失是判斷水中活動能否恢復的重要線索。</p>
-            <h4>行為特性</h4>
-            <p>有人進入泳池館後，照明會由正常轉為閃爍，接著全館熄燈。短暫的潛水準備時間結束後，池底人影便會對水中的異常動作產生反應。</p>
-            <p>即使燈光重新亮起，只要人影仍在，水中的限制就尚未解除。</p>
-            <h4>攻擊方式</h4>
-            <p>水中員工違規時，黑手會從池底伸出，將違規者拖入水下。一般情況下會直接死亡，跳過倒地階段，隊友無法在拖行途中救回。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="池底人影目標判定">
+<h5>行為觀察</h5><p>現身後會由前方平台往員工出發的平台爬行。有時僅從身旁經過，有時會在員工靠近時尖叫。</p>
+<p>發出長鳴時，若有人持續注視，黑霧怪便會發狂。另有現身時雙眼已泛紅、直接向人群衝來的情形。</p>
+<h5>接觸後果</h5><p>進入追擊狀態後，會追向同段外梯上最近的活人。衝鋒時，所有與黑霧接觸的員工都會受傷，防護背心無法減輕傷害。</p>
+<h5>威脅分析</h5><p>員工進入樓層後便看不見外梯上的黑霧怪，但遭遇仍可能持續。留在樓梯間的其他人依然會受到威脅。</p>
+<h5>背景紀錄</h5><p>出沒範圍限於外梯。員工踏上外梯或抵達下一層時，都可能在前方平台遇見黑霧怪。</p>
+</article>
+<article class="sheet" data-code="A-02" data-tag="拖入水下" data-state="規劃中">
+<div class="serial"><b>APAT　/　A-02</b>　區域專屬怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">池底人影</h4><em>拖入水下</em></div>
+<div class="meta">型態待確認　·　游泳池館內的水池 <strong>規劃中</strong></div>
+<p class="setting">（游泳池仍在規劃中。以下紀錄依照目前的泳池原型整理。）</p>
+<div class="sign"><b>辨識線索</b>燈光閃爍後熄滅，池底出現平躺的黑色人影。照明恢復後人影仍會短暫停留。</div>
+<div class="warning"><b>現場警示</b>水中遇到閃燈，立刻下潛並停止移動。重新亮燈後，還得等池底人影消失。</div>
+<h5>應對方式</h5><p>燈光開始閃爍時，水中的員工可按住蹲下鍵潛水，放開所有方向鍵並保持靜止。等到燈光恢復且人影消失，才可浮出水面或上岸。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="池底人影目標判定">
             <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
             <tbody>
               <tr><td>全程留在岸上</td><td>不受影響</td></tr>
@@ -991,37 +728,22 @@
               <tr><td>被隊友輕微撞動</td><td>不因這次被動位移受罰</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>燈光開始閃爍時，水中的員工可按住蹲下鍵潛水，放開所有方向鍵並保持靜止。等到燈光恢復且人影消失，才可浮出水面或上岸。</p>
-            <h4>威脅特性</h4>
-            <p>重新亮燈與解除限制之間存在時間差。穿越主泳池前往外梯時，最容易發生的誤判是看見燈亮便立刻上浮。</p>
-          </div>
-        </details>
-      </div>
-      <div class="file-group" id="files-pulse">
-        <h3>特殊事件怪物</h3>
-        <p class="file-intro">這類怪物的出現與員工死亡、救援方式、身體複製或上一批員工的遭遇有關。</p>
-        <details open>
-          <summary>回收者<span class="kind">實體</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="回收者基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>特殊事件怪物</td></tr>
-              <tr><th scope="row">型態</th><td>實體</td></tr>
-              <tr><th scope="row">出沒區域</th><td>公寓內，搬運終點為異界入口</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>現身前出現煙霧，隨後將屍體包裹並扛向黑霧</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>隸屬公寓的清潔工隊，負責搬走死亡員工的屍體。即使在試用期內，發生一般死亡時也可能出現。</p>
-            <h4>行為特性</h4>
-            <p>員工死亡後，現場會先出現煙霧。回收者稍後抵達，將屍體包好，扛往黑霧入口。</p>
-            <p>若有人先一步扛走屍體，回收者會轉而追逐搬運者。屍體被放下後，回收者會稍作停留，再次靠近。</p>
-            <h4>攻擊方式</h4>
-            <p>只攻擊扛著屍體的員工。搬運者遭到擊中後，肩上的屍體會掉落。單純接近回收者不會引發攻擊。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="回收者目標判定">
+<h5>行為觀察</h5><p>有人進入泳池館後，照明會由正常轉為閃爍，接著全館熄燈。短暫的潛水準備時間結束後，池底人影便會對水中的異常動作產生反應。</p>
+<p>即使燈光重新亮起，只要人影仍在，水中的限制就尚未解除。</p>
+<h5>接觸後果</h5><p>水中員工違規時，黑手會從池底伸出，將違規者拖入水下。一般情況下會直接死亡，跳過倒地階段，隊友無法在拖行途中救回。</p>
+<h5>威脅分析</h5><p>重新亮燈與解除限制之間存在時間差。穿越主泳池前往外梯時，最容易發生的誤判是看見燈亮便立刻上浮。</p>
+<h5>背景紀錄</h5><p>池底人影只在泳池館的熄燈循環中現身。人影的來歷尚不明，是否消失是判斷水中活動能否恢復的重要線索。</p>
+</article></div></div></div>
+<div class="file-group" id="files-pulse"><h3>特殊事件怪物</h3><p class="brief">這類怪物的出現與員工死亡、救援方式、身體複製或上一批員工的遭遇有關。</p><div class="desk"><div class="roster" hidden></div><div class="papers">
+<article class="sheet" data-code="E-01" data-tag="奪走屍體" data-state="">
+<div class="serial"><b>APAT　/　E-01</b>　特殊事件怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">回收者</h4><em>奪走屍體</em></div>
+<div class="meta">實體　·　公寓內，搬運終點為異界入口 <strong></strong></div>
+
+<div class="sign"><b>辨識線索</b>現身前出現煙霧，隨後將屍體包裹並扛向黑霧。</div>
+<div class="warning"><b>現場警示</b>搶回屍體的最後時機是進入黑霧之前。扛起屍體的人會成為攻擊目標。</div>
+<h5>應對方式</h5><p>屍體進入黑霧前，隊友仍可將其搶回，送進回收電梯復活。若已進入黑霧，死者的幽靈須前往異界的血祭壇尋回身體。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="回收者目標判定">
             <thead><tr><th scope="col">現場狀況</th><th scope="col">回收者的反應</th></tr></thead>
             <tbody>
               <tr><td>一般死亡的員工屍體</td><td>包裹後搬走</td></tr>
@@ -1030,33 +752,21 @@
               <tr><td>員工扛起屍體</td><td>追擊搬運者</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>屍體進入黑霧前，隊友仍可將其搶回，送進回收電梯復活。若已進入黑霧，死者的幽靈須前往異界的血祭壇尋回身體。</p>
-            <h4>威脅特性</h4>
-            <p>搶救屍體的員工會成為新的追擊目標。若回收者成功將屍體帶走，死者與身體會出現在異界的不同位置，ID 卡則留在公寓一側的黑霧入口。</p>
-          </div>
-        </details>
-        <details>
-          <summary>電極怪<span class="kind">實體</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="電極怪基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>特殊事件怪物</td></tr>
-              <tr><th scope="row">型態</th><td>實體</td></tr>
-              <tr><th scope="row">出沒區域</th><td>黑化癱瘓員工遭到錯誤救援的地點</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>保留原員工的外貌，全身發黑，身體前傾並反覆抽搐</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>由黑化癱瘓員工的身體異變而成。對仍存活的癱瘓者使用電擊器放電，或將其送入回收電梯，都會導致原員工死亡，身體隨後轉變為電極怪。</p>
-            <h4>行為特性</h4>
-            <p>從原地站起後，電極怪會鎖定同區域內最近的活人。每次通電時猛然向前跨步，隨後僵住並抽搐，直到再次通電。</p>
-            <p>追擊時沿直線前進，不會主動繞過牆壁。</p>
-            <h4>攻擊方式</h4>
-            <p>接近目標後釋放電流，造成傷害及短暫的電流干擾。尚未完全站起前不會移動或攻擊。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="電極怪目標判定">
+<h5>行為觀察</h5><p>員工死亡後，現場會先出現煙霧。回收者稍後抵達，將屍體包好，扛往黑霧入口。</p>
+<p>若有人先一步扛走屍體，回收者會轉而追逐搬運者。屍體被放下後，回收者會稍作停留，再次靠近。</p>
+<h5>接觸後果</h5><p>只攻擊扛著屍體的員工。搬運者遭到擊中後，肩上的屍體會掉落。單純接近回收者不會引發攻擊。</p>
+<h5>威脅分析</h5><p>搶救屍體的員工會成為新的追擊目標。若回收者成功將屍體帶走，死者與身體會出現在異界的不同位置，ID 卡則留在公寓一側的黑霧入口。</p>
+<h5>背景紀錄</h5><p>隸屬公寓的清潔工隊，負責搬走死亡員工的屍體。即使在試用期內，發生一般死亡時也可能出現。</p>
+</article>
+<article class="sheet" data-code="E-02" data-tag="近身放電" data-state="">
+<div class="serial"><b>APAT　/　E-02</b>　特殊事件怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">電極怪</h4><em>近身放電</em></div>
+<div class="meta">實體　·　黑化癱瘓員工遭到錯誤救援的地點 <strong></strong></div>
+
+<div class="sign"><b>辨識線索</b>保留原員工的外貌，全身發黑，身體前傾並反覆抽搐。</div>
+<div class="warning"><b>現場警示</b>救援前先確認傷患是否活著。黑化癱瘓者應送往浴池。</div>
+<h5>應對方式</h5><p>救援前須確認傷患是否仍然存活。黑化癱瘓者應送往浴池。若已發生異變，可利用牆壁阻隔電極怪的直線追擊。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="電極怪目標判定">
             <thead><tr><th scope="col">員工狀態或位置</th><th scope="col">判定結果</th></tr></thead>
             <tbody>
               <tr><td>對黑化癱瘓者放電</td><td>觸發異變</td></tr>
@@ -1065,32 +775,21 @@
               <tr><td>異變後距離最近的同區域活人</td><td>成為追擊目標</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>救援前須確認傷患是否仍然存活。黑化癱瘓者應送往浴池。若已發生異變，可利用牆壁阻隔電極怪的直線追擊。</p>
-            <h4>威脅特性</h4>
-            <p>一般死亡與黑化癱瘓的救援方式不同。誤判傷患狀態會使救援失敗，並讓原本倒在身旁的隊友成為近距離威脅。</p>
-          </div>
-        </details>
-        <details>
-          <summary>狂化複製體<span class="kind">型態未定</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="狂化複製體基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>特殊事件怪物</td></tr>
-              <tr><th scope="row">型態</th><td>型態未定</td></tr>
-              <tr><th scope="row">出沒區域</th><td>複製層的 ID 複製機旁</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>新製作的身體自行站起，隨即追擊並攻擊員工</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>由 ID 複製機製作的新身體。每名員工可複製身體的次數有限，使用最後一次複製機會時，新身體必定狂化。</p>
-            <h4>行為特性</h4>
-            <p>狂化後會自行起身並追向員工。一般複製體在無人附身時也能自行活動，因此只憑起身動作無法判定是否狂化。</p>
-            <h4>攻擊方式</h4>
-            <p>追上目標後反覆發動攻擊。偵測範圍及多人同時在場時的選敵順序尚未定案。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="狂化複製體目標判定">
+<h5>行為觀察</h5><p>從原地站起後，電極怪會鎖定同區域內最近的活人。每次通電時猛然向前跨步，隨後僵住並抽搐，直到再次通電。</p>
+<p>追擊時沿直線前進，不會主動繞過牆壁。</p>
+<h5>接觸後果</h5><p>接近目標後釋放電流，造成傷害及短暫的電流干擾。尚未完全站起前不會移動或攻擊。</p>
+<h5>威脅分析</h5><p>一般死亡與黑化癱瘓的救援方式不同。誤判傷患狀態會使救援失敗，並讓原本倒在身旁的隊友成為近距離威脅。</p>
+<h5>背景紀錄</h5><p>由黑化癱瘓員工的身體異變而成。對仍存活的癱瘓者使用電擊器放電，或將其送入回收電梯，都會導致原員工死亡，身體隨後轉變為電極怪。</p>
+</article>
+<article class="sheet" data-code="E-03" data-tag="追擊員工" data-state="">
+<div class="serial"><b>APAT　/　E-03</b>　特殊事件怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">狂化複製體</h4><em>追擊員工</em></div>
+<div class="meta">型態待確認　·　複製層的 ID 複製機旁 <strong></strong></div>
+
+<div class="sign"><b>辨識線索</b>新製作的身體自行站起，隨即追擊並攻擊員工。</div>
+<div class="warning"><b>現場警示</b>複製紀錄跟著員工本人。即使換新卡，先前的複製次數仍然有效。</div>
+<h5>應對方式</h5><p>使用複製機前須留意該名員工先前的複製紀錄。補辦卡片無法重置次數。狂化後的驅離方式與退場條件尚未定案。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="狂化複製體目標判定">
             <thead><tr><th scope="col">複製情況</th><th scope="col">判定結果</th></tr></thead>
             <tbody>
               <tr><td>使用原卡或補發的 ID 卡</td><td>共用同一名員工的複製紀錄</td></tr>
@@ -1099,32 +798,20 @@
               <tr><td>新身體自行活動</td><td>無法單憑此現象確認狂化</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>使用複製機前須留意該名員工先前的複製紀錄。補辦卡片無法重置次數。狂化後的驅離方式與退場條件尚未定案。</p>
-            <h4>威脅特性</h4>
-            <p>複製原本是讓死亡員工取得新身體的救援手段。製作最後一具身體時，守在機器旁的救援人員反而會面臨新身體的攻擊。</p>
-          </div>
-        </details>
-        <details>
-          <summary>被留下的人<span class="kind">型態未定</span><span class="spoiler">含結局劇透</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="被留下的人基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>特殊事件怪物</td></tr>
-              <tr><th scope="row">型態</th><td>型態未定</td></tr>
-              <tr><th scope="row">出沒區域</th><td>後續派遣的住宅樓層</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>保留被留下員工的外貌，整體身影較原先暗沉</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>與「它選了一個人」結局有關。合約結束時，被公寓選中的員工會留在大樓內。後續派遣中，其他員工可能再度遇見此人。</p>
-            <h4>行為特性</h4>
-            <p>出現時會取代該層原有的住宅主要怪物。雖然外貌仍可辨認，行動已不受原玩家控制。</p>
-            <h4>攻擊方式</h4>
-            <p>目前暫用拖囊者的追擊與揮擊方式。接近目標後發動攻擊，專屬的攻擊行為尚未定案。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="被留下的人目標判定">
+<h5>行為觀察</h5><p>狂化後會自行起身並追向員工。一般複製體在無人附身時也能自行活動，因此只憑起身動作無法判定是否狂化。</p>
+<h5>接觸後果</h5><p>追上目標後反覆發動攻擊。偵測範圍及多人同時在場時的選敵順序尚未定案。</p>
+<h5>威脅分析</h5><p>複製原本是讓死亡員工取得新身體的救援手段。製作最後一具身體時，守在機器旁的救援人員反而會面臨新身體的攻擊。</p>
+<h5>背景紀錄</h5><p>由 ID 複製機製作的新身體。每名員工可複製身體的次數有限，使用最後一次複製機會時，新身體必定狂化。</p>
+</article>
+<article class="sheet" data-code="E-04" data-tag="揮擊追擊" data-state="含結局劇透">
+<div class="serial"><b>APAT　/　E-04</b>　特殊事件怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">被留下的人</h4><em>揮擊追擊</em></div>
+<div class="meta">型態待確認　·　後續派遣的住宅樓層 <strong>含結局劇透</strong></div>
+
+<div class="sign"><b>辨識線索</b>保留被留下員工的外貌，整體身影較原先暗沉。</div>
+<div class="warning"><b>現場警示</b>目前沿用拖囊者的揮擊動作。空手能否避開追擊仍未確認。</div>
+<h5>應對方式</h5><p>現階段可依暫用的揮擊動作判斷閃避時機，在動作結束前離開攻擊範圍。尚無法確認空手能否避免追擊。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="被留下的人目標判定">
             <thead><tr><th scope="col">遭遇情況</th><th scope="col">判定結果</th></tr></thead>
             <tbody>
               <tr><td>後續派遣觸發住宅怪物替換</td><td>取代該層原有的主要怪物</td></tr>
@@ -1132,37 +819,21 @@
               <tr><td>追擊途中放下工作物品</td><td>是否解除追擊尚未定案</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>現階段可依暫用的揮擊動作判斷閃避時機，在動作結束前離開攻擊範圍。尚無法確認空手能否避免追擊。</p>
-            <h4>威脅特性</h4>
-            <p>上一批員工的結局會改變後續派遣的遭遇。熟悉的外貌仍然保留，原本的隊友卻已成為住宅樓層中的威脅。</p>
-          </div>
-        </details>
-      </div>
-      <div class="file-group" id="files-gate">
-        <h3>異界怪物</h3>
-        <p class="file-intro">背管工循聲尋人，目前僅供指定測試。壁縫人的設計則針對找回身體後、沿牆前往出口的員工。</p>
-        <details open>
-          <summary>背管工<span class="kind">實體</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="背管工基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>異界怪物</td></tr>
-              <tr><th scope="row">型態</th><td>實體</td></tr>
-              <tr><th scope="row">出沒區域</th><td>異界二層（規劃中）</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>間歇敲擊水管，察覺聲響時會先發出金屬響聲</td></tr>
-            </tbody>
-            </table>
-            <h4>背景紀錄</h4>
-            <p>預計配置於異界的怪物，身分與來歷尚不明。目前僅能在公寓指定測試中遇見，正式異界版的聲音來源仍待確認。</p>
-            <h4>行為特性</h4>
-            <p>平時停在原地聆聽，間歇敲擊水管。聽見動靜後會先發出金屬聲，再走向聲音傳來的位置。</p>
-            <p>抵達聲源後，背管工會在附近搜尋。若沒有新的聲響，便會離開並重新待命。</p>
-            <h4>攻擊方式</h4>
-            <p>調查途中或搜索期間，附近再次發出聲音的員工可能成為追擊目標。背管工靠近後揮擊，動作結束時仍在攻擊範圍內的員工會受傷。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="背管工目標判定">
+<h5>行為觀察</h5><p>出現時會取代該層原有的住宅主要怪物。雖然外貌仍可辨認，行動已不受原玩家控制。</p>
+<h5>接觸後果</h5><p>目前暫用拖囊者的追擊與揮擊方式。接近目標後發動攻擊，專屬的攻擊行為尚未定案。</p>
+<h5>威脅分析</h5><p>上一批員工的結局會改變後續派遣的遭遇。熟悉的外貌仍然保留，原本的隊友卻已成為住宅樓層中的威脅。</p>
+<h5>背景紀錄</h5><p>與「它選了一個人」結局有關。合約結束時，被公寓選中的員工會留在大樓內。後續派遣中，其他員工可能再度遇見此人。</p>
+</article></div></div></div>
+<div class="file-group" id="files-gate"><h3>異界怪物</h3><p class="brief">背管工循聲尋人，目前僅供指定測試。壁縫人的設計則針對找回身體後、沿牆前往出口的員工。</p><div class="desk"><div class="roster" hidden></div><div class="papers">
+<article class="sheet" data-code="X-01" data-tag="循聲追擊" data-state="指定測試">
+<div class="serial"><b>APAT　/　X-01</b>　異界怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">背管工</h4><em>循聲追擊</em></div>
+<div class="meta">實體　·　異界二層（規劃中） <strong>指定測試</strong></div>
+
+<div class="sign"><b>辨識線索</b>間歇敲擊水管，察覺聲響時會先發出金屬響聲。</div>
+<div class="warning"><b>現場警示</b>水管傳來金屬響聲後，避免再製造聲音。若已被追擊，還得拉開距離。</div>
+<h5>應對方式</h5><p>蹲行可避免腳步聲引來調查。遭到追擊後，須持續保持安靜，同時拉開足夠的距離，背管工才會放棄追擊。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="背管工目標判定">
             <thead><tr><th scope="col">員工行動</th><th scope="col">測試版反應</th></tr></thead>
             <tbody>
               <tr><td>跑步或快速行走</td><td>可能引來調查</td></tr>
@@ -1171,33 +842,21 @@
               <tr><td>停止出聲但仍靠得太近</td><td>繼續追擊</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>蹲行可避免腳步聲引來調查。遭到追擊後，須持續保持安靜，同時拉開足夠的距離，背管工才會放棄追擊。</p>
-            <h4>威脅特性</h4>
-            <p>員工停下腳步後，背管工仍會前往先前的聲源。留在原地等待，可能使雙方的距離越來越近。</p>
-          </div>
-        </details>
-        <details>
-          <summary>壁縫人<span class="kind">設計提案</span></summary>
-          <div class="record">
-            <h4>基本資料</h4>
-            <table class="identity" aria-label="壁縫人基本資料">
-            <tbody>
-              <tr><th scope="row">分類</th><td>異界怪物</td></tr>
-              <tr><th scope="row">型態</th><td>待確認</td></tr>
-              <tr><th scope="row">出沒區域</th><td>異界的破損牆面</td></tr>
-              <tr><th scope="row">辨識特徵</th><td>牆縫呈不自然的人形，接近時縫隙張開，伴隨刮擦聲。</td></tr>
-            </tbody>
-            </table>
-            <p class="setting">（以下為異界遭遇提案，尚未納入正式異界。）</p>
-            <h4>背景紀錄</h4>
-            <p>壁縫人藏在異界的受損牆面內。靜止時只能看見一道接近人形的裂縫，身體大部分仍埋在牆內。</p>
-            <h4>行為特性</h4>
-            <p>活人經過藏身處時，裂縫會朝對方張開。若對方及時離開牆邊，裂縫便會重新閉合。</p>
-            <h4>攻擊方式</h4>
-            <p>從裂縫伸出手臂，抓住仍貼近牆面的人，將其拉向牆邊並造成傷害。攻擊結束後手臂縮回，無法離開牆面追擊。</p>
-            <h4>目標判定</h4>
-            <table class="targets" aria-label="壁縫人目標判定">
+<h5>行為觀察</h5><p>平時停在原地聆聽，間歇敲擊水管。聽見動靜後會先發出金屬聲，再走向聲音傳來的位置。</p>
+<p>抵達聲源後，背管工會在附近搜尋。若沒有新的聲響，便會離開並重新待命。</p>
+<h5>接觸後果</h5><p>調查途中或搜索期間，附近再次發出聲音的員工可能成為追擊目標。背管工靠近後揮擊，動作結束時仍在攻擊範圍內的員工會受傷。</p>
+<h5>威脅分析</h5><p>員工停下腳步後，背管工仍會前往先前的聲源。留在原地等待，可能使雙方的距離越來越近。</p>
+<h5>背景紀錄</h5><p>預計配置於異界的怪物，身分與來歷尚不明。目前僅能在公寓指定測試中遇見，正式異界版的聲音來源仍待確認。</p>
+</article>
+<article class="sheet" data-code="X-02" data-tag="貼牆抓取" data-state="設計提案">
+<div class="serial"><b>APAT　/　X-02</b>　異界怪物<i aria-hidden="true"></i></div>
+<div class="caption"><h4 tabindex="-1">壁縫人</h4><em>貼牆抓取</em></div>
+<div class="meta">型態待確認　·　異界的破損牆面 <strong>設計提案</strong></div>
+<p class="setting">（以下為異界遭遇提案，尚未納入正式異界。）</p>
+<div class="sign"><b>辨識線索</b>牆縫呈不自然的人形，接近時縫隙張開，伴隨刮擦聲。</div>
+<div class="warning"><b>現場警示</b>牆縫張開並發出刮擦聲時，往通道中央移動。貼牆逃跑仍在手臂可及的範圍內。</div>
+<h5>應對方式</h5><p>辨認人形裂縫後可改走通道中間。牆面發出刮擦聲時，向遠離牆面的方向移動即可離開抓取範圍。</p>
+<h5>觸發條件與反應</h5><table class="targets" aria-label="壁縫人目標判定">
             <thead><tr><th scope="col">情況</th><th scope="col">判定結果</th></tr></thead>
             <tbody>
               <tr><td>尚未附身的幽靈經過</td><td>不觸發抓取</td></tr>
@@ -1206,56 +865,73 @@
               <tr><td>多人同時沿牆通過</td><td>優先抓取最靠近裂縫的人</td></tr>
             </tbody>
             </table>
-            <h4>應對方式</h4>
-            <p>辨認人形裂縫後可改走通道中間。牆面發出刮擦聲時，向遠離牆面的方向移動即可離開抓取範圍。</p>
-            <h4>威脅特性</h4>
-            <p>員工常沿牆行進以避開巡邏中的怪物。壁縫人使這條路線也帶有風險，尤其是在尋回身體、重新成為活人之後。</p>
-          </div>
-        </details>
-      </div>
-    </div>
-  </div>
-  <script>
-(() => {
-  const archive = document.getElementById('monsters');
-  const list = archive.querySelector('.file-tabs');
-  const tabs = [...list.querySelectorAll('button')];
-  const groups = [...archive.querySelectorAll('.file-group')];
-  const narrow = matchMedia('(max-width: 820px)');
-  const orient = () => list.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical');
-  function select(index) {
-    tabs.forEach((tab, i) => {
-      tab.setAttribute('aria-selected', i === index);
-      tab.tabIndex = i === index ? 0 : -1;
-      groups[i].hidden = i !== index;
-    });
-    if (!list.hidden && !narrow.matches && groups[index].getBoundingClientRect().top < 110) {
-      groups[index].scrollIntoView({block:'start', behavior:'instant'});
-    }
-  }
-  list.setAttribute('role', 'tablist');
-  tabs.forEach((tab, i) => {
-    tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-controls', groups[i].id);
-    groups[i].setAttribute('role', 'tabpanel');
-    groups[i].setAttribute('aria-labelledby', tab.id);
-    groups[i].tabIndex = 0;
-    tab.addEventListener('click', () => select(i));
-    tab.addEventListener('keydown', e => {
-      const keys = {Home:0, End:tabs.length-1, ArrowLeft:i-1, ArrowRight:i+1, ArrowUp:i-1, ArrowDown:i+1};
-      if (!(e.key in keys) || e.altKey || e.ctrlKey || e.metaKey) return;
-      e.preventDefault();
-      const next = (keys[e.key]+tabs.length)%tabs.length;
-      select(next);
-      tabs[next].focus();
-    });
-  });
-  orient();
-  narrow.addEventListener('change', orient);
-  select(0);
-  list.hidden = false;
+<h5>行為觀察</h5><p>活人經過藏身處時，裂縫會朝對方張開。若對方及時離開牆邊，裂縫便會重新閉合。</p>
+<h5>接觸後果</h5><p>從裂縫伸出手臂，抓住仍貼近牆面的人，將其拉向牆邊並造成傷害。攻擊結束後手臂縮回，無法離開牆面追擊。</p>
+<h5>威脅分析</h5><p>員工常沿牆行進以避開巡邏中的怪物。壁縫人使這條路線也帶有風險，尤其是在尋回身體、重新成為活人之後。</p>
+<h5>背景紀錄</h5><p>壁縫人藏在異界的受損牆面內。靜止時只能看見一道接近人形的裂縫，身體大部分仍埋在牆內。</p>
+</article></div></div></div>
+<script>
+(()=>{
+ const root=document.querySelector('#monsters'),shelf=root.querySelector('.shelf');
+ const tabs=[...shelf.children], groups=[...root.querySelectorAll('.file-group')];
+ const mobile=matchMedia('(max-width:850px)');
+ function button(label,action){
+   const b=document.createElement('button');
+   b.type='button';b.textContent=label;b.onclick=action;return b;
+ }
+ groups.forEach((group,index)=>{
+   const tab=tabs[index],list=group.querySelector('.roster'),desk=group.querySelector('.desk');
+   const files=[...group.querySelectorAll('.sheet')],title=group.querySelector('h3');
+   title.hidden=true;list.hidden=false;desk.classList.add('activeDesk');
+   tab.setAttribute('aria-controls',group.id);
+   tab.setAttribute('aria-pressed',String(index===0));group.hidden=index!==0;
+   let chosen=0;
+   const back=button('‹　返回'+title.textContent+'名單',()=>{
+     group.classList.remove('reading');
+     rows[chosen].focus({preventScroll:true});
+     rows[chosen].scrollIntoView({block:'center',behavior:'instant'});
+   });
+   back.className='back';desk.before(back);
+   function show(n,move){
+     chosen=n;
+     files.forEach((file,i)=>{
+       file.hidden=n!==i;rows[i].setAttribute('aria-current',String(n===i));
+     });
+     group.classList.toggle('reading',move);
+     if(!move)return;
+     const file=files[n],row=rows[n];
+     file.querySelector('h4').focus({preventScroll:true});
+     if(!mobile.matches && (row.offsetTop<list.scrollTop || row.offsetTop+row.offsetHeight>list.scrollTop+list.clientHeight))
+       list.scrollTop=row.offsetTop-list.clientHeight/2;
+     const y=file.getBoundingClientRect().top;
+     if(mobile.matches || y<parseFloat(getComputedStyle(root).getPropertyValue('--top')) || y>innerHeight*.62)
+       file.scrollIntoView({behavior:'instant',block:'start'});
+   }
+   const rows=files.map((file,i)=>{
+     const {code,tag,state}=file.dataset,name=file.querySelector('h4').textContent;
+     const row=button('',()=>show(i,true));
+     const num=document.createElement('small'),label=document.createElement('b'),sub=document.createElement('span');
+     num.textContent=code;label.textContent=name;
+     sub.textContent=state==='含結局劇透'?state:[tag,state].filter(Boolean).join(' · ');
+     label.append(sub);row.append(num,label);list.append(row);
+     const steps=document.createElement('div');steps.className='steps';
+     if(i>0)steps.append(button('‹　上一份',()=>show(i-1,true)));
+     steps.append(button('回分類',()=>{
+       group.classList.remove('reading');tab.focus({preventScroll:true});
+       shelf.scrollIntoView({behavior:'instant'});
+     }));
+     if(i+1<files.length)steps.append(button(i+2===files.length&&files[i+1].dataset.state==='含結局劇透'?'下一份（劇透） ›':'下一份　›',()=>show(i+1,true)));
+     file.append(steps);return row;
+   });
+   show(0,false);
+   tab.onclick=()=>{
+     tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===index));groups[i].hidden=i!==index});
+     show(0,false);list.scrollTop=0;
+   };
+ });
+ shelf.hidden=false;
 })();
-  </script>
+</script>
 </section></div>
 <section id="life" class="wrap duo">
   <figure><img loading="lazy" src="img/lift_recovery.jpg" alt="一樓亮著紅燈的回收電梯"><figcaption>回收電梯<span>開發版實機截圖</span></figcaption></figure>
