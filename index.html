@@ -31,13 +31,13 @@
 @media(max-width:800px){#art .light-studies{grid-template-columns:1fr;gap:26px}}
 /* 怪物檔案 */
 #monsters [hidden]{display:none!important}
-#monsters{--frost:#bad7de;--edge:#a5c6d538;--top:86px}
+#monsters{--frost:#bad7de;--edge:#a5c6d538;--head:75px;--top:calc(var(--head) + 72px)}
 #monsters .mast,#monsters .shelf button,#monsters .serial,#monsters .caption,#monsters .roster button,#monsters .steps{display:flex;align-items:center;gap:12px}
 #monsters .mast:after{content:"";flex:1;height:1px;background:var(--edge)}
 #monsters .mast span{order:2;font-size:13px;letter-spacing:.14em;color:var(--frost)}
 #monsters h2{margin:0}
 #monsters .guide{margin:10px 0 25px}
-#monsters .shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+#monsters .shelf{position:sticky;top:var(--head);z-index:4;background:#10191e;box-shadow:0 6px 12px #080e1166;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
 #monsters .shelf button{background:#8dabb40c;border-bottom:2px solid var(--edge);padding:14px 6px;justify-content:center;gap:9px;font-size:15px;color:#bbcad0}
 #monsters .shelf button[aria-pressed=true]{background:#91bec326;border-color:var(--frost);color:white}
 #monsters small,#monsters .serial b{font:14px monospace;color:var(--frost);letter-spacing:.05em}
@@ -54,7 +54,7 @@
 #monsters button:focus-visible{outline-offset:-2px}
 #monsters .roster b{font-weight:500}
 #monsters .roster span{display:block;margin-top:3px;font-size:13px;color:#a9b9c0}
-#monsters .sheet{padding:clamp(20px,3vw,44px);background:linear-gradient(140deg,#223139,#141e24 480px);border:1px solid var(--edge);margin-bottom:18px;color:#d7e0e3;line-height:1.8;scroll-margin-top:8px}
+#monsters .sheet{padding:clamp(20px,3vw,44px);background:linear-gradient(140deg,#223139,#141e24 480px);border:1px solid var(--edge);margin-bottom:18px;color:#d7e0e3;line-height:1.8;scroll-margin-top:72px}
 #monsters .serial{font-size:13px;color:#b2c5cb;border-bottom:1px solid var(--edge);padding-bottom:14px}
 #monsters .serial i{width:64px;height:19px;margin-left:auto;background:repeating-linear-gradient(90deg,#94acb5 0 1px,transparent 1px 4px,#94acb5 4px 7px,transparent 7px 9px,#94acb5 9px 11px,transparent 11px 16px);opacity:.56}
 #monsters h4{font:700 clamp(29px,3vw,40px)/1.35 var(--serif);letter-spacing:.07em;margin:0;color:var(--ink);outline:none}
@@ -74,21 +74,24 @@
 #monsters :is(td,th){border-bottom:1px solid var(--edge);padding:9px 12px;vertical-align:top}
 #monsters th{background:#98cfdf10;color:var(--frost)}
 #monsters .steps{justify-content:space-between;margin-top:30px;border-top:1px solid var(--edge);padding-top:16px}
-#monsters .steps button,#monsters .back{color:var(--frost);font-size:15px;min-height:44px}
-#monsters .steps button:hover,#monsters .back:hover{color:var(--red)}
-#monsters .back{display:none}
+#monsters .steps button{color:var(--frost);font-size:15px;min-height:44px}
+#monsters .steps button:hover{color:var(--red)}
+#monsters .picker{display:none}
+#monsters .file-group{scroll-margin-top:68px}
+#monsters .roster button{scroll-margin-block:4px}
 @media(max-width:1100px){#monsters .shelf button{gap:5px;font-size:14px}#monsters .shelf svg{width:16px}}
-@media(max-width:980px){#monsters{--top:110px}#monsters .shelf svg{display:none}}
+@media(max-width:980px){#monsters{--head:98px}#monsters .shelf svg{display:none}}
 @media(max-width:850px){
 #monsters .activeDesk{display:block}
 #monsters .roster{position:static;max-height:none}
 #monsters .roster button{padding:12px 8px;gap:16px}
 #monsters .roster span{display:inline;margin-left:12px}
-#monsters .shelf{display:flex;flex-wrap:wrap;gap:5px}
-#monsters .shelf button{flex:auto;padding:9px 7px}
+#monsters .shelf{display:none}
+#monsters .picker{position:sticky;top:var(--head);z-index:4;display:grid;grid-template-columns:42% minmax(0,1fr);gap:6px;padding:6px 0;background:#10191e;box-shadow:0 5px 12px #080e1177}
+#monsters .picker select{min-width:0;width:100%;padding:0 6px;height:44px;font:inherit;font-size:16px;color:var(--frost);border:1px solid #51656e;border-radius:3px;background:#1c2a31;text-overflow:ellipsis}
+#monsters .picker select+select{color:var(--ink);background:#263940}
+#monsters .file-group,#monsters .sheet{scroll-margin-top:57px}
 #monsters .reading .roster,#monsters .reading .brief,#monsters .file-group:not(.reading) .activeDesk .papers{display:none}
-#monsters .back{display:block;position:sticky;top:98px;background:#121d23;z-index:2;text-align:left;width:100%;padding-left:12px;border-bottom:1px solid var(--edge)}
-#monsters .sheet{scroll-margin-top:45px}
 }
 @media(max-width:600px){
 #monsters .mast span{font-size:11px;letter-spacing:0}
@@ -875,6 +878,16 @@
  const root=document.querySelector('#monsters'),shelf=root.querySelector('.shelf');
  const tabs=[...shelf.children], groups=[...root.querySelectorAll('.file-group')];
  const mobile=matchMedia('(max-width:850px)');
+ const picker=document.createElement('div');
+ picker.className='picker';
+ function dropdown(label){
+   const el=document.createElement('select');
+   el.setAttribute('aria-label',label);picker.append(el);return el;
+ }
+ const category=dropdown('切換怪物分類'),entry=dropdown('切換怪物或返回名單');
+ const categories=['住宅主要','干擾','區域專屬','特殊事件','異界'];
+ shelf.after(picker);
+ category.onchange=()=>tabs[category.selectedIndex].click();
  function button(label,action){
    const b=document.createElement('button');
    b.type='button';b.textContent=label;b.onclick=action;return b;
@@ -886,12 +899,22 @@
    tab.setAttribute('aria-controls',group.id);
    tab.setAttribute('aria-pressed',String(index===0));group.hidden=index!==0;
    let chosen=0;
-   const back=button('‹　返回'+title.textContent+'名單',()=>{
-     group.classList.remove('reading');
-     rows[chosen].focus({preventScroll:true});
-     rows[chosen].scrollIntoView({block:'center',behavior:'instant'});
-   });
-   back.className='back';desk.before(back);
+   category.add(new Option(categories[index],index));
+   function pickGroup(){
+     category.selectedIndex=index;
+     entry.replaceChildren(new Option('查看名單',''));
+     files.forEach((file,i)=>{
+       const spoiler=file.dataset.state==='含結局劇透'?'（劇透）':'';
+       entry.add(new Option(file.querySelector('h4').textContent+spoiler,i));
+     });
+     entry.onchange=()=>{
+       if(entry.value!==''){show(Number(entry.value),true);return}
+       group.classList.remove('reading');
+       rows[chosen].focus({preventScroll:true});
+       rows[chosen].scrollIntoView({block:'center',behavior:'instant'});
+     };
+   }
+   if(index===0)pickGroup();
    function show(n,move){
      chosen=n;
      files.forEach((file,i)=>{
@@ -899,12 +922,13 @@
      });
      group.classList.toggle('reading',move);
      if(!move)return;
+     entry.selectedIndex=n+1;
      const file=files[n],row=rows[n];
      file.querySelector('h4').focus({preventScroll:true});
      if(!mobile.matches && (row.offsetTop<list.scrollTop || row.offsetTop+row.offsetHeight>list.scrollTop+list.clientHeight))
        list.scrollTop=row.offsetTop-list.clientHeight/2;
      const y=file.getBoundingClientRect().top;
-     if(mobile.matches || y<parseFloat(getComputedStyle(root).getPropertyValue('--top')) || y>innerHeight*.62)
+     if(mobile.matches || y<shelf.getBoundingClientRect().bottom+6 || y>innerHeight*.62)
        file.scrollIntoView({behavior:'instant',block:'start'});
    }
    const rows=files.map((file,i)=>{
@@ -917,8 +941,10 @@
      const steps=document.createElement('div');steps.className='steps';
      if(i>0)steps.append(button('‹　上一份',()=>show(i-1,true)));
      steps.append(button('回分類',()=>{
-       group.classList.remove('reading');tab.focus({preventScroll:true});
-       shelf.scrollIntoView({behavior:'instant'});
+       group.classList.remove('reading');
+       entry.selectedIndex=0;
+       (mobile.matches?category:tab).focus({preventScroll:true});
+       group.scrollIntoView({behavior:'instant'});
      }));
      if(i+1<files.length)steps.append(button(i+2===files.length&&files[i+1].dataset.state==='含結局劇透'?'下一份（劇透） ›':'下一份　›',()=>show(i+1,true)));
      file.append(steps);return row;
@@ -926,7 +952,8 @@
    show(0,false);
    tab.onclick=()=>{
      tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===index));groups[i].hidden=i!==index});
-     show(0,false);list.scrollTop=0;
+     pickGroup();show(0,false);list.scrollTop=0;
+     group.scrollIntoView({block:'start',behavior:'instant'});
    };
  });
  shelf.hidden=false;
