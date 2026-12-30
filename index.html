@@ -891,7 +891,7 @@ function displayRecord(){
  if(detailed){
    copy.innerHTML=f.detail;
  }else{
-   const sections=[['背景',[f.bg]],['行為特性',f.beh],[f.special,f.story]];
+   const sections=[['背景',[f.bg]],['行為特性',[...f.beh,...f.story]]];
    copy.innerHTML=sections.map(([label,content],i)=>`<section><h3><small>0${i+1}</small>${label}</h3>${content.map(text=>'<p>'+text+'</p>').join('')}</section>`).join('');
 
  }
