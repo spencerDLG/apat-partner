@@ -1243,7 +1243,6 @@ reduced.addEventListener('change',stopEffects);
 render();
 
 function displayRecord(){
- stopTurn();
  const f=results[pos];
  $('#brief').setAttribute('aria-pressed',String(!detailed));
  $('#detail').setAttribute('aria-pressed',String(detailed));
@@ -1261,8 +1260,8 @@ function fillCopy(copy,f){
 
  }
 }
-$('#brief').onclick=()=>{if(detailed){detailed=false;displayRecord()}};
-$('#detail').onclick=()=>{if(!detailed){detailed=true;displayRecord()}};
+$('#brief').onclick=()=>{if(detailed){stopTurn();detailed=false;displayRecord()}};
+$('#detail').onclick=()=>{if(!detailed){stopTurn();detailed=true;displayRecord()}};
 
 })();
 </script>
